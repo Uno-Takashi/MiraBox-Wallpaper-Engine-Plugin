@@ -32,9 +32,10 @@
 ## Notes
 
 - Validation run 1 (2026-12-22): every item passes except the open questions.
-- Three `[NEEDS CLARIFICATION]` markers remain, all for the user: FR-010 (two stateless keys or a toggle that
-  shows the last command, for Pause/Play and Mute/Unmute), FR-019 (animated previews) and FR-030 (which user
-  stories the first release contains). `research.md` lists the evidence for each.
+- Validation run 2 (2026-12-23): FR-010 resolved by the user (separate stateless Pause, Play, Mute and Unmute
+  keys; recorded under Clarifications in the spec). Two `[NEEDS CLARIFICATION]` markers remain, both for the
+  user: FR-019 (animated previews) and FR-030 (which user stories the first release contains). `research.md`
+  lists the evidence for each (D3, D2).
 - The spec names Wallpaper Engine, MiraBox Stream Dock and Windows because they are the product's subject;
   "Independent Test" lines name the fakes the tests use, as the building-streamdock-integrations skill asks.
   Commands, file names and libraries are left to `plan.md` and `contracts/`.

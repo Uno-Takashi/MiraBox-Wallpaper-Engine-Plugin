@@ -39,8 +39,11 @@ files, the process list or the web. No `-control` command was run, not even `get
 ## Decisions for the user
 
 Each needs an answer before `speckit-plan`; D1 to D3 are also the `[NEEDS CLARIFICATION]` markers in the spec.
+D1 is answered (2026-12-23); D2 to D5 are open.
 
 ### D1. Pause/Play and Mute/Unmute: stateless keys or a toggle (FR-010)
+
+**Answered on 2026-12-23: A, separate stateless keys** (Pause, Play, Mute, Unmute; no toggle).
 
 | Option | What the user sees | Trade-off |
 |---|---|---|

@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-22
 
-**Status**: Draft (waiting for the user's confirmation and answers to three questions)
+**Status**: Draft (waiting for the user's confirmation and answers to two questions: FR-019, FR-030)
 
 **Input**: User description: "MiraBox Wallpaper Engine Plugin: a MiraBox Stream Dock plugin that controls
 Wallpaper Engine (Steam, 2.8.42) and shows its wallpapers on keys and knobs. Device: N4 Pro (keys and knobs
@@ -18,6 +18,13 @@ Wallpaper Engine or a second instance, write its configuration, read the mobile 
 undocumented commands, subscribe to or remove Workshop items. Tests must never touch the real Wallpaper
 Engine."
 
+## Clarifications
+
+### Session 2026-12-23
+
+- Q: Pause/Play and Mute/Unmute: two stateless keys each, a toggle that shows the last command sent, or both?
+  → A: Separate stateless keys: Pause, Play, Mute and Unmute, each always showing its own icon; no toggle.
+
 ## User Scenarios & Testing *(mandatory)*
 
 Priorities below are proposed. Which stories the first release contains is the user's choice (FR-030).
@@ -28,8 +35,8 @@ Engine process runs for the signed-in user.
 
 The user presses a key to pause all wallpapers (for a game, a video call or to save power) and a key to
 resume them. Wallpaper Engine cannot report whether it is paused, and it pauses itself while a window is
-maximised or fullscreen, so the keys never claim to know the current state. How the keys look and behave
-(two separate keys, or one toggle key that shows the last command it sent) is an open question: FR-010.
+maximised or fullscreen, so the keys never claim to know the current state: Pause and Play are two separate
+keys, each always showing its own icon (FR-010).
 
 **Why this priority**: the most frequent manual action today (tray menu), and it needs no wallpaper data.
 
@@ -143,7 +150,7 @@ and check the picture is resent; press and check that only an "open URL" request
 ### User Story 5 - Mute and unmute wallpaper sound (Priority: P2)
 
 The user mutes or unmutes the sound of every wallpaper. As with pause, Wallpaper Engine cannot report whether
-it is muted; the same key model as User Story 1 applies (FR-010).
+it is muted, so Mute and Unmute are two separate keys, each always showing its own icon (FR-010).
 
 **Why this priority**: common with audio-reactive or video wallpapers; one command each way.
 
@@ -152,7 +159,8 @@ it is muted; the same key model as User Story 1 applies (FR-010).
 **Acceptance Scenarios**:
 
 1. **Given** Wallpaper Engine is running, **When** the Mute key is released, **Then** exactly one "mute
-   everything" command is sent; the Unmute key (or the toggle's other half) sends "unmute everything".
+   everything" command is sent; when the Unmute key is released, exactly one "unmute everything" command
+   is sent.
 2. **Given** Wallpaper Engine is not running, **When** the key is released, **Then** nothing is sent and the
    key shows "not running".
 
@@ -266,9 +274,9 @@ Safety (from the constitution):
 
 Keys and knobs:
 
-- **FR-010**: Pause/Play and Mute/Unmute MUST be offered as [NEEDS CLARIFICATION: two stateless keys each
-  (Pause, Play, Mute, Unmute), or one toggle key each that alternates and shows the last command sent, marked
-  as assumed, or both?].
+- **FR-010**: Pause, Play, Mute and Unmute MUST be four separate stateless keys. Each always shows its own
+  icon (with a brief "sent" mark after a release, and "not running" when Wallpaper Engine is not running) and
+  never claims that Wallpaper Engine is paused, playing, muted or unmuted.
 - **FR-011**: The Favourite wallpaper key MUST let the user choose one installed wallpaper (Workshop, bundled
   or own) and a target (one Wallpaper Engine monitor, or All) and MUST show the wallpaper's preview with a
   badge for the target and a "current" mark.
@@ -311,7 +319,8 @@ Product and quality:
   name and size.
 - **Wallpaper Engine status**: running or not running, the installation folder, the current wallpaper per
   monitor (or unknown).
-- **Last command**: what a key last sent and when, shown as assumed state where the user chose a toggle.
+- **Last command**: what a key last sent and when; used only for the brief "sent" or pending mark, never
+  shown as Wallpaper Engine's state.
 - **Wallpaper Engine sound**: its per-app volume and mute in Windows, when it has an audio session.
 
 ## Success Criteria *(mandatory)*
