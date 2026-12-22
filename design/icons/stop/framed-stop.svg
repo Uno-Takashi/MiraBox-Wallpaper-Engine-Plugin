@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 144" width="144" height="144">
-  <rect x="16" y="16" width="112" height="112" rx="24" fill="none" stroke="currentColor" stroke-width="6"/>
+  <rect class="accent" x="16" y="16" width="112" height="112" rx="24" fill="none" stroke="currentColor" stroke-width="6"/>
   <g transform="translate(72 72) scale(0.56) translate(-72 -72)">
     <rect fill="currentColor" x="30" y="30" width="84" height="84" rx="6"/>
   </g>

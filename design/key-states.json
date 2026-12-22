@@ -15,7 +15,10 @@
       "pending": "#ffffff",
       "warn": "#ffffff",
       "unknown": "#8a8a8a",
-      "previewFilter": "none"
+      "previewFilter": "none",
+      "edge1": "#000000",
+      "edge2": "#000000",
+      "edgeOpacity": "0"
     },
     "accent": {
       "bg": "#000000",
@@ -31,7 +34,10 @@
       "pending": "#38bdf8",
       "warn": "#f5a623",
       "unknown": "#8a8a8a",
-      "previewFilter": "none"
+      "previewFilter": "none",
+      "edge1": "#000000",
+      "edge2": "#000000",
+      "edgeOpacity": "0"
     }
   },
   "states": [

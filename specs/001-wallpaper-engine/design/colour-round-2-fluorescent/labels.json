@@ -1,0 +1,398 @@
+[
+  {
+    "label": "A",
+    "file": "design/colour/plugin/framed-plugin-cyanmagenta-neon.svg"
+  },
+  {
+    "label": "B",
+    "file": "design/colour/plugin/framed-plugin-cyanmagenta-neonswap.svg"
+  },
+  {
+    "label": "C",
+    "file": "design/colour/plugin/framed-plugin-cyanmagenta-gradient.svg"
+  },
+  {
+    "label": "D",
+    "file": "design/colour/plugin/framed-plugin-limeviolet-neon.svg"
+  },
+  {
+    "label": "E",
+    "file": "design/colour/plugin/framed-plugin-limeviolet-neonswap.svg"
+  },
+  {
+    "label": "F",
+    "file": "design/colour/plugin/framed-plugin-limeviolet-gradient.svg"
+  },
+  {
+    "label": "G",
+    "file": "design/colour/plugin/framed-plugin-amberpink-neon.svg"
+  },
+  {
+    "label": "H",
+    "file": "design/colour/plugin/framed-plugin-amberpink-neonswap.svg"
+  },
+  {
+    "label": "I",
+    "file": "design/colour/plugin/framed-plugin-amberpink-gradient.svg"
+  },
+  {
+    "label": "J",
+    "file": "design/colour/pause/framed-pause-cyanmagenta-neon.svg"
+  },
+  {
+    "label": "K",
+    "file": "design/colour/pause/framed-pause-cyanmagenta-neonswap.svg"
+  },
+  {
+    "label": "L",
+    "file": "design/colour/pause/framed-pause-cyanmagenta-gradient.svg"
+  },
+  {
+    "label": "M",
+    "file": "design/colour/pause/framed-pause-limeviolet-neon.svg"
+  },
+  {
+    "label": "N",
+    "file": "design/colour/pause/framed-pause-limeviolet-neonswap.svg"
+  },
+  {
+    "label": "O",
+    "file": "design/colour/pause/framed-pause-limeviolet-gradient.svg"
+  },
+  {
+    "label": "P",
+    "file": "design/colour/pause/framed-pause-amberpink-neon.svg"
+  },
+  {
+    "label": "Q",
+    "file": "design/colour/pause/framed-pause-amberpink-neonswap.svg"
+  },
+  {
+    "label": "R",
+    "file": "design/colour/pause/framed-pause-amberpink-gradient.svg"
+  },
+  {
+    "label": "S",
+    "file": "design/colour/play/framed-play-cyanmagenta-neon.svg"
+  },
+  {
+    "label": "T",
+    "file": "design/colour/play/framed-play-cyanmagenta-neonswap.svg"
+  },
+  {
+    "label": "U",
+    "file": "design/colour/play/framed-play-cyanmagenta-gradient.svg"
+  },
+  {
+    "label": "V",
+    "file": "design/colour/play/framed-play-limeviolet-neon.svg"
+  },
+  {
+    "label": "W",
+    "file": "design/colour/play/framed-play-limeviolet-neonswap.svg"
+  },
+  {
+    "label": "X",
+    "file": "design/colour/play/framed-play-limeviolet-gradient.svg"
+  },
+  {
+    "label": "Y",
+    "file": "design/colour/play/framed-play-amberpink-neon.svg"
+  },
+  {
+    "label": "Z",
+    "file": "design/colour/play/framed-play-amberpink-neonswap.svg"
+  },
+  {
+    "label": "AA",
+    "file": "design/colour/play/framed-play-amberpink-gradient.svg"
+  },
+  {
+    "label": "AB",
+    "file": "design/colour/stop/framed-stop-cyanmagenta-neon.svg"
+  },
+  {
+    "label": "AC",
+    "file": "design/colour/stop/framed-stop-cyanmagenta-neonswap.svg"
+  },
+  {
+    "label": "AD",
+    "file": "design/colour/stop/framed-stop-cyanmagenta-gradient.svg"
+  },
+  {
+    "label": "AE",
+    "file": "design/colour/stop/framed-stop-limeviolet-neon.svg"
+  },
+  {
+    "label": "AF",
+    "file": "design/colour/stop/framed-stop-limeviolet-neonswap.svg"
+  },
+  {
+    "label": "AG",
+    "file": "design/colour/stop/framed-stop-limeviolet-gradient.svg"
+  },
+  {
+    "label": "AH",
+    "file": "design/colour/stop/framed-stop-amberpink-neon.svg"
+  },
+  {
+    "label": "AI",
+    "file": "design/colour/stop/framed-stop-amberpink-neonswap.svg"
+  },
+  {
+    "label": "AJ",
+    "file": "design/colour/stop/framed-stop-amberpink-gradient.svg"
+  },
+  {
+    "label": "AK",
+    "file": "design/colour/mute/framed-mute-cyanmagenta-neon.svg"
+  },
+  {
+    "label": "AL",
+    "file": "design/colour/mute/framed-mute-cyanmagenta-neonswap.svg"
+  },
+  {
+    "label": "AM",
+    "file": "design/colour/mute/framed-mute-cyanmagenta-gradient.svg"
+  },
+  {
+    "label": "AN",
+    "file": "design/colour/mute/framed-mute-limeviolet-neon.svg"
+  },
+  {
+    "label": "AO",
+    "file": "design/colour/mute/framed-mute-limeviolet-neonswap.svg"
+  },
+  {
+    "label": "AP",
+    "file": "design/colour/mute/framed-mute-limeviolet-gradient.svg"
+  },
+  {
+    "label": "AQ",
+    "file": "design/colour/mute/framed-mute-amberpink-neon.svg"
+  },
+  {
+    "label": "AR",
+    "file": "design/colour/mute/framed-mute-amberpink-neonswap.svg"
+  },
+  {
+    "label": "AS",
+    "file": "design/colour/mute/framed-mute-amberpink-gradient.svg"
+  },
+  {
+    "label": "AT",
+    "file": "design/colour/unmute/framed-unmute-cyanmagenta-neon.svg"
+  },
+  {
+    "label": "AU",
+    "file": "design/colour/unmute/framed-unmute-cyanmagenta-neonswap.svg"
+  },
+  {
+    "label": "AV",
+    "file": "design/colour/unmute/framed-unmute-cyanmagenta-gradient.svg"
+  },
+  {
+    "label": "AW",
+    "file": "design/colour/unmute/framed-unmute-limeviolet-neon.svg"
+  },
+  {
+    "label": "AX",
+    "file": "design/colour/unmute/framed-unmute-limeviolet-neonswap.svg"
+  },
+  {
+    "label": "AY",
+    "file": "design/colour/unmute/framed-unmute-limeviolet-gradient.svg"
+  },
+  {
+    "label": "AZ",
+    "file": "design/colour/unmute/framed-unmute-amberpink-neon.svg"
+  },
+  {
+    "label": "BA",
+    "file": "design/colour/unmute/framed-unmute-amberpink-neonswap.svg"
+  },
+  {
+    "label": "BB",
+    "file": "design/colour/unmute/framed-unmute-amberpink-gradient.svg"
+  },
+  {
+    "label": "BC",
+    "file": "design/colour/next/framed-next-cyanmagenta-neon.svg"
+  },
+  {
+    "label": "BD",
+    "file": "design/colour/next/framed-next-cyanmagenta-neonswap.svg"
+  },
+  {
+    "label": "BE",
+    "file": "design/colour/next/framed-next-cyanmagenta-gradient.svg"
+  },
+  {
+    "label": "BF",
+    "file": "design/colour/next/framed-next-limeviolet-neon.svg"
+  },
+  {
+    "label": "BG",
+    "file": "design/colour/next/framed-next-limeviolet-neonswap.svg"
+  },
+  {
+    "label": "BH",
+    "file": "design/colour/next/framed-next-limeviolet-gradient.svg"
+  },
+  {
+    "label": "BI",
+    "file": "design/colour/next/framed-next-amberpink-neon.svg"
+  },
+  {
+    "label": "BJ",
+    "file": "design/colour/next/framed-next-amberpink-neonswap.svg"
+  },
+  {
+    "label": "BK",
+    "file": "design/colour/next/framed-next-amberpink-gradient.svg"
+  },
+  {
+    "label": "BL",
+    "file": "design/colour/random/framed-random-cyanmagenta-neon.svg"
+  },
+  {
+    "label": "BM",
+    "file": "design/colour/random/framed-random-cyanmagenta-neonswap.svg"
+  },
+  {
+    "label": "BN",
+    "file": "design/colour/random/framed-random-cyanmagenta-gradient.svg"
+  },
+  {
+    "label": "BO",
+    "file": "design/colour/random/framed-random-limeviolet-neon.svg"
+  },
+  {
+    "label": "BP",
+    "file": "design/colour/random/framed-random-limeviolet-neonswap.svg"
+  },
+  {
+    "label": "BQ",
+    "file": "design/colour/random/framed-random-limeviolet-gradient.svg"
+  },
+  {
+    "label": "BR",
+    "file": "design/colour/random/framed-random-amberpink-neon.svg"
+  },
+  {
+    "label": "BS",
+    "file": "design/colour/random/framed-random-amberpink-neonswap.svg"
+  },
+  {
+    "label": "BT",
+    "file": "design/colour/random/framed-random-amberpink-gradient.svg"
+  },
+  {
+    "label": "BU",
+    "file": "design/colour/favourite/framed-favourite-cyanmagenta-neon.svg"
+  },
+  {
+    "label": "BV",
+    "file": "design/colour/favourite/framed-favourite-cyanmagenta-neonswap.svg"
+  },
+  {
+    "label": "BW",
+    "file": "design/colour/favourite/framed-favourite-cyanmagenta-gradient.svg"
+  },
+  {
+    "label": "BX",
+    "file": "design/colour/favourite/framed-favourite-limeviolet-neon.svg"
+  },
+  {
+    "label": "BY",
+    "file": "design/colour/favourite/framed-favourite-limeviolet-neonswap.svg"
+  },
+  {
+    "label": "BZ",
+    "file": "design/colour/favourite/framed-favourite-limeviolet-gradient.svg"
+  },
+  {
+    "label": "CA",
+    "file": "design/colour/favourite/framed-favourite-amberpink-neon.svg"
+  },
+  {
+    "label": "CB",
+    "file": "design/colour/favourite/framed-favourite-amberpink-neonswap.svg"
+  },
+  {
+    "label": "CC",
+    "file": "design/colour/favourite/framed-favourite-amberpink-gradient.svg"
+  },
+  {
+    "label": "CD",
+    "file": "design/colour/monitor/framed-monitor-cyanmagenta-neon.svg"
+  },
+  {
+    "label": "CE",
+    "file": "design/colour/monitor/framed-monitor-cyanmagenta-neonswap.svg"
+  },
+  {
+    "label": "CF",
+    "file": "design/colour/monitor/framed-monitor-cyanmagenta-gradient.svg"
+  },
+  {
+    "label": "CG",
+    "file": "design/colour/monitor/framed-monitor-limeviolet-neon.svg"
+  },
+  {
+    "label": "CH",
+    "file": "design/colour/monitor/framed-monitor-limeviolet-neonswap.svg"
+  },
+  {
+    "label": "CI",
+    "file": "design/colour/monitor/framed-monitor-limeviolet-gradient.svg"
+  },
+  {
+    "label": "CJ",
+    "file": "design/colour/monitor/framed-monitor-amberpink-neon.svg"
+  },
+  {
+    "label": "CK",
+    "file": "design/colour/monitor/framed-monitor-amberpink-neonswap.svg"
+  },
+  {
+    "label": "CL",
+    "file": "design/colour/monitor/framed-monitor-amberpink-gradient.svg"
+  },
+  {
+    "label": "CM",
+    "file": "design/colour/browse/framed-browse-cyanmagenta-neon.svg"
+  },
+  {
+    "label": "CN",
+    "file": "design/colour/browse/framed-browse-cyanmagenta-neonswap.svg"
+  },
+  {
+    "label": "CO",
+    "file": "design/colour/browse/framed-browse-cyanmagenta-gradient.svg"
+  },
+  {
+    "label": "CP",
+    "file": "design/colour/browse/framed-browse-limeviolet-neon.svg"
+  },
+  {
+    "label": "CQ",
+    "file": "design/colour/browse/framed-browse-limeviolet-neonswap.svg"
+  },
+  {
+    "label": "CR",
+    "file": "design/colour/browse/framed-browse-limeviolet-gradient.svg"
+  },
+  {
+    "label": "CS",
+    "file": "design/colour/browse/framed-browse-amberpink-neon.svg"
+  },
+  {
+    "label": "CT",
+    "file": "design/colour/browse/framed-browse-amberpink-neonswap.svg"
+  },
+  {
+    "label": "CU",
+    "file": "design/colour/browse/framed-browse-amberpink-gradient.svg"
+  }
+]

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 144" width="144" height="144">
+<defs><linearGradient id="sdt-gradient" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="144" y2="144"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs>
+<rect width="144" height="144" fill="#111418"/>
+<g color="#ffffff" transform="translate(0 0) scale(1)">
+
+  <rect class="accent" x="16" y="16" width="112" height="112" rx="24" fill="none" stroke="url(#sdt-gradient)" stroke-width="6"/>
+  <g transform="translate(72 72) scale(0.56) translate(-72 -72)">
+    <path fill="url(#sdt-gradient)" d="M34 44 V20 H130 V98 H112 V86 H118 V32 H46 V44 Z"/>
+    <path fill="url(#sdt-gradient)" fill-rule="evenodd" d="M14 44 H112 V122 H14 Z M26 56 V110 H100 V56 Z"/>
+    <path class="accent" fill="url(#sdt-gradient)" d="M32 110 L52 86 L66 100 L76 92 L94 110 Z"/>
+    <circle class="accent" fill="url(#sdt-gradient)" cx="82" cy="72" r="9"/>
+  </g>
+
+</g>
+</svg>

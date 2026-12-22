@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 144" width="144" height="144">
+
+<rect width="144" height="144" fill="#111418"/>
+<g color="#ffffff" transform="translate(0 0) scale(1)">
+
+  <rect class="accent" x="16" y="16" width="112" height="112" rx="24" fill="none" stroke="#38bdf8" stroke-width="6" color="#38bdf8"/>
+  <g transform="translate(72 72) scale(0.56) translate(-72 -72)">
+    <path fill="currentColor" fill-rule="evenodd" d="M40 34 H104 V110 H40 Z M51 45 V99 H93 V45 Z"/>
+    <path fill="currentColor" d="M53 99 L65 82 L76 93 L83 86 L91 99 Z"/>
+    <circle fill="currentColor" cx="82" cy="58" r="6"/>
+    <path class="accent" fill="none" stroke="#38bdf8" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" d="M28 54 L18 72 L28 90 M116 54 L126 72 L116 90" color="#38bdf8"/>
+  </g>
+
+</g>
+</svg>

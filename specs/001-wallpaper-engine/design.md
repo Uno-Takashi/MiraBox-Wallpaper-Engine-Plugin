@@ -1,9 +1,19 @@
 # Design: MiraBox Wallpaper Engine Plugin
 
-Round 1 of the icon, colour, control-bar and key-face designs (steps 3 and 4 of the
-building-streamdock-integrations skill) for [spec.md](spec.md). Nothing is chosen yet: every pick below is
-the user's. The sheets live next to this file in `design/`; each cell is labelled with a letter (A, B, ...
-Z, AA, ...), and `labels.json` in each sheet folder maps letters to files.
+The icon, colour, control-bar and key-face rounds (steps 3 and 4 of the building-streamdock-integrations
+skill) for [spec.md](spec.md), and the user's picks. The sheets live next to this file in `design/`; each
+cell is labelled with a letter (A, B, ... Z, AA, ...), and `labels.json` in each sheet folder maps letters to
+files.
+
+## Decisions so far
+
+| Date | Decision | By |
+|---|---|---|
+| 2026-12-23 | Icon family: **framed** (round 1 letters B, F, J, N, R, V, Z, AD, AH, AL, AP) | the user |
+| 2026-12-23 | Control-bar layout: **B**, full-bleed preview with a shaded caption and title | the user |
+| 2026-12-23 | Favourite key face: **A**, full-bleed preview, monitor badge bottom right, current check top right | the user |
+| 2026-12-23 | Pause, Play, Mute and Unmute as **separate stateless keys** (spec FR-010) | the user |
+| open | Icon colours, control-bar colour themes besides `mono`, key-face themes (round 2 below) | the user |
 
 Every preview picture in these sheets ("Aurora Peaks", "Tidal Glow", "Night Market" and the grey
 placeholders) is placeholder art drawn for this project. No Workshop image or Wallpaper Engine asset is used.
@@ -13,8 +23,8 @@ placeholders) is placeholder art drawn for this project. No Workshop image or Wa
 Round 1 (monochrome, 2026-12-22): [design/icons-round-1/sheet.png](design/icons-round-1/sheet.png)
 (144x144 on black; [sheet.html](design/icons-round-1/sheet.html) also shows the 72x72 actions-list size).
 
-Eleven icons in four style families. `mute` and `unmute` are separate pictures so that either key model of
-spec FR-010 can use them (two stateless keys, or a toggle's two faces).
+Eleven icons in four style families. `mute` and `unmute` are separate pictures; with the user's choice of
+separate keys (FR-010) each is the face of its own key.
 
 | Family | Description |
 |---|---|
@@ -37,12 +47,13 @@ spec FR-010 can use them (two stateless keys, or a toggle's two faces).
 | monitor (current wallpaper on a display) | AK | AL | AM | AN |
 | browse (picture between arrows, for the knob) | AO | AP | AQ | AR |
 
-Chosen: **pending (the user)**. Notes for the choice: framed is the smallest at 72x72; outline's mitred star
+Chosen (2026-12-23): **framed** (B, F, J, N, R, V, Z, AD, AH, AL, AP). Notes from round 1: framed is the
+smallest at 72x72; outline's mitred star
 and play triangle are the sharpest; rounded and filled read best at 72x72.
 
-Round 2 (colour, 2026-12-22): [design/colour-round-1/sheet.png](design/colour-round-1/sheet.png). A
-**provisional** pick, the rounded family, chosen by the agent only to show the treatments; it changes with
-the user's family choice. Accent `#38bdf8` (sky), second colour `#a78bfa` (violet); the parts drawn with
+Colour round 1 (2026-12-22): [design/colour-round-1/sheet.png](design/colour-round-1/sheet.png). A
+**provisional** pick, the rounded family, chosen by the agent only to show the treatments; superseded by
+colour round 2 for the chosen framed family. Accent `#38bdf8` (sky), second colour `#a78bfa` (violet); the parts drawn with
 `class="accent"` (sun and mountains, waves, cross, shuffle arrowheads, the next bar, the browse arrows) take the second colour
 where a treatment uses it.
 
@@ -64,7 +75,58 @@ Treatments: mono (white on black), flat (accent lines on a dark tile), duotone (
 in the accent), gradient (lines in a sky-to-violet gradient), pastel (pale tile, dark lines of the accent
 hue), neon (glowing accent lines), off (dim grey, for a disabled or "not running" key).
 
-Chosen: **pending (the user)**. Off state: **pending**.
+### Colour round 2: the framed family (2026-12-23)
+
+For colour, the framed icons' frame now carries `class="accent"` (the monochrome look is unchanged), so a
+two-colour treatment paints the frame and the glyph's accent parts in one colour and the rest of the glyph in
+the other.
+
+Sheet 1, the treatments with the sky / violet pair (`#38bdf8`, `#a78bfa`):
+[design/colour-round-2/sheet.png](design/colour-round-2/sheet.png). Columns in this order: mono, flat,
+duotone (white glyph, sky frame), gradient, neon (sky glyph, violet frame), pastel, off.
+
+| Icon | mono | flat | duotone | gradient | neon | pastel | off |
+|---|---|---|---|---|---|---|---|
+| plugin | A | B | C | D | E | F | G |
+| pause | H | I | J | K | L | M | N |
+| play | O | P | Q | R | S | T | U |
+| stop | V | W | X | Y | Z | AA | AB |
+| mute | AC | AD | AE | AF | AG | AH | AI |
+| unmute | AJ | AK | AL | AM | AN | AO | AP |
+| next | AQ | AR | AS | AT | AU | AV | AW |
+| random | AX | AY | AZ | BA | BB | BC | BD |
+| favourite | BE | BF | BG | BH | BI | BJ | BK |
+| monitor | BL | BM | BN | BO | BP | BQ | BR |
+| browse | BS | BT | BU | BV | BW | BX | BY |
+
+Sheet 2, fluorescent two-colour pairs:
+[design/colour-round-2-fluorescent/sheet.png](design/colour-round-2-fluorescent/sheet.png). For each pair:
+neon (glyph in the first colour, frame in the second), neon swapped (the other way round) and gradient.
+
+| Pair | Colours |
+|---|---|
+| cyan / magenta | `#22e5ff`, `#ff3dd8` |
+| lime / violet | `#b6ff3b`, `#a855f7` |
+| amber / pink | `#ffb020`, `#ff3d9a` |
+
+| Icon | cyan/magenta neon | swapped | gradient | lime/violet neon | swapped | gradient | amber/pink neon | swapped | gradient |
+|---|---|---|---|---|---|---|---|---|---|
+| plugin | A | B | C | D | E | F | G | H | I |
+| pause | J | K | L | M | N | O | P | Q | R |
+| play | S | T | U | V | W | X | Y | Z | AA |
+| stop | AB | AC | AD | AE | AF | AG | AH | AI | AJ |
+| mute | AK | AL | AM | AN | AO | AP | AQ | AR | AS |
+| unmute | AT | AU | AV | AW | AX | AY | AZ | BA | BB |
+| next | BC | BD | BE | BF | BG | BH | BI | BJ | BK |
+| random | BL | BM | BN | BO | BP | BQ | BR | BS | BT |
+| favourite | BU | BV | BW | BX | BY | BZ | CA | CB | CC |
+| monitor | CD | CE | CF | CG | CH | CI | CJ | CK | CL |
+| browse | CM | CN | CO | CP | CQ | CR | CS | CT | CU |
+
+Agent's note: the lime / violet gradient turns greyish in the middle (F, O, X ...); its neon versions keep
+both colours clean.
+
+Chosen: **pending (the user)**. Off state: **pending** (G, N, U ... in sheet 1 is the dim grey candidate).
 
 ## Control bar
 
@@ -100,8 +162,8 @@ Current wallpaper knob (US4: states starting `current`).
 
 (Letters in each cell: mono, grey, accent.)
 
-Chosen layout: **pending (the user)**. Default theme: **mono** (white on black), unless the user prefers
-`grey` as the default. Colour themes offered through the `theme` setting: **pending**.
+Chosen layout (2026-12-23): **B** (full-bleed preview). Default theme: **mono** (white on black). Colour
+themes offered through the `theme` setting: **pending**, see colour round 2 below.
 
 | State | mono | grey | accent |
 |---|---|---|---|
@@ -110,8 +172,39 @@ Chosen layout: **pending (the user)**. Default theme: **mono** (white on black),
 | not running, set up | white caption, dimmed preview | white caption, dimmed grey preview | `#f5a623` caption |
 | unknown, no preview, hidden | `#8a8a8a` caption, grey placeholder | same | same |
 
-Agent's notes: layout A keeps the title readable but shows the preview smallest; B shows the most picture
-but puts text over it; C is a middle way. Fast knob turns redraw only the final selection (spec US3).
+Agent's notes from round 1: layout A keeps the title readable but shows the preview smallest; B shows the
+most picture but puts text over it; C is a middle way. Fast knob turns redraw only the final selection (spec
+US3).
+
+### Colour round 2: layout B in the colour themes (2026-12-23)
+
+[design/control-bar-round-2/sheet.png](design/control-bar-round-2/sheet.png): one row per state, six themes
+side by side. `mono` stays the default; the fluorescent themes use the icon pairs above and add a glowing
+gradient line along the bottom edge of the segment (dimmed when Wallpaper Engine is not running).
+
+| Theme | Badge, pending, type caption | Current mark, "not running", "set up" | Edge |
+|---|---|---|---|
+| mono | white | white | none |
+| grey | white (preview greyscale) | white | none |
+| accent | `#38bdf8` | `#34d399` current, `#f5a623` warnings | none |
+| neon-cyanmagenta | `#22e5ff` | `#ff3dd8` | cyan to magenta |
+| neon-limeviolet | `#b6ff3b` | `#a855f7` | lime to violet |
+| neon-amberpink | `#ffb020` | `#ff3d9a` | amber to pink |
+
+| State | mono | grey | accent | neon-cyanmagenta | neon-limeviolet | neon-amberpink |
+|---|---|---|---|---|---|---|
+| browse | A | B | C | D | E | F |
+| browse-current | G | H | I | J | K | L |
+| browse-pending | M | N | O | P | Q | R |
+| browse-long-title | S | T | U | V | W | X |
+| browse-no-preview | Y | Z | AA | AB | AC | AD |
+| browse-hidden | AE | AF | AG | AH | AI | AJ |
+| current | AK | AL | AM | AN | AO | AP |
+| current-unknown | AQ | AR | AS | AT | AU | AV |
+| not-running | AW | AX | AY | AZ | BA | BB |
+| setup | BC | BD | BE | BF | BG | BH |
+
+Chosen themes besides `mono`: **pending (the user)**.
 
 ## Key faces
 
@@ -137,15 +230,35 @@ monitor. Each row holds two states, each in `mono` and `accent`.
 
 (Letters in each cell: mono, accent.)
 
-Chosen: **pending (the user)**. Animated faces depend on spec FR-019 (first frame only is recommended).
+Chosen (2026-12-23): **A** (full-bleed preview, monitor badge bottom right, current check top right).
+Animated faces depend on spec FR-019 (first frame only is recommended).
+
+### Colour round 2: key face A in the colour themes (2026-12-23)
+
+[design/key-faces-round-2/sheet.png](design/key-faces-round-2/sheet.png): one row per state, five themes
+side by side (the same themes as the control bar, without `grey`). The fluorescent themes add a glowing
+gradient border just inside the key, dimmed when Wallpaper Engine is not running.
+
+| State | mono | accent | neon-cyanmagenta | neon-limeviolet | neon-amberpink |
+|---|---|---|---|---|---|
+| normal | A | B | C | D | E |
+| current | F | G | H | I | J |
+| pending | K | L | M | N | O |
+| not-running | P | Q | R | S | T |
+| no-preview | U | V | W | X | Y |
+| missing | Z | AA | AB | AC | AD |
+
+Chosen themes besides `mono`: **pending (the user)**; normally the same as the control bar's.
 
 ## Regenerating
 
-- Source SVGs (repository root): `design/icons/<icon>/<family>-<icon>.svg`, colour treatments in
-  `design/colour/<icon>/`; control-bar layouts `design/control-bar-{a,b,c}.svg` with `design/states.json`;
-  key faces `design/key-face-{a,b,c,d}.svg` with `design/key-states.json`. The mockups rendered from them are
-  in `design/knob/mockups/` and `design/key/mockups/`. The chosen icons go to `design/final/` (step 3, stage C)
-  once the user has picked.
+- Source SVGs (repository root): `design/icons/<icon>/<family>-<icon>.svg`; colour treatments in
+  `design/colour/<icon>/` (`rounded-*` round 1, `framed-<icon>-<treatment>.svg` and
+  `framed-<icon>-<pair>-<neon|neonswap|gradient>.svg` round 2); control-bar layouts
+  `design/control-bar-{a,b,c}.svg` with `design/states.json` (round 1) and `design/states-round-2.json`; key
+  faces `design/key-face-{a,b,c,d}.svg` with `design/key-states.json` and `design/key-states-round-2.json`.
+  The mockups rendered from them are in `design/knob/mockups*/` and `design/key/mockups*/`. The chosen icons
+  go to `design/final/` (step 3, stage C) once the user has picked the colours.
 - Commands (from the repository root; `$SKILL_DIR` is the building-streamdock-integrations skill folder):
 
   ```bash
@@ -159,11 +272,33 @@ Chosen: **pending (the user)**. Animated faces depend on spec FR-019 (first fram
       --accent "#38bdf8" --accent2 "#a78bfa" --out design/colour/$a
     node $SKILL_DIR/scripts/svg-tools.mjs treat design/icons/$a/rounded-$a.svg --treatment off --out design/colour/$a
   done
+  ICONS="plugin pause play stop mute unmute next random favourite monitor browse"
   node $SKILL_DIR/scripts/svg-tools.mjs sheet --size key --columns 7 \
     --title "Colour round 1 - rounded (provisional)" --out specs/001-wallpaper-engine/design/colour-round-1 \
-    design/colour/plugin design/colour/pause design/colour/play design/colour/stop design/colour/mute \
-    design/colour/unmute design/colour/next design/colour/random design/colour/favourite \
-    design/colour/monitor design/colour/browse
+    $(for a in $ICONS; do ls design/colour/$a/rounded-*.svg; done)
+  # colour round 2: framed, sky / violet, then three fluorescent pairs
+  main=""; fluo=""
+  for a in $ICONS; do
+    node $SKILL_DIR/scripts/svg-tools.mjs treat design/icons/$a/framed-$a.svg --treatment all \
+      --accent "#38bdf8" --accent2 "#a78bfa" --out design/colour/$a
+    node $SKILL_DIR/scripts/svg-tools.mjs treat design/icons/$a/framed-$a.svg --treatment off --out design/colour/$a
+    for t in mono flat duotone gradient neon pastel off; do main="$main design/colour/$a/framed-$a-$t.svg"; done
+    for pair in "cyanmagenta #22e5ff #ff3dd8" "limeviolet #b6ff3b #a855f7" "amberpink #ffb020 #ff3d9a"; do
+      set -- $pair; tmp=$(mktemp -d)
+      node $SKILL_DIR/scripts/svg-tools.mjs treat design/icons/$a/framed-$a.svg --treatment neon,gradient \
+        --accent $2 --accent2 $3 --out $tmp
+      mv $tmp/framed-$a-neon.svg design/colour/$a/framed-$a-$1-neon.svg
+      mv $tmp/framed-$a-gradient.svg design/colour/$a/framed-$a-$1-gradient.svg
+      node $SKILL_DIR/scripts/svg-tools.mjs treat design/icons/$a/framed-$a.svg --treatment neon \
+        --accent $3 --accent2 $2 --out $tmp
+      mv $tmp/framed-$a-neon.svg design/colour/$a/framed-$a-$1-neonswap.svg
+      for v in neon neonswap gradient; do fluo="$fluo design/colour/$a/framed-$a-$1-$v.svg"; done
+    done
+  done
+  node $SKILL_DIR/scripts/svg-tools.mjs sheet --size key --columns 7 --title "Colour round 2 - framed" \
+    --out specs/001-wallpaper-engine/design/colour-round-2 $main
+  node $SKILL_DIR/scripts/svg-tools.mjs sheet --size key --columns 9 \
+    --title "Colour round 2 - framed fluorescent" --out specs/001-wallpaper-engine/design/colour-round-2-fluorescent $fluo
   for l in a b c; do node $SKILL_DIR/scripts/svg-tools.mjs mockup design/control-bar-$l.svg \
     --states design/states.json --out design/knob/mockups; done
   node $SKILL_DIR/scripts/svg-tools.mjs sheet --size knob --columns 6 --title "Control bar round 1" \
@@ -172,11 +307,21 @@ Chosen: **pending (the user)**. Animated faces depend on spec FR-019 (first fram
     --states design/key-states.json --out design/key/mockups; done
   node $SKILL_DIR/scripts/svg-tools.mjs sheet --size key --columns 4 --title "Key faces round 1" \
     --out specs/001-wallpaper-engine/design/key-faces-round-1 design/key/mockups
+  # colour round 2: the chosen layout B and key face A
+  node $SKILL_DIR/scripts/svg-tools.mjs mockup design/control-bar-b.svg --states design/states-round-2.json \
+    --out design/knob/mockups-round-2
+  node $SKILL_DIR/scripts/svg-tools.mjs sheet --size knob --columns 6 --title "Control bar B - colour round 2" \
+    --out specs/001-wallpaper-engine/design/control-bar-round-2 design/knob/mockups-round-2
+  node $SKILL_DIR/scripts/svg-tools.mjs mockup design/key-face-a.svg --states design/key-states-round-2.json \
+    --out design/key/mockups-round-2
+  node $SKILL_DIR/scripts/svg-tools.mjs sheet --size key --columns 5 --title "Key face A - colour round 2" \
+    --out specs/001-wallpaper-engine/design/key-faces-round-2 design/key/mockups-round-2
   ```
 
 - `sheet.png`: the optional resvg renderer is not installed, so each `sheet.svg` was rendered with headless
   Chrome on Windows (Chrome's `--headless=new --screenshot` at the sheet's exact size: icons 704x2305,
-  colour 1232x2305, control bar 1248x2641, key faces 704x2509). Text in the mockups uses Segoe UI there;
+  colour rounds 1 and 2 1232x2305, fluorescent 1584x2305, control bar round 1 1248x2641 and round 2
+  1248x1781, key faces round 1 704x2509 and round 2 880x1285). Text in the mockups uses Segoe UI there;
   the device pictures are drawn later by the plugin's Pillow renderer to match the chosen mockups.
 - PNGs for the plugin: `svg-tools.mjs export` in step 6, after the choice. Device pictures (key faces and
   control-bar segments) are rendered at run time by the plugin (step 12); the state names above become the

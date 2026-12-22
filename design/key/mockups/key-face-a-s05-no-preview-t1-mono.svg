@@ -5,6 +5,8 @@
   <g filter="none"><svg x="0" y="0" width="144" height="144" viewBox="0 0 160 160" preserveAspectRatio="xMidYMid slice"></svg></g>
   <svg x="0" y="0" width="144" height="144" viewBox="0 0 160 160" preserveAspectRatio="xMidYMid meet"><g transform="translate(0 -12)"><g fill="none" stroke="#5a5a5a" stroke-width="7" stroke-linejoin="round"><rect x="44" y="50" width="72" height="60" rx="6"/><path d="M52 100 L70 80 L82 92 L92 84 L108 100"/></g><circle cx="96" cy="68" r="6" fill="#5a5a5a"/></g></svg>
   
+  <defs><linearGradient id="kedge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#000000"/><stop offset="1" stop-color="#000000"/></linearGradient><filter id="kedgeGlow" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="2.5"/></filter></defs>
+  <g opacity="0"><g opacity="1" fill="none" stroke="url(#kedge)"><rect x="3" y="3" width="138" height="138" rx="12" stroke-width="6" filter="url(#kedgeGlow)"/><rect x="3" y="3" width="138" height="138" rx="12" stroke-width="3.5"/></g></g>
   
   
   <rect x="102" y="116" width="34" height="20" rx="5" fill="#ffffff"/>

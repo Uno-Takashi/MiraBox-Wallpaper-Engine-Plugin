@@ -5,6 +5,8 @@
   <g filter="none"><svg x="0" y="0" width="144" height="144" viewBox="0 0 160 160" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="skyP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e1b4b"/><stop offset="0.55" stop-color="#7c3aed"/><stop offset="1" stop-color="#f472b6"/></linearGradient></defs><rect width="160" height="160" fill="url(#skyP)"/><circle cx="30" cy="26" r="1.6" fill="#ffffff"/><circle cx="58" cy="16" r="1.2" fill="#ffffff"/><circle cx="84" cy="34" r="1.4" fill="#ffffff"/><circle cx="142" cy="22" r="1.2" fill="#ffffff"/><circle cx="112" cy="62" r="18" fill="#fde68a"/><path d="M0 122 L34 78 L60 102 L92 62 L128 108 L160 84 V160 H0 Z" fill="#3b2a7a"/><path d="M92 62 L80 78 L88 76 L96 84 L104 72 Z" fill="#e9d5ff"/><path d="M0 140 L42 110 L80 132 L120 104 L160 134 V160 H0 Z" fill="#1e1b4b"/></svg></g>
   <svg x="0" y="0" width="144" height="144" viewBox="0 0 160 160" preserveAspectRatio="xMidYMid meet"><g transform="translate(0 -12)"></g></svg>
   
+  <defs><linearGradient id="kedge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#000000"/><stop offset="1" stop-color="#000000"/></linearGradient><filter id="kedgeGlow" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="2.5"/></filter></defs>
+  <g opacity="0"><g opacity="1" fill="none" stroke="url(#kedge)"><rect x="3" y="3" width="138" height="138" rx="12" stroke-width="6" filter="url(#kedgeGlow)"/><rect x="3" y="3" width="138" height="138" rx="12" stroke-width="3.5"/></g></g>
   
   
   <rect x="102" y="116" width="34" height="20" rx="5" fill="#ffffff"/>
