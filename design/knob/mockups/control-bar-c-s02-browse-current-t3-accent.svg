@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 176 112" width="176" height="112">
+  <defs><filter id="grey"><feColorMatrix type="saturate" values="0"/></filter></defs>
+  <rect width="176" height="112" fill="#000000"/>
+  
+  <g filter="none"><svg x="0" y="0" width="176" height="62" viewBox="0 0 160 160" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="seaW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#042f2e"/><stop offset="0.6" stop-color="#0e7490"/><stop offset="1" stop-color="#67e8f9"/></linearGradient></defs><rect width="160" height="160" fill="url(#seaW)"/><circle cx="42" cy="46" r="13" fill="#ecfeff"/><path d="M0 92 C26 80 54 104 80 92 S134 80 160 92 V160 H0 Z" fill="#0891b2"/><path d="M0 112 C26 100 54 124 80 112 S134 100 160 112 V160 H0 Z" fill="#155e75"/><path d="M0 134 C26 122 54 146 80 134 S134 122 160 134 V160 H0 Z" fill="#083344"/></svg></g>
+  <svg x="0" y="0" width="176" height="62" viewBox="0 0 160 160" preserveAspectRatio="xMidYMid meet"><g transform="translate(0 -12)"></g></svg>
+  
+  <circle cx="162" cy="48" r="9" fill="#34d399"/><path d="M157.5 48.0 L160.5 51.0 L166.5 45.0" fill="none" stroke="#000000" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="10" y="84" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="14" fill="#ffffff">Tidal Glow</text>
+  <rect x="8" y="91" width="44" height="16" rx="4" fill="#38bdf8"/>
+  <text x="30" y="103" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11" font-weight="700" fill="#00131c">MON 1</text>
+  <text x="58" y="103" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12" font-weight="600" fill="#34d399">CURRENT</text>
+  <rect x="124" y="6" width="44" height="18" rx="9" fill="#000000" fill-opacity="0.6"/><text x="146" y="19" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12" fill="#ffffff">13/38</text>
+  
+</svg>

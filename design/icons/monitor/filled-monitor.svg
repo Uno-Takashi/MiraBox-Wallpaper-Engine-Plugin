@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 144" width="144" height="144">
+  <path fill="currentColor" fill-rule="evenodd" d="M16 20 H128 V100 H16 Z M28 32 V88 H116 V32 Z"/>
+  <rect fill="currentColor" x="64" y="98" width="16" height="16"/>
+  <rect fill="currentColor" x="40" y="112" width="64" height="12" rx="4"/>
+  <path class="accent" fill="currentColor" d="M34 88 L56 62 L72 78 L84 68 L112 88 Z"/>
+</svg>

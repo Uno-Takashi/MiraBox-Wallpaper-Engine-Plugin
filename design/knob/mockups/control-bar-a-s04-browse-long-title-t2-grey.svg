@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 176 112" width="176" height="112">
+  <defs><filter id="grey"><feColorMatrix type="saturate" values="0"/></filter></defs>
+  <rect width="176" height="112" fill="#000000"/>
+  
+  <g filter="url(#grey)"><svg x="8" y="20" width="72" height="72" viewBox="0 0 160 160" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="cityG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#7e22ce"/></linearGradient></defs><rect width="160" height="160" fill="url(#cityG)"/><circle cx="124" cy="34" r="10" fill="#f0abfc"/><path d="M0 160 V96 H18 V70 H40 V104 H52 V56 H76 V92 H90 V64 H110 V100 H122 V78 H142 V108 H160 V160 Z" fill="#1e1033"/><g fill="#facc15"><rect x="24" y="78" width="5" height="5"/><rect x="31" y="90" width="5" height="5"/><rect x="58" y="64" width="5" height="5"/><rect x="66" y="76" width="5" height="5"/><rect x="96" y="72" width="5" height="5"/><rect x="128" y="86" width="5" height="5"/></g><rect x="0" y="132" width="160" height="4" fill="#f472b6"/></svg></g>
+  <svg x="8" y="20" width="72" height="72" viewBox="0 0 160 160" preserveAspectRatio="xMidYMid meet"><g transform="translate(0 -12)"></g></svg>
+  
+  
+  <rect x="138" y="8" width="32" height="18" rx="4" fill="#ffffff"/>
+  <text x="154" y="21.5" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#000000">ALL</text>
+  <text x="88" y="48" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13" fill="#ffffff">Neon Rain</text>
+  <text x="88" y="64" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13" fill="#ffffff">Over the Ol...</text>
+  <text x="88" y="86" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12" font-weight="600" fill="#a3a3a3">WEB</text>
+  <text x="168" y="104" text-anchor="end" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12" fill="#8a8a8a">27/38</text>
+  
+</svg>

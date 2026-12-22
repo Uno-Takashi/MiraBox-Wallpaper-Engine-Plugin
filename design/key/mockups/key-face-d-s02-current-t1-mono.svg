@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 144" width="144" height="144">
+  <defs><filter id="grey"><feColorMatrix type="saturate" values="0"/></filter></defs>
+  <rect width="144" height="144" fill="#000000"/>
+  
+  <g filter="none"><svg x="0" y="0" width="144" height="108" viewBox="0 0 160 160" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="seaW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#042f2e"/><stop offset="0.6" stop-color="#0e7490"/><stop offset="1" stop-color="#67e8f9"/></linearGradient></defs><rect width="160" height="160" fill="url(#seaW)"/><circle cx="42" cy="46" r="13" fill="#ecfeff"/><path d="M0 92 C26 80 54 104 80 92 S134 80 160 92 V160 H0 Z" fill="#0891b2"/><path d="M0 112 C26 100 54 124 80 112 S134 100 160 112 V160 H0 Z" fill="#155e75"/><path d="M0 134 C26 122 54 146 80 134 S134 122 160 134 V160 H0 Z" fill="#083344"/></svg></g>
+  <svg x="0" y="0" width="144" height="108" viewBox="0 0 160 160" preserveAspectRatio="xMidYMid meet"><g transform="translate(0 -12)"></g></svg>
+  
+  
+  <g fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"><rect x="10" y="117" width="22" height="15" rx="2"/><path d="M21 132 V137 M15 138 H27"/></g>
+  <text x="38" y="131" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="14" font-weight="700" fill="#ffffff">2</text>
+  <text x="136" y="131" text-anchor="end" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11" font-weight="700" fill="#ffffff"></text>
+  <circle cx="126" cy="126" r="9" fill="#ffffff"/><path d="M121.5 126.0 L124.5 129.0 L130.5 123.0" fill="none" stroke="#000000" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

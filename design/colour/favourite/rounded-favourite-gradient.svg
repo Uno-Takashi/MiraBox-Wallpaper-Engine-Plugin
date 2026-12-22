@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 144" width="144" height="144">
+<defs><linearGradient id="sdt-gradient" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="144" y2="144"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs>
+<rect width="144" height="144" fill="#111418"/>
+<g color="#ffffff" transform="translate(0 0) scale(1)">
+
+  <g fill="none" stroke="url(#sdt-gradient)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+    <polygon points="72.0,22.0 86.7,55.8 123.4,59.3 95.8,83.7 103.7,119.7 72.0,101.0 40.3,119.7 48.2,83.7 20.6,59.3 57.3,55.8"/>
+  </g>
+
+</g>
+</svg>

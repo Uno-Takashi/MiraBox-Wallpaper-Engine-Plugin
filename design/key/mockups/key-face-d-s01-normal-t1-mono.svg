@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 144" width="144" height="144">
+  <defs><filter id="grey"><feColorMatrix type="saturate" values="0"/></filter></defs>
+  <rect width="144" height="144" fill="#000000"/>
+  
+  <g filter="none"><svg x="0" y="0" width="144" height="108" viewBox="0 0 160 160" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="skyP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e1b4b"/><stop offset="0.55" stop-color="#7c3aed"/><stop offset="1" stop-color="#f472b6"/></linearGradient></defs><rect width="160" height="160" fill="url(#skyP)"/><circle cx="30" cy="26" r="1.6" fill="#ffffff"/><circle cx="58" cy="16" r="1.2" fill="#ffffff"/><circle cx="84" cy="34" r="1.4" fill="#ffffff"/><circle cx="142" cy="22" r="1.2" fill="#ffffff"/><circle cx="112" cy="62" r="18" fill="#fde68a"/><path d="M0 122 L34 78 L60 102 L92 62 L128 108 L160 84 V160 H0 Z" fill="#3b2a7a"/><path d="M92 62 L80 78 L88 76 L96 84 L104 72 Z" fill="#e9d5ff"/><path d="M0 140 L42 110 L80 132 L120 104 L160 134 V160 H0 Z" fill="#1e1b4b"/></svg></g>
+  <svg x="0" y="0" width="144" height="108" viewBox="0 0 160 160" preserveAspectRatio="xMidYMid meet"><g transform="translate(0 -12)"></g></svg>
+  
+  
+  <g fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"><rect x="10" y="117" width="22" height="15" rx="2"/><path d="M21 132 V137 M15 138 H27"/></g>
+  <text x="38" y="131" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="14" font-weight="700" fill="#ffffff">1</text>
+  <text x="136" y="131" text-anchor="end" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11" font-weight="700" fill="#a3a3a3"></text>
+  
+</svg>

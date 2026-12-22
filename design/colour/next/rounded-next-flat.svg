@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 144" width="144" height="144">
+
+<rect width="144" height="144" fill="#111418"/>
+<g color="#38bdf8" transform="translate(0 0) scale(1)">
+
+  <g fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M32 32 L92 72 L32 112 Z"/>
+    <path class="accent" stroke="#38bdf8" fill="none" d="M106 36 V108" color="#38bdf8"/>
+  </g>
+
+</g>
+</svg>
