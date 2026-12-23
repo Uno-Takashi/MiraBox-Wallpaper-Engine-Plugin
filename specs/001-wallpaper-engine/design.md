@@ -13,7 +13,9 @@ files.
 | 2026-12-23 | Control-bar layout: **B**, full-bleed preview with a shaded caption and title | the user |
 | 2026-12-23 | Favourite key face: **A**, full-bleed preview, monitor badge bottom right, current check top right | the user |
 | 2026-12-23 | Pause, Play, Mute and Unmute as **separate stateless keys** (spec FR-010) | the user |
-| open | Icon colours, control-bar colour themes besides `mono`, key-face themes (round 2 below) | the user |
+| 2026-12-23 | Icon colours: **sky / violet gradient** (colour round 2, sheet 1, column "gradient": D, K, R, Y, AF, AM, AT, BA, BH, BO, BV) | the user |
+| 2026-12-23 | Themes for the control bar and key faces: **mono** (default), **gradient** (sky / violet with amber warnings), **grey** (greyscale previews) | the user |
+| 2026-12-23 | Wallpaper volume knob (US8): built; its control-bar picture is the agent's proposal below, waiting for the user's review | the user / agent |
 
 Every preview picture in these sheets ("Aurora Peaks", "Tidal Glow", "Night Market" and the grey
 placeholders) is placeholder art drawn for this project. No Workshop image or Wallpaper Engine asset is used.
@@ -126,7 +128,9 @@ neon (glyph in the first colour, frame in the second), neon swapped (the other w
 Agent's note: the lime / violet gradient turns greyish in the middle (F, O, X ...); its neon versions keep
 both colours clean.
 
-Chosen: **pending (the user)**. Off state: **pending** (G, N, U ... in sheet 1 is the dim grey candidate).
+Chosen (2026-12-23): **gradient** with the sky / violet pair (sheet 1: D, K, R, Y, AF, AM, AT, BA, BH, BO, BV).
+The plugin also keeps the white **mono** versions (sheet 1: A, H, O ...) for keys set to the `mono` and `grey`
+themes. No separate off picture: a key that cannot act is dimmed with a "not running" caption by the renderer.
 
 ## Control bar
 
@@ -204,7 +208,27 @@ gradient line along the bottom edge of the segment (dimmed when Wallpaper Engine
 | not-running | AW | AX | AY | AZ | BA | BB |
 | setup | BC | BD | BE | BF | BG | BH |
 
-Chosen themes besides `mono`: **pending (the user)**.
+Chosen themes (2026-12-23): **mono** (default), **gradient** and **grey**. The `gradient` theme of the plugin
+combines the chosen sky / violet pair with the status colours of `accent`: badges and the bottom edge in the
+sky-to-violet gradient (`#38bdf8` to `#a78bfa`), the current check in sky, the pending ring in violet, "not
+running" and "set up" in amber (`#f5a623`).
+
+## Wallpaper volume knob (US8): the agent's proposal, for the user's review
+
+The user chose to build the volume knob after the control-bar rounds, so it has no round of its own yet. This
+proposal follows the skill's default control-bar layout (label, value, level bar) in the chosen themes:
+[design/volume-knob-round-1/sheet.png](design/volume-knob-round-1/sheet.png) (`design/control-bar-volume.svg`
+with `design/volume-states.json`; `grey` draws like `mono`, since the knob shows no preview).
+
+| State | mono | gradient |
+|---|---|---|
+| normal (45 %) | A | B |
+| pending (50 %, not yet confirmed) | C | D |
+| muted | E | F |
+| no-sound (Wallpaper Engine has no audio session) | G | H |
+| not-running | I | J |
+
+Status: **waiting for the user's review** (spec SC-008); the renderer draws it this way until then.
 
 ## Key faces
 
@@ -248,7 +272,24 @@ gradient border just inside the key, dimmed when Wallpaper Engine is not running
 | no-preview | U | V | W | X | Y |
 | missing | Z | AA | AB | AC | AD |
 
-Chosen themes besides `mono`: **pending (the user)**; normally the same as the control bar's.
+Chosen themes (2026-12-23): the same as the control bar's (**mono**, **gradient**, **grey**); the gradient
+theme draws the key's border as in the neon columns, in sky to violet.
+
+## Final icons (`design/final/`)
+
+The images the plugin ships, from the chosen framed family: the colour treatment is the sky / violet gradient,
+and every key picture also has a white `-mono` version for the `mono` and `grey` themes.
+
+| File | Size | From | Used as |
+|---|---|---|---|
+| `plugin.svg` | 144x144 | framed plugin, gradient | the plugin icon |
+| `category.svg` | 56x56 | framed plugin, white on transparent | the category icon in the actions list |
+| `icon-{pause,play,mute,unmute,favourite,current,browse,volume}.svg` | 72x72 | framed pause, play, mute, unmute, favourite, monitor, browse, unmute; gradient | the action icons |
+| `key-{pause,play,mute,unmute,favourite,current}.svg` and `-mono.svg` | 144x144 | the same icons, gradient and mono | key faces (the manifest's state images and the renderer's base pictures) |
+| `knob-{browse,volume}.svg` and `-mono.svg` | 176x112 | the icon centred on black | the knob actions' state images before the plugin draws |
+
+`scripts/export_icons.py` renders them into `com.unotakashi.wallpaperengine.sdPlugin/static/img/` with headless
+Chrome.
 
 ## Regenerating
 

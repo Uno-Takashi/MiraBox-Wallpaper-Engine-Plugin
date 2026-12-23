@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-22
 
-**Status**: Draft (waiting for the user's confirmation and answers to two questions: FR-019, FR-030)
+**Status**: Clarified (2026-12-23); feasibility approved as go with limits
 
 **Input**: User description: "MiraBox Wallpaper Engine Plugin: a MiraBox Stream Dock plugin that controls
 Wallpaper Engine (Steam, 2.8.42) and shows its wallpapers on keys and knobs. Device: N4 Pro (keys and knobs
@@ -24,10 +24,20 @@ Engine."
 
 - Q: Pause/Play and Mute/Unmute: two stateless keys each, a toggle that shows the last command sent, or both?
   → A: Separate stateless keys: Pause, Play, Mute and Unmute, each always showing its own icon; no toggle.
+- Q: Which user stories does the first release contain? → A: User Stories 1, 2, 3, 4, 5 and 8 (pause and play,
+  favourite key, browser knob, current wallpaper, mute and unmute, wallpaper volume knob); Stop, Next and
+  Random (User Stories 6 and 7) come in a later feature.
+- Q: How are animated previews (GIF, WebP) shown? → A: The first frame only.
+- Q: Build the wallpaper volume knob through the Windows per-app volume? → A: Yes; the read-only listing of the
+  Windows audio sessions is done later with the user present.
+- Q: Icon colours and themes? → A: Icons in the sky / violet gradient (framed family); controls in `mono` by
+  default, with the `gradient` theme (sky / violet, warnings in amber) and the `grey` theme (greyscale
+  previews) as settings.
 
 ## User Scenarios & Testing *(mandatory)*
 
-Priorities below are proposed. Which stories the first release contains is the user's choice (FR-030).
+The first release contains User Stories 1 to 5 and 8 (FR-030); User Stories 6 and 7 stay here for a later
+feature and are not built now.
 "Sent" always means sent to the running Wallpaper Engine; "Wallpaper Engine not running" means no Wallpaper
 Engine process runs for the signed-in user.
 
@@ -166,7 +176,7 @@ it is muted, so Mute and Unmute are two separate keys, each always showing its o
 
 ---
 
-### User Story 6 - Stop every wallpaper (Priority: P3)
+### User Story 6 - Stop every wallpaper (Priority: P3, later feature)
 
 The user stops all wallpapers to free the graphics card and memory; Play (User Story 1) resumes them.
 
@@ -182,7 +192,7 @@ The user stops all wallpapers to free the graphics card and memory; Play (User S
 
 ---
 
-### User Story 7 - Next and random wallpaper (Priority: P3)
+### User Story 7 - Next and random wallpaper (Priority: P3, later feature)
 
 A Next key moves the playlist on the chosen monitor (or all monitors) to its next wallpaper. A Random key opens
 a random installed wallpaper on the chosen monitor, picked by the plugin from the wallpapers that pass the
@@ -204,13 +214,14 @@ commands.
 
 ---
 
-### User Story 8 - Wallpaper volume knob (Priority: P3)
+### User Story 8 - Wallpaper volume knob (Priority: P2)
 
 A knob changes the volume of Wallpaper Engine's own sound in Windows (its per-app volume), not the system
 volume. The segment shows the volume; pressing mutes or unmutes Wallpaper Engine's sound in Windows. Unlike
 the Mute key, this state can be read back.
 
-**Why this priority**: needs a check that Wallpaper Engine has its own audio session (unverified).
+**Why this priority**: the user wants it in the first release; whether Wallpaper Engine has its own audio
+session is checked read-only with the user present (unverified until then).
 
 **Independent Test**: a fake audio-session port with a recorded volume; turn and press through the fake Stream
 Dock and check the requested volumes.
@@ -259,9 +270,10 @@ Safety (from the constitution):
 - **FR-002**: Before each command the plugin MUST confirm that Wallpaper Engine runs for the signed-in user
   and send the command to that running program; otherwise it MUST send nothing and show "not running".
 - **FR-003**: The plugin MUST NOT start, quit, restart or reconfigure Wallpaper Engine or its service.
-- **FR-004**: The plugin MUST send only these requests: pause everything, resume everything, stop everything,
-  mute everything, unmute everything, open a wallpaper on one monitor or on all monitors, next wallpaper of a
-  playlist on one monitor or on all monitors. Undocumented commands and anything that changes Workshop
+- **FR-004**: The plugin MUST send only these requests: pause everything, resume everything, mute everything,
+  unmute everything, open a wallpaper on one monitor or on all monitors. Stop everything and next wallpaper
+  join the list only with User Stories 6 and 7. The command line MAY also ask, when the user runs it, which
+  wallpaper a monitor shows (a read-only request). Undocumented commands and anything that changes Workshop
   subscriptions MUST NOT be sent.
 - **FR-005**: The plugin MUST NOT write, move or delete any file of Wallpaper Engine or Steam.
 - **FR-006**: The plugin MUST NOT read, log or show the mobile pairing secret in Wallpaper Engine's
@@ -285,24 +297,25 @@ Keys and knobs:
 - **FR-013**: The Current wallpaper control MUST show the preview and title of the wallpaper on its monitor,
   update within 5 s of a change, show "unknown" when it cannot know, and on press open the Workshop page (for
   Workshop items) without sending anything to Wallpaper Engine.
-- **FR-014**: The Stop, Next and Random keys MUST behave as in User Stories 6 and 7; Random MUST pick only
-  wallpapers that pass the content filter and differ from the current one.
+- **FR-014**: (Later feature) The Stop, Next and Random keys MUST behave as in User Stories 6 and 7; Random
+  MUST pick only wallpapers that pass the content filter and differ from the current one.
 - **FR-015**: The Wallpaper volume knob MUST change only Wallpaper Engine's per-app volume in Windows, in steps
   of 5 between 0 and 100, coalesce fast turns, mute on press, and show "no sound" without an audio session.
 - **FR-016**: Every control MUST show a change at once (pending), then confirm it from Wallpaper Engine's files
   where they can tell, and fall back to the real state (or "unknown") after a timeout.
-- **FR-017**: Monitor targets MUST be Wallpaper Engine's monitors (plus All), labelled with the Windows display
-  name and size where they can be matched.
+- **FR-017**: Monitor targets MUST be Wallpaper Engine's monitors (plus All), labelled by Wallpaper Engine's
+  monitor number; Windows display names and sizes are added only once the mapping is verified with the user.
 - **FR-018**: Previews of wallpapers not rated "Everyone" MUST be hidden unless the user turns on a setting.
-- **FR-019**: Animated previews (GIF, WebP) MUST be shown as [NEEDS CLARIFICATION: the first frame only, an
-  animation option that is off by default, or always animated?].
+- **FR-019**: Animated previews (GIF, WebP) MUST be shown as their first frame only.
 - **FR-020**: When Wallpaper Engine's files cannot be read, command keys MUST keep working and display
   controls MUST show "unknown".
+- **FR-021**: Every key and knob MUST offer three themes: `mono` (the default, white on black), `gradient`
+  (sky / violet, warnings in amber) and `grey` (as mono, with previews in greyscale).
 
 Product and quality:
 
-- **FR-030**: The first release MUST contain [NEEDS CLARIFICATION: which user stories? Proposed: 1, 2, 3, 4
-  and 5; then 6, 7 and 8 in a later feature].
+- **FR-030**: The first release MUST contain User Stories 1, 2, 3, 4, 5 and 8; User Stories 6 and 7 come in a
+  later feature.
 - **FR-031**: The plugin MUST run on Windows only and say so in its manifest and documents.
 - **FR-032**: The plugin MUST be labelled unofficial, not affiliated with or endorsed by Wallpaper Engine or
   its developers, Valve or Steam, or MiraBox.
@@ -360,6 +373,8 @@ Product and quality:
 - Showing whether Wallpaper Engine is really paused, stopped or muted, and its own volume level (Wallpaper
   Engine cannot report them).
 - Pausing or muting one monitor only (Wallpaper Engine applies those to every monitor).
+- In this feature: the Stop, Next and Random keys (User Stories 6 and 7), animated key faces, and Windows
+  display names on the monitor targets.
 - Playlist and profile keys, the desktop-icons toggle, clearing a monitor, property presets, the property and
   scheme-colour knobs, pop-out windows and an undo key (candidates for later features; see research.md).
 - Subscribing to, downloading or removing Workshop items; editing Wallpaper Engine's settings.

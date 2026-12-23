@@ -13,7 +13,7 @@
 
 ## Requirement Completeness
 
-- [ ] No [NEEDS CLARIFICATION] markers remain
+- [x] No [NEEDS CLARIFICATION] markers remain
 - [x] Requirements are testable and unambiguous
 - [x] Success criteria are measurable
 - [x] Success criteria are technology-agnostic (no implementation details)
@@ -36,6 +36,9 @@
   keys; recorded under Clarifications in the spec). Two `[NEEDS CLARIFICATION]` markers remain, both for the
   user: FR-019 (animated previews) and FR-030 (which user stories the first release contains). `research.md`
   lists the evidence for each (D3, D2).
+- Validation run 3 (2026-12-23): the user answered the remaining questions (first release: User Stories 1 to 5
+  and 8; first frame only; the volume knob is built; themes mono, gradient and grey). No markers remain; every
+  item passes.
 - The spec names Wallpaper Engine, MiraBox Stream Dock and Windows because they are the product's subject;
   "Independent Test" lines name the fakes the tests use, as the building-streamdock-integrations skill asks.
   Commands, file names and libraries are left to `plan.md` and `contracts/`.

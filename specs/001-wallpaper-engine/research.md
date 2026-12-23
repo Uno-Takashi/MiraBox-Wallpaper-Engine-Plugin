@@ -6,7 +6,9 @@ files, the process list or the web. No `-control` command was run, not even `get
 
 ## Feasibility verdict
 
-- **Decision**: **Go with limits** (proposed). Not yet approved by the user.
+- **Decision**: **Go with limits**, approved by the user on 2026-12-23 (answer: approve Wallpaper Engine
+  among the plugins "to build with limits"). The read-only checks and command tests in "Open questions" happen
+  later, with the user present.
 - **Rationale**: Wallpaper Engine has an official command-line control (`wallpaper64.exe -control <command>`)
   that a plugin running as the signed-in user can call, and its local files give the installed wallpapers,
   titles, previews and the current wallpaper per monitor. Every control in the spec can be built, but some only
@@ -38,8 +40,7 @@ files, the process list or the web. No `-control` command was run, not even `get
 
 ## Decisions for the user
 
-Each needs an answer before `speckit-plan`; D1 to D3 are also the `[NEEDS CLARIFICATION]` markers in the spec.
-D1 is answered (2026-12-23); D2 to D5 are open.
+All answered by the user on 2026-12-23 and recorded under Clarifications in the spec.
 
 ### D1. Pause/Play and Mute/Unmute: stateless keys or a toggle (FR-010)
 
@@ -55,6 +56,9 @@ Not offered: detecting the paused state from the process's CPU load (unmeasured,
 
 ### D2. Which features first (FR-030)
 
+**Answered on 2026-12-23: A plus the volume knob** (US1, US2, US3, US4, US5 and US8; Stop, Next and Random
+later).
+
 | Option | Contents |
 |---|---|
 | A. Proposed first release | Pause/Play (US1), Favourite key (US2), Browser knob (US3), Current wallpaper (US4), Mute (US5) |
@@ -67,6 +71,8 @@ window, undo of the last wallpaper change.
 
 ### D3. Animated key faces (FR-019)
 
+**Answered on 2026-12-23: A, first frame only.**
+
 8 of the 20 Workshop previews here are animated GIFs and one is an animated WebP with the wrong extension.
 
 | Option | Trade-off |
@@ -77,12 +83,17 @@ window, undo of the last wallpaper change.
 
 ### D4. Volume knob through the Windows per-app audio session (US8)
 
+**Answered on 2026-12-23: A, build it.** The read-only listing of the audio sessions happens later with the
+user present; until then the knob is tested with fakes only.
+
 | Option | Trade-off |
 |---|---|
 | A. Include it, after a read-only probe | Reads and sets the volume of `wallpaper64.exe`'s audio session with Windows Core Audio, as the Corsair headset plugin does for its output; reads back the real value. Needs a read-only listing of the audio sessions with the user present: web wallpapers may play sound from helper processes instead |
 | B. Leave it out | No volume control; the Mute key only |
 
 ### D5. Approve the verdict and the probes
+
+**Answered on 2026-12-23: verdict approved (go with limits).** The probes run later, with the user present.
 
 Approve "go with limits" (or stop), and allow the read-only checks and the command tests in "Open questions"
 with the user present (the first one, `getWallpaper`, is read-only but still a `-control` command).
