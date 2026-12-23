@@ -228,8 +228,14 @@ No `-control` command was sent, not even `getWallpaper`.
   Stream Dock runtime, the property inspector protocol, the plugin process against a fake Stream Dock
   (`tests/e2e`, `scripts/exe_smoke.py --source`, the skill's `fake-streamdock.mjs`), `check-plugin.mjs`. A knob step
   through 500 wallpapers takes about 12 ms on the development machine (SC-005).
-- Verified only in CI (after the first push): the Windows build, the frozen binaries' smoke tests, the comtypes
-  binding loading (`wallpaper-controls doctor`).
+- Verified in a local Windows build (2026-12-23, Windows clone, uv's CPython 3.12.16, PyInstaller 6.22.3), with the
+  simulator only (no real Wallpaper Engine data read): the test suite passes on Windows (457 passed, 2 skipped:
+  the opt-in live audio test and a symbolic-link test); `WallpaperControls.exe` passes `scripts/exe_smoke.py
+  --simulator-only` and its log holds no user name; `wallpaper-controls.exe --simulator doctor / status / pause`
+  work and the comtypes binding loads in the frozen binary; `scripts/licenses.py` lists 9 components;
+  `scripts/package.py` builds both archives.
+- To be verified in CI after the first push: the same on a clean windows-latest runner, plus the read-only parts of
+  the smoke tests.
 - Verified only from documentation: every `-control` command and its parameters.
 - Not verified (needs the user present): delay per command; no console window flashing; capturing
   `getWallpaper` stdout from Python; how `-monitor` indexes map to the displays; whether `-location Monitor0` is
