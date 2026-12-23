@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 144" width="144" height="144">
+
+<rect width="144" height="144" fill="#111418"/>
+<g color="#ffffff" transform="translate(0 0) scale(1)">
+
+  <rect class="accent" x="16" y="16" width="112" height="112" rx="24" fill="none" stroke="#38bdf8" stroke-width="6" color="#38bdf8"/>
+  <g transform="translate(72 72) scale(0.56) translate(-72 -72)">
+    <rect fill="currentColor" x="36" y="28" width="26" height="88" rx="3"/>
+    <rect fill="currentColor" x="82" y="28" width="26" height="88" rx="3"/>
+  </g>
+
+</g>
+</svg>

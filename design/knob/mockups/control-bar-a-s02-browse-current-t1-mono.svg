@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 176 112" width="176" height="112">
+  <defs><filter id="grey"><feColorMatrix type="saturate" values="0"/></filter></defs>
+  <rect width="176" height="112" fill="#000000"/>
+  
+  <g filter="none"><svg x="8" y="20" width="72" height="72" viewBox="0 0 160 160" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="seaW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#042f2e"/><stop offset="0.6" stop-color="#0e7490"/><stop offset="1" stop-color="#67e8f9"/></linearGradient></defs><rect width="160" height="160" fill="url(#seaW)"/><circle cx="42" cy="46" r="13" fill="#ecfeff"/><path d="M0 92 C26 80 54 104 80 92 S134 80 160 92 V160 H0 Z" fill="#0891b2"/><path d="M0 112 C26 100 54 124 80 112 S134 100 160 112 V160 H0 Z" fill="#155e75"/><path d="M0 134 C26 122 54 146 80 134 S134 122 160 134 V160 H0 Z" fill="#083344"/></svg></g>
+  <svg x="8" y="20" width="72" height="72" viewBox="0 0 160 160" preserveAspectRatio="xMidYMid meet"><g transform="translate(0 -12)"></g></svg>
+  
+  <circle cx="73" cy="85" r="9" fill="#ffffff"/><path d="M68.5 85.0 L71.5 88.0 L77.5 82.0" fill="none" stroke="#000000" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="138" y="8" width="32" height="18" rx="4" fill="#ffffff"/>
+  <text x="154" y="21.5" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#000000">1</text>
+  <text x="88" y="48" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13" fill="#ffffff">Tidal Glow</text>
+  <text x="88" y="64" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13" fill="#ffffff"></text>
+  <text x="88" y="86" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12" font-weight="600" fill="#ffffff">CURRENT</text>
+  <text x="168" y="104" text-anchor="end" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12" fill="#8a8a8a">13/38</text>
+  
+</svg>

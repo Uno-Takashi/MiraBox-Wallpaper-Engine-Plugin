@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 176 112" width="176" height="112">
+  <defs><filter id="grey"><feColorMatrix type="saturate" values="0"/></filter></defs>
+  <rect width="176" height="112" fill="#000000"/>
+  <rect x="0" y="0" width="176" height="62" fill="#262626"/>
+  <g filter="url(#grey)"><svg x="0" y="0" width="176" height="62" viewBox="0 0 160 160" preserveAspectRatio="xMidYMid slice"></svg></g>
+  <svg x="0" y="0" width="176" height="62" viewBox="0 0 160 160" preserveAspectRatio="xMidYMid meet"><g transform="translate(0 -12)"><g fill="none" stroke="#5a5a5a" stroke-width="7" stroke-linejoin="round"><rect x="44" y="50" width="72" height="60" rx="6"/><path d="M52 100 L70 80 L82 92 L92 84 L108 100"/></g><circle cx="96" cy="68" r="6" fill="#5a5a5a"/></g></svg>
+  
+  
+  <text x="10" y="84" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="14" fill="#ffffff">Untitled</text>
+  <rect x="8" y="91" width="44" height="16" rx="4" fill="#ffffff"/>
+  <text x="30" y="103" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11" font-weight="700" fill="#000000">MON 1</text>
+  <text x="58" y="103" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12" font-weight="600" fill="#8a8a8a">NO PREVIEW</text>
+  <rect x="124" y="6" width="44" height="18" rx="9" fill="#000000" fill-opacity="0.6"/><text x="146" y="19" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12" fill="#ffffff">31/38</text>
+  
+</svg>

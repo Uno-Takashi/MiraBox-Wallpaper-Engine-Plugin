@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 144" width="144" height="144">
+  <defs><filter id="grey"><feColorMatrix type="saturate" values="0"/></filter></defs>
+  <rect width="144" height="144" fill="#000000"/>
+  
+  <rect x="9" y="9" width="126" height="126" rx="12" fill="none" stroke="#8a8a8a" stroke-width="2"/>
+  <rect x="14" y="14" width="116" height="116" fill="#262626"/>
+  <g filter="none"><svg x="14" y="14" width="116" height="116" viewBox="0 0 160 160" preserveAspectRatio="xMidYMid slice"></svg></g>
+  <svg x="14" y="14" width="116" height="116" viewBox="0 0 160 160" preserveAspectRatio="xMidYMid meet"><g transform="translate(0 -12)"><g fill="none" stroke="#5a5a5a" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"><path d="M44 50 H116 V110 H44 Z"/><path d="M62 62 L98 98 M98 62 L62 98"/></g></g></svg>
+  
+  
+  <rect x="6" y="114" width="34" height="22" rx="5" fill="#ffffff"/>
+  <text x="23" y="129.5" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13" font-weight="700" fill="#000000">1</text>
+  <rect x="48" y="114" width="88" height="20" rx="5" fill="#000000" fill-opacity="0.75"/><text x="92.0" y="128" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11" font-weight="700" fill="#ffffff">MISSING</text>
+</svg>

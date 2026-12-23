@@ -1,0 +1,14 @@
+{
+  "description": "States and themes of the wallpaper volume knob (US8) for svg-tools.mjs mockup. level is the bar width in pixels (0 to 152); levelFill is url(#bar) for the gradient theme.",
+  "themes": {
+    "mono": {"bg": "#000000", "fg": "#ffffff", "value": "#ffffff", "faded": "#6b6b6b", "track": "#333333", "levelFill": "#ffffff", "bar1": "#000000", "bar2": "#000000", "edgeOpacity": "0", "normal": "#a3a3a3", "pending": "#ffffff", "muted": "#ffffff", "warn": "#ffffff", "unknown": "#8a8a8a"},
+    "gradient": {"bg": "#000000", "fg": "#ffffff", "value": "#ffffff", "faded": "#6b6b6b", "track": "#1e2a3a", "levelFill": "url(#bar)", "bar1": "#38bdf8", "bar2": "#a78bfa", "edgeOpacity": "1", "normal": "#38bdf8", "pending": "#a78bfa", "muted": "#f5a623", "warn": "#f5a623", "unknown": "#8a8a8a"}
+  },
+  "states": [
+    {"name": "normal", "tone": "normal", "values": {"caption": "", "value": "45", "unit": "%", "unitX": "52", "level": 68}},
+    {"name": "pending", "tone": "pending", "flags": {"pending": true}, "values": {"caption": "", "value": "50", "unit": "%", "unitX": "52", "level": 76}},
+    {"name": "muted", "tone": "muted", "valueTone": "faded", "values": {"caption": "MUTED", "value": "45", "unit": "%", "unitX": "52", "level": 68}},
+    {"name": "no-sound", "tone": "unknown", "valueTone": "faded", "values": {"caption": "NO SOUND", "value": "--", "unit": "", "unitX": "52", "level": 0}},
+    {"name": "not-running", "tone": "warn", "valueTone": "faded", "values": {"caption": "NOT RUNNING", "value": "--", "unit": "", "unitX": "52", "level": 0}}
+  ]
+}

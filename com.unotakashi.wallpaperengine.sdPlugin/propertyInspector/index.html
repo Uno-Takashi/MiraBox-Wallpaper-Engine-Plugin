@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <title>Wallpaper Engine Controls</title>
+  <link rel="stylesheet" href="pi.css" />
+</head>
+
+<body>
+  <div class="row" data-for="favourite">
+    <label for="wallpaper">Wallpaper</label>
+    <select id="wallpaper" data-setting="wallpaper" data-default="">
+      <option value="">Choose a wallpaper</option>
+    </select>
+  </div>
+  <div class="row" data-for="favourite browse current">
+    <label for="monitor">Monitor</label>
+    <select id="monitor" data-setting="monitor" data-default="">
+      <option value="">All monitors</option>
+    </select>
+  </div>
+  <div class="row" data-for="favourite browse current">
+    <label for="previews">Previews</label>
+    <select id="previews" data-setting="previews" data-default="everyone">
+      <option value="everyone">Only wallpapers rated Everyone</option>
+      <option value="all">Every wallpaper</option>
+    </select>
+  </div>
+  <div class="row">
+    <label for="theme">Theme</label>
+    <select id="theme" data-setting="theme" data-default="mono">
+      <option value="mono">White (like Stream Dock)</option>
+      <option value="gradient">Sky to violet</option>
+      <option value="grey">White, greyscale previews</option>
+    </select>
+  </div>
+  <div class="row">
+    <label for="folder">Folder</label>
+    <input id="folder" data-setting="folder" data-default="" type="text" spellcheck="false"
+      placeholder="Found through Steam" />
+  </div>
+  <p class="hint">Folder: only if Wallpaper Engine is not found; the folder that holds wallpaper64.exe.</p>
+  <div class="row">
+    <span class="label">Status</span>
+    <span id="status">Asking the plugin...</span>
+    <button type="button" id="refresh" title="Read Wallpaper Engine's files again">&#x21bb;</button>
+  </div>
+  <p class="hint" data-for="pause play mute unmute">Wallpaper Engine cannot report whether it is paused or muted: this
+    key only sends its command, and only while Wallpaper Engine is running.</p>
+  <p class="hint" data-for="volume">Changes Wallpaper Engine's own volume in Windows, not the system volume.</p>
+  <p class="hint">Unofficial: not affiliated with Wallpaper Engine, Valve or MiraBox.</p>
+  <script src="pi.js"></script>
+</body>
+
+</html>

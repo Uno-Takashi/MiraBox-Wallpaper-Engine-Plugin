@@ -1,0 +1,178 @@
+[
+  {
+    "label": "A",
+    "file": "design/icons/plugin/filled-plugin.svg"
+  },
+  {
+    "label": "B",
+    "file": "design/icons/plugin/framed-plugin.svg"
+  },
+  {
+    "label": "C",
+    "file": "design/icons/plugin/outline-plugin.svg"
+  },
+  {
+    "label": "D",
+    "file": "design/icons/plugin/rounded-plugin.svg"
+  },
+  {
+    "label": "E",
+    "file": "design/icons/pause/filled-pause.svg"
+  },
+  {
+    "label": "F",
+    "file": "design/icons/pause/framed-pause.svg"
+  },
+  {
+    "label": "G",
+    "file": "design/icons/pause/outline-pause.svg"
+  },
+  {
+    "label": "H",
+    "file": "design/icons/pause/rounded-pause.svg"
+  },
+  {
+    "label": "I",
+    "file": "design/icons/play/filled-play.svg"
+  },
+  {
+    "label": "J",
+    "file": "design/icons/play/framed-play.svg"
+  },
+  {
+    "label": "K",
+    "file": "design/icons/play/outline-play.svg"
+  },
+  {
+    "label": "L",
+    "file": "design/icons/play/rounded-play.svg"
+  },
+  {
+    "label": "M",
+    "file": "design/icons/stop/filled-stop.svg"
+  },
+  {
+    "label": "N",
+    "file": "design/icons/stop/framed-stop.svg"
+  },
+  {
+    "label": "O",
+    "file": "design/icons/stop/outline-stop.svg"
+  },
+  {
+    "label": "P",
+    "file": "design/icons/stop/rounded-stop.svg"
+  },
+  {
+    "label": "Q",
+    "file": "design/icons/mute/filled-mute.svg"
+  },
+  {
+    "label": "R",
+    "file": "design/icons/mute/framed-mute.svg"
+  },
+  {
+    "label": "S",
+    "file": "design/icons/mute/outline-mute.svg"
+  },
+  {
+    "label": "T",
+    "file": "design/icons/mute/rounded-mute.svg"
+  },
+  {
+    "label": "U",
+    "file": "design/icons/unmute/filled-unmute.svg"
+  },
+  {
+    "label": "V",
+    "file": "design/icons/unmute/framed-unmute.svg"
+  },
+  {
+    "label": "W",
+    "file": "design/icons/unmute/outline-unmute.svg"
+  },
+  {
+    "label": "X",
+    "file": "design/icons/unmute/rounded-unmute.svg"
+  },
+  {
+    "label": "Y",
+    "file": "design/icons/next/filled-next.svg"
+  },
+  {
+    "label": "Z",
+    "file": "design/icons/next/framed-next.svg"
+  },
+  {
+    "label": "AA",
+    "file": "design/icons/next/outline-next.svg"
+  },
+  {
+    "label": "AB",
+    "file": "design/icons/next/rounded-next.svg"
+  },
+  {
+    "label": "AC",
+    "file": "design/icons/random/filled-random.svg"
+  },
+  {
+    "label": "AD",
+    "file": "design/icons/random/framed-random.svg"
+  },
+  {
+    "label": "AE",
+    "file": "design/icons/random/outline-random.svg"
+  },
+  {
+    "label": "AF",
+    "file": "design/icons/random/rounded-random.svg"
+  },
+  {
+    "label": "AG",
+    "file": "design/icons/favourite/filled-favourite.svg"
+  },
+  {
+    "label": "AH",
+    "file": "design/icons/favourite/framed-favourite.svg"
+  },
+  {
+    "label": "AI",
+    "file": "design/icons/favourite/outline-favourite.svg"
+  },
+  {
+    "label": "AJ",
+    "file": "design/icons/favourite/rounded-favourite.svg"
+  },
+  {
+    "label": "AK",
+    "file": "design/icons/monitor/filled-monitor.svg"
+  },
+  {
+    "label": "AL",
+    "file": "design/icons/monitor/framed-monitor.svg"
+  },
+  {
+    "label": "AM",
+    "file": "design/icons/monitor/outline-monitor.svg"
+  },
+  {
+    "label": "AN",
+    "file": "design/icons/monitor/rounded-monitor.svg"
+  },
+  {
+    "label": "AO",
+    "file": "design/icons/browse/filled-browse.svg"
+  },
+  {
+    "label": "AP",
+    "file": "design/icons/browse/framed-browse.svg"
+  },
+  {
+    "label": "AQ",
+    "file": "design/icons/browse/outline-browse.svg"
+  },
+  {
+    "label": "AR",
+    "file": "design/icons/browse/rounded-browse.svg"
+  }
+]

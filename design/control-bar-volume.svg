@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 176 112" width="176" height="112">
+  <!-- Wallpaper volume knob (US8), 176x112: label top left, status top right, the volume in large type, a level
+       bar; the gradient theme paints the bar and the bottom edge from sky to violet. level is the bar width in
+       pixels (0 to 152). -->
+  <defs><linearGradient id="bar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{{bar1}}"/><stop offset="1" stop-color="{{bar2}}"/></linearGradient></defs>
+  <rect width="176" height="112" fill="{{bg}}"/>
+  <text x="12" y="27" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="14" fill="{{fg}}">SOUND</text>
+  <text x="164" y="27" text-anchor="end" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12" font-weight="600" fill="{{tone}}">{{caption}}</text>
+  <text x="12" y="72" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="32" fill="{{valueColor}}">{{value}}</text>
+  <text x="{{unitX}}" y="72" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="14" fill="{{valueColor}}">{{unit}}</text>
+  {{#pending}}<circle cx="158" cy="58" r="7" fill="none" stroke="{{pending}}" stroke-width="3" stroke-dasharray="11 5"/>{{/pending}}
+  <rect x="12" y="88" width="152" height="6" rx="3" fill="{{track}}"/>
+  <rect x="12" y="88" width="{{level}}" height="6" rx="3" fill="{{levelFill}}"/>
+  <g opacity="{{edgeOpacity}}"><rect x="0" y="109" width="176" height="3" fill="url(#bar)"/></g>
+</svg>

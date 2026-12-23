@@ -1,0 +1,34 @@
+name: Bug report
+description: Something does not work, or you tried the plugin on a setup not marked as tested.
+labels: [bug]
+body:
+  - type: input
+    id: system
+    attributes:
+      label: System and versions
+      description: Windows version, MiraBox Stream Dock device and version, Wallpaper Engine version.
+      placeholder: Windows 11, N4 Pro, Stream Dock 3.10.206, Wallpaper Engine 2.8.42
+    validations:
+      required: true
+  - type: dropdown
+    id: action
+    attributes:
+      label: Action
+      multiple: true
+      options: [Pause, Play, Mute, Unmute, Favourite wallpaper, Current wallpaper, Wallpaper browser, Wallpaper volume, the command line]
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, what you saw (on a key or a knob).
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log and status
+      description: >-
+        The end of the plugin's logs/plugin.log (%APPDATA%\HotSpot\StreamDock\plugins\com.unotakashi.wallpaperengine.sdPlugin\logs\plugin.log)
+        and the output of `wallpaper-controls doctor` and `wallpaper-controls status`. The log hides your user name;
+        status shows Wallpaper Engine's folder and wallpaper titles: remove what you would rather not share.
+      render: text

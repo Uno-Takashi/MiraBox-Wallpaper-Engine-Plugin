@@ -1,0 +1,222 @@
+{
+  "description": "States and themes for svg-tools.mjs mockup. Previews are placeholder art in the templates, switched by the art* flags; previewFilter greys the preview in the grey theme. Round 2: the chosen layout B and key face A in the colour themes; edge* draw the fluorescent edge.",
+  "themes": {
+    "mono": {
+      "bg": "#000000",
+      "fg": "#ffffff",
+      "dim": "#8a8a8a",
+      "value": "#ffffff",
+      "faded": "#6b6b6b",
+      "badgeBg": "#ffffff",
+      "badgeFg": "#000000",
+      "accent": "#ffffff",
+      "normal": "#a3a3a3",
+      "current": "#ffffff",
+      "pending": "#ffffff",
+      "warn": "#ffffff",
+      "unknown": "#8a8a8a",
+      "previewFilter": "none",
+      "edge1": "#000000",
+      "edge2": "#000000",
+      "edgeOpacity": "0"
+    },
+    "accent": {
+      "bg": "#000000",
+      "fg": "#ffffff",
+      "dim": "#8a8a8a",
+      "value": "#ffffff",
+      "faded": "#6b6b6b",
+      "badgeBg": "#38bdf8",
+      "badgeFg": "#00131c",
+      "accent": "#38bdf8",
+      "normal": "#a3a3a3",
+      "current": "#34d399",
+      "pending": "#38bdf8",
+      "warn": "#f5a623",
+      "unknown": "#8a8a8a",
+      "previewFilter": "none",
+      "edge1": "#000000",
+      "edge2": "#000000",
+      "edgeOpacity": "0"
+    },
+    "neon-cyanmagenta": {
+      "bg": "#000000",
+      "fg": "#ffffff",
+      "dim": "#8a8a8a",
+      "value": "#ffffff",
+      "faded": "#6b6b6b",
+      "badgeBg": "#22e5ff",
+      "badgeFg": "#00161a",
+      "accent": "#22e5ff",
+      "normal": "#22e5ff",
+      "current": "#ff3dd8",
+      "pending": "#22e5ff",
+      "warn": "#ff3dd8",
+      "unknown": "#8a8a8a",
+      "previewFilter": "none",
+      "edge1": "#22e5ff",
+      "edge2": "#ff3dd8",
+      "edgeOpacity": "1"
+    },
+    "neon-limeviolet": {
+      "bg": "#000000",
+      "fg": "#ffffff",
+      "dim": "#8a8a8a",
+      "value": "#ffffff",
+      "faded": "#6b6b6b",
+      "badgeBg": "#b6ff3b",
+      "badgeFg": "#102000",
+      "accent": "#b6ff3b",
+      "normal": "#b6ff3b",
+      "current": "#a855f7",
+      "pending": "#b6ff3b",
+      "warn": "#a855f7",
+      "unknown": "#8a8a8a",
+      "previewFilter": "none",
+      "edge1": "#b6ff3b",
+      "edge2": "#a855f7",
+      "edgeOpacity": "1"
+    },
+    "neon-amberpink": {
+      "bg": "#000000",
+      "fg": "#ffffff",
+      "dim": "#8a8a8a",
+      "value": "#ffffff",
+      "faded": "#6b6b6b",
+      "badgeBg": "#ffb020",
+      "badgeFg": "#1f1200",
+      "accent": "#ffb020",
+      "normal": "#ffb020",
+      "current": "#ff3d9a",
+      "pending": "#ffb020",
+      "warn": "#ff3d9a",
+      "unknown": "#8a8a8a",
+      "previewFilter": "none",
+      "edge1": "#ffb020",
+      "edge2": "#ff3d9a",
+      "edgeOpacity": "1"
+    }
+  },
+  "states": [
+    {
+      "name": "normal",
+      "tone": "normal",
+      "flags": {
+        "artPeaks": true,
+        "hasPos": false,
+        "hasCaption": false,
+        "placeholder": false
+      },
+      "values": {
+        "title": "Aurora Peaks",
+        "title1": "",
+        "title2": "",
+        "caption": "",
+        "monitor": "1",
+        "monitorLabel": "MON 1",
+        "pos": ""
+      }
+    },
+    {
+      "name": "current",
+      "tone": "current",
+      "flags": {
+        "artWaves": true,
+        "hasPos": false,
+        "hasCaption": false,
+        "placeholder": false,
+        "current": true
+      },
+      "values": {
+        "title": "Tidal Glow",
+        "title1": "",
+        "title2": "",
+        "caption": "",
+        "monitor": "2",
+        "monitorLabel": "MON 2",
+        "pos": ""
+      }
+    },
+    {
+      "name": "pending",
+      "tone": "pending",
+      "flags": {
+        "artCity": true,
+        "hasPos": false,
+        "hasCaption": false,
+        "placeholder": false,
+        "pending": true
+      },
+      "values": {
+        "title": "Night Market",
+        "title1": "",
+        "title2": "",
+        "caption": "",
+        "monitor": "ALL",
+        "monitorLabel": "ALL",
+        "pos": ""
+      }
+    },
+    {
+      "name": "not-running",
+      "tone": "warn",
+      "flags": {
+        "artPeaks": true,
+        "hasPos": false,
+        "hasCaption": true,
+        "placeholder": false,
+        "dim": true
+      },
+      "values": {
+        "title": "Aurora Peaks",
+        "title1": "",
+        "title2": "",
+        "caption": "NOT RUNNING",
+        "monitor": "1",
+        "monitorLabel": "MON 1",
+        "pos": ""
+      },
+      "valueTone": "faded"
+    },
+    {
+      "name": "no-preview",
+      "tone": "unknown",
+      "flags": {
+        "artNone": true,
+        "hasPos": false,
+        "hasCaption": true,
+        "placeholder": true
+      },
+      "values": {
+        "title": "Untitled",
+        "title1": "",
+        "title2": "",
+        "caption": "NO PREVIEW",
+        "monitor": "1",
+        "monitorLabel": "MON 1",
+        "pos": ""
+      }
+    },
+    {
+      "name": "missing",
+      "tone": "warn",
+      "flags": {
+        "artMissing": true,
+        "hasPos": false,
+        "hasCaption": true,
+        "placeholder": true,
+        "faded": true
+      },
+      "values": {
+        "title": "Removed item",
+        "title1": "",
+        "title2": "",
+        "caption": "MISSING",
+        "monitor": "1",
+        "monitorLabel": "MON 1",
+        "pos": ""
+      },
+      "valueTone": "faded"
+    }
+  ]
+}

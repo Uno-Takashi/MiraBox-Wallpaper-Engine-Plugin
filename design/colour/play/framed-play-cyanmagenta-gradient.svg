@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 144" width="144" height="144">
+<defs><linearGradient id="sdt-gradient" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="144" y2="144"><stop offset="0" stop-color="#22e5ff"/><stop offset="1" stop-color="#ff3dd8"/></linearGradient></defs>
+<rect width="144" height="144" fill="#111418"/>
+<g color="#ffffff" transform="translate(0 0) scale(1)">
+
+  <rect class="accent" x="16" y="16" width="112" height="112" rx="24" fill="none" stroke="url(#sdt-gradient)" stroke-width="6"/>
+  <g transform="translate(72 72) scale(0.56) translate(-72 -72)">
+    <path fill="url(#sdt-gradient)" d="M42 26 L120 72 L42 118 Z"/>
+  </g>
+
+</g>
+</svg>

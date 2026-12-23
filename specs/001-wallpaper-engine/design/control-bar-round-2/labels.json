@@ -1,0 +1,242 @@
+[
+  {
+    "label": "A",
+    "file": "design/knob/mockups-round-2/control-bar-b-s01-browse-t1-mono.svg"
+  },
+  {
+    "label": "B",
+    "file": "design/knob/mockups-round-2/control-bar-b-s01-browse-t2-grey.svg"
+  },
+  {
+    "label": "C",
+    "file": "design/knob/mockups-round-2/control-bar-b-s01-browse-t3-accent.svg"
+  },
+  {
+    "label": "D",
+    "file": "design/knob/mockups-round-2/control-bar-b-s01-browse-t4-neon-cyanmagenta.svg"
+  },
+  {
+    "label": "E",
+    "file": "design/knob/mockups-round-2/control-bar-b-s01-browse-t5-neon-limeviolet.svg"
+  },
+  {
+    "label": "F",
+    "file": "design/knob/mockups-round-2/control-bar-b-s01-browse-t6-neon-amberpink.svg"
+  },
+  {
+    "label": "G",
+    "file": "design/knob/mockups-round-2/control-bar-b-s02-browse-current-t1-mono.svg"
+  },
+  {
+    "label": "H",
+    "file": "design/knob/mockups-round-2/control-bar-b-s02-browse-current-t2-grey.svg"
+  },
+  {
+    "label": "I",
+    "file": "design/knob/mockups-round-2/control-bar-b-s02-browse-current-t3-accent.svg"
+  },
+  {
+    "label": "J",
+    "file": "design/knob/mockups-round-2/control-bar-b-s02-browse-current-t4-neon-cyanmagenta.svg"
+  },
+  {
+    "label": "K",
+    "file": "design/knob/mockups-round-2/control-bar-b-s02-browse-current-t5-neon-limeviolet.svg"
+  },
+  {
+    "label": "L",
+    "file": "design/knob/mockups-round-2/control-bar-b-s02-browse-current-t6-neon-amberpink.svg"
+  },
+  {
+    "label": "M",
+    "file": "design/knob/mockups-round-2/control-bar-b-s03-browse-pending-t1-mono.svg"
+  },
+  {
+    "label": "N",
+    "file": "design/knob/mockups-round-2/control-bar-b-s03-browse-pending-t2-grey.svg"
+  },
+  {
+    "label": "O",
+    "file": "design/knob/mockups-round-2/control-bar-b-s03-browse-pending-t3-accent.svg"
+  },
+  {
+    "label": "P",
+    "file": "design/knob/mockups-round-2/control-bar-b-s03-browse-pending-t4-neon-cyanmagenta.svg"
+  },
+  {
+    "label": "Q",
+    "file": "design/knob/mockups-round-2/control-bar-b-s03-browse-pending-t5-neon-limeviolet.svg"
+  },
+  {
+    "label": "R",
+    "file": "design/knob/mockups-round-2/control-bar-b-s03-browse-pending-t6-neon-amberpink.svg"
+  },
+  {
+    "label": "S",
+    "file": "design/knob/mockups-round-2/control-bar-b-s04-browse-long-title-t1-mono.svg"
+  },
+  {
+    "label": "T",
+    "file": "design/knob/mockups-round-2/control-bar-b-s04-browse-long-title-t2-grey.svg"
+  },
+  {
+    "label": "U",
+    "file": "design/knob/mockups-round-2/control-bar-b-s04-browse-long-title-t3-accent.svg"
+  },
+  {
+    "label": "V",
+    "file": "design/knob/mockups-round-2/control-bar-b-s04-browse-long-title-t4-neon-cyanmagenta.svg"
+  },
+  {
+    "label": "W",
+    "file": "design/knob/mockups-round-2/control-bar-b-s04-browse-long-title-t5-neon-limeviolet.svg"
+  },
+  {
+    "label": "X",
+    "file": "design/knob/mockups-round-2/control-bar-b-s04-browse-long-title-t6-neon-amberpink.svg"
+  },
+  {
+    "label": "Y",
+    "file": "design/knob/mockups-round-2/control-bar-b-s05-browse-no-preview-t1-mono.svg"
+  },
+  {
+    "label": "Z",
+    "file": "design/knob/mockups-round-2/control-bar-b-s05-browse-no-preview-t2-grey.svg"
+  },
+  {
+    "label": "AA",
+    "file": "design/knob/mockups-round-2/control-bar-b-s05-browse-no-preview-t3-accent.svg"
+  },
+  {
+    "label": "AB",
+    "file": "design/knob/mockups-round-2/control-bar-b-s05-browse-no-preview-t4-neon-cyanmagenta.svg"
+  },
+  {
+    "label": "AC",
+    "file": "design/knob/mockups-round-2/control-bar-b-s05-browse-no-preview-t5-neon-limeviolet.svg"
+  },
+  {
+    "label": "AD",
+    "file": "design/knob/mockups-round-2/control-bar-b-s05-browse-no-preview-t6-neon-amberpink.svg"
+  },
+  {
+    "label": "AE",
+    "file": "design/knob/mockups-round-2/control-bar-b-s06-browse-hidden-t1-mono.svg"
+  },
+  {
+    "label": "AF",
+    "file": "design/knob/mockups-round-2/control-bar-b-s06-browse-hidden-t2-grey.svg"
+  },
+  {
+    "label": "AG",
+    "file": "design/knob/mockups-round-2/control-bar-b-s06-browse-hidden-t3-accent.svg"
+  },
+  {
+    "label": "AH",
+    "file": "design/knob/mockups-round-2/control-bar-b-s06-browse-hidden-t4-neon-cyanmagenta.svg"
+  },
+  {
+    "label": "AI",
+    "file": "design/knob/mockups-round-2/control-bar-b-s06-browse-hidden-t5-neon-limeviolet.svg"
+  },
+  {
+    "label": "AJ",
+    "file": "design/knob/mockups-round-2/control-bar-b-s06-browse-hidden-t6-neon-amberpink.svg"
+  },
+  {
+    "label": "AK",
+    "file": "design/knob/mockups-round-2/control-bar-b-s07-current-t1-mono.svg"
+  },
+  {
+    "label": "AL",
+    "file": "design/knob/mockups-round-2/control-bar-b-s07-current-t2-grey.svg"
+  },
+  {
+    "label": "AM",
+    "file": "design/knob/mockups-round-2/control-bar-b-s07-current-t3-accent.svg"
+  },
+  {
+    "label": "AN",
+    "file": "design/knob/mockups-round-2/control-bar-b-s07-current-t4-neon-cyanmagenta.svg"
+  },
+  {
+    "label": "AO",
+    "file": "design/knob/mockups-round-2/control-bar-b-s07-current-t5-neon-limeviolet.svg"
+  },
+  {
+    "label": "AP",
+    "file": "design/knob/mockups-round-2/control-bar-b-s07-current-t6-neon-amberpink.svg"
+  },
+  {
+    "label": "AQ",
+    "file": "design/knob/mockups-round-2/control-bar-b-s08-current-unknown-t1-mono.svg"
+  },
+  {
+    "label": "AR",
+    "file": "design/knob/mockups-round-2/control-bar-b-s08-current-unknown-t2-grey.svg"
+  },
+  {
+    "label": "AS",
+    "file": "design/knob/mockups-round-2/control-bar-b-s08-current-unknown-t3-accent.svg"
+  },
+  {
+    "label": "AT",
+    "file": "design/knob/mockups-round-2/control-bar-b-s08-current-unknown-t4-neon-cyanmagenta.svg"
+  },
+  {
+    "label": "AU",
+    "file": "design/knob/mockups-round-2/control-bar-b-s08-current-unknown-t5-neon-limeviolet.svg"
+  },
+  {
+    "label": "AV",
+    "file": "design/knob/mockups-round-2/control-bar-b-s08-current-unknown-t6-neon-amberpink.svg"
+  },
+  {
+    "label": "AW",
+    "file": "design/knob/mockups-round-2/control-bar-b-s09-not-running-t1-mono.svg"
+  },
+  {
+    "label": "AX",
+    "file": "design/knob/mockups-round-2/control-bar-b-s09-not-running-t2-grey.svg"
+  },
+  {
+    "label": "AY",
+    "file": "design/knob/mockups-round-2/control-bar-b-s09-not-running-t3-accent.svg"
+  },
+  {
+    "label": "AZ",
+    "file": "design/knob/mockups-round-2/control-bar-b-s09-not-running-t4-neon-cyanmagenta.svg"
+  },
+  {
+    "label": "BA",
+    "file": "design/knob/mockups-round-2/control-bar-b-s09-not-running-t5-neon-limeviolet.svg"
+  },
+  {
+    "label": "BB",
+    "file": "design/knob/mockups-round-2/control-bar-b-s09-not-running-t6-neon-amberpink.svg"
+  },
+  {
+    "label": "BC",
+    "file": "design/knob/mockups-round-2/control-bar-b-s10-setup-t1-mono.svg"
+  },
+  {
+    "label": "BD",
+    "file": "design/knob/mockups-round-2/control-bar-b-s10-setup-t2-grey.svg"
+  },
+  {
+    "label": "BE",
+    "file": "design/knob/mockups-round-2/control-bar-b-s10-setup-t3-accent.svg"
+  },
+  {
+    "label": "BF",
+    "file": "design/knob/mockups-round-2/control-bar-b-s10-setup-t4-neon-cyanmagenta.svg"
+  },
+  {
+    "label": "BG",
+    "file": "design/knob/mockups-round-2/control-bar-b-s10-setup-t5-neon-limeviolet.svg"
+  },
+  {
+    "label": "BH",
+    "file": "design/knob/mockups-round-2/control-bar-b-s10-setup-t6-neon-amberpink.svg"
+  }
+]
