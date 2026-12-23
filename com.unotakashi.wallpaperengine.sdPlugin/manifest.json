@@ -1,0 +1,158 @@
+{
+  "Name": "Wallpaper Engine Controls",
+  "Version": "0.1.0",
+  "Author": "Uno-Takashi",
+  "Description": "Pause, play and mute Wallpaper Engine, open favourite wallpapers, browse them on an N4 Pro knob, show the current wallpaper and change its volume. Windows only. Unofficial: not affiliated with Wallpaper Engine, Valve or MiraBox.",
+  "URL": "https://github.com/Uno-Takashi/MiraBox-Wallpaper-Engine-Plugin",
+  "Icon": "static/img/plugin.png",
+  "Category": "Wallpaper Engine",
+  "CategoryIcon": "static/img/category.png",
+  "CodePath": "WallpaperControls.exe",
+  "CodePathWin": "WallpaperControls.exe",
+  "SDKVersion": 3,
+  "OS": [
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Actions": [
+    {
+      "UUID": "com.unotakashi.wallpaperengine.pause",
+      "Name": "Pause wallpapers",
+      "Tooltip": "Press to pause every wallpaper. Sends nothing when Wallpaper Engine is not running.",
+      "Icon": "static/img/icon-pause.png",
+      "States": [
+        {
+          "Image": "static/img/key-pause.png"
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "UserTitleEnabled": false,
+      "SupportedInMultiActions": false,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    },
+    {
+      "UUID": "com.unotakashi.wallpaperengine.play",
+      "Name": "Play wallpapers",
+      "Tooltip": "Press to resume every wallpaper. Sends nothing when Wallpaper Engine is not running.",
+      "Icon": "static/img/icon-play.png",
+      "States": [
+        {
+          "Image": "static/img/key-play.png"
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "UserTitleEnabled": false,
+      "SupportedInMultiActions": false,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    },
+    {
+      "UUID": "com.unotakashi.wallpaperengine.mute",
+      "Name": "Mute wallpapers",
+      "Tooltip": "Press to mute every wallpaper.",
+      "Icon": "static/img/icon-mute.png",
+      "States": [
+        {
+          "Image": "static/img/key-mute.png"
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "UserTitleEnabled": false,
+      "SupportedInMultiActions": false,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    },
+    {
+      "UUID": "com.unotakashi.wallpaperengine.unmute",
+      "Name": "Unmute wallpapers",
+      "Tooltip": "Press to unmute every wallpaper.",
+      "Icon": "static/img/icon-unmute.png",
+      "States": [
+        {
+          "Image": "static/img/key-unmute.png"
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "UserTitleEnabled": false,
+      "SupportedInMultiActions": false,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    },
+    {
+      "UUID": "com.unotakashi.wallpaperengine.favourite",
+      "Name": "Favourite wallpaper",
+      "Tooltip": "Shows a wallpaper's preview; press to open it on the chosen monitor (or all). Choose the wallpaper in the settings.",
+      "Icon": "static/img/icon-favourite.png",
+      "States": [
+        {
+          "Image": "static/img/key-favourite.png"
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "UserTitleEnabled": false,
+      "SupportedInMultiActions": false,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    },
+    {
+      "UUID": "com.unotakashi.wallpaperengine.current",
+      "Name": "Current wallpaper",
+      "Tooltip": "Shows the wallpaper on a monitor. Press: its Workshop page. Knob: turn to switch the monitor.",
+      "Icon": "static/img/icon-current.png",
+      "States": [
+        {
+          "Image": "static/img/key-current.png"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Knob"
+      ],
+      "UserTitleEnabled": false,
+      "SupportedInMultiActions": false,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    },
+    {
+      "UUID": "com.unotakashi.wallpaperengine.browse",
+      "Name": "Wallpaper browser",
+      "Tooltip": "Turn to browse the installed wallpapers, press to open the one shown. Turning sends nothing.",
+      "Icon": "static/img/icon-browse.png",
+      "States": [
+        {
+          "Image": "static/img/knob-browse.png"
+        }
+      ],
+      "Controllers": [
+        "Knob"
+      ],
+      "UserTitleEnabled": false,
+      "SupportedInMultiActions": false,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    },
+    {
+      "UUID": "com.unotakashi.wallpaperengine.volume",
+      "Name": "Wallpaper volume",
+      "Tooltip": "Turn to change Wallpaper Engine's own volume in Windows, press to mute it. The system volume is not changed.",
+      "Icon": "static/img/icon-volume.png",
+      "States": [
+        {
+          "Image": "static/img/knob-volume.png"
+        }
+      ],
+      "Controllers": [
+        "Knob"
+      ],
+      "UserTitleEnabled": false,
+      "SupportedInMultiActions": false,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    }
+  ]
+}
