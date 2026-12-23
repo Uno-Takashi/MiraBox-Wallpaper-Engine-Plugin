@@ -144,6 +144,27 @@ def test_errors_are_logged_and_polling_goes_on():
     assert w.view().running is True
 
 
+def test_a_failing_scan_keeps_the_view_and_waits_for_the_next_rescan():
+    files = FakeFiles([A], {0: A})
+    w, files, processes, scheduler, clock, log = make(files=files)
+
+    def broken(installation):
+        files.scans += 1
+        raise RecursionError("maximum recursion depth exceeded")
+
+    files.scan = broken
+    views = []
+    w.subscribe("a", views.append)
+    assert views and views[-1].installed and views[-1].running and views[-1].current is not None  # still published
+    errors = sum(level == "error" for level, _ in log.lines)
+    scheduler.fire(Watcher.KEY)
+    scheduler.fire(Watcher.KEY)
+    assert files.scans == 1 and sum(level == "error" for level, _ in log.lines) == errors  # not every 1.5 s
+    clock.now += 61
+    scheduler.fire(Watcher.KEY)
+    assert files.scans == 2
+
+
 def test_a_failing_subscriber_does_not_stop_the_others():
     w, files, _, scheduler, _, log = make()
     seen = []

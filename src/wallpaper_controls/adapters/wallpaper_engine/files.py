@@ -3,7 +3,8 @@
 - config.json is parsed with an object hook that drops every key named "browser", so the mobile pairing
   secret (browser.pairingguid) never reaches an object the plugin keeps (constitution II); at most 32 MiB.
 - project.json of every Workshop item, bundled project and own project: at most 1 MiB each, at most 5000 items per
-  source; a file that cannot be read is skipped.
+  source; a file that cannot be read (missing, too large, invalid or too deeply nested JSON) is skipped, and so is
+  an item that fails in any other way.
 - previews: the bare file name from project.json, resolved, and accepted only when it lies in the item's own
   folder (no "..", no symbolic link out of it); at most 20 MiB.
 """
@@ -37,7 +38,7 @@ def load_json(path: Path, limit: int) -> object | None:
         with path.open("rb") as file:  # read-only
             raw = file.read(limit + 1)
         return json.loads(raw.decode("utf-8-sig"), object_pairs_hook=_without_browser)
-    except (OSError, ValueError):
+    except (OSError, ValueError, RecursionError):  # RecursionError: deeply nested arrays or objects
         return None
 
 
@@ -104,7 +105,10 @@ class LocalFiles:
             except OSError:
                 continue
             for folder in folders:
-                wallpaper = self._wallpaper(source, folder)
+                try:
+                    wallpaper = self._wallpaper(source, folder)
+                except Exception:  # one odd item is skipped, the rest of the library still loads
+                    continue
                 if wallpaper is not None:
                     found.append(wallpaper)
         return found

@@ -181,7 +181,11 @@ class Watcher:
             library, scanned = previous.library, previous.scanned
             now = self.clock()
             if self._scanned_at is None or now - self._scanned_at >= self.rescan:
-                library, scanned, self._scanned_at = sorted_library(self.files.scan(installation)), True, now
+                self._scanned_at = now  # a failing scan waits for the next rescan, not the next poll
+                try:
+                    library, scanned = sorted_library(self.files.scan(installation)), True
+                except Exception as e:  # keep the last library; the rest of the view is still published
+                    self.log.error(f"reading the installed wallpapers: {e!r}")
             view = EngineView(True, running, current, library, scanned, installation.folder)
         if view != previous:
             self._view = view

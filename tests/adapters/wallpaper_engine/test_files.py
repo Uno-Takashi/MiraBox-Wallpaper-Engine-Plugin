@@ -135,6 +135,32 @@ def test_a_too_large_preview_is_not_read(tree, monkeypatch):
     assert files.read_preview(aurora) is None and files.preview_stamp(aurora) is None
 
 
+def test_deeply_nested_json_is_skipped_not_fatal(tree):
+    root, installation = tree
+    bomb = "[" * 100_000 + "]" * 100_000  # 200 KB: json raises RecursionError, not ValueError
+    item = Path(installation.workshop) / "2000000009"
+    item.mkdir()
+    (item / "project.json").write_text(bomb, encoding="utf-8")
+    keys = {w.key for w in f.LocalFiles().scan(installation)}
+    assert "workshop/2000000001" in keys and "workshop/2000000009" not in keys
+    Path(installation.config_file).write_text(bomb, encoding="utf-8")
+    assert f.LocalFiles().read_config(installation) is None
+
+
+def test_one_failing_item_does_not_stop_the_scan(tree, monkeypatch):
+    _, installation = tree
+    real = f.LocalFiles._wallpaper
+
+    def flaky(self, source, folder):
+        if folder.name == "2000000002":
+            raise RuntimeError("odd item")
+        return real(self, source, folder)
+
+    monkeypatch.setattr(f.LocalFiles, "_wallpaper", flaky)
+    keys = {w.key for w in f.LocalFiles().scan(installation)}
+    assert "workshop/2000000001" in keys and "workshop/2000000002" not in keys
+
+
 def test_a_too_large_project_is_skipped(tree, monkeypatch):
     _, installation = tree
     monkeypatch.setattr(f, "MAX_PROJECT", 5)
