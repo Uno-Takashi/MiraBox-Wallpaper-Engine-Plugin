@@ -2,6 +2,7 @@
 
 import io
 import warnings
+from pathlib import Path
 
 import pytest
 from PIL import Image
@@ -125,6 +126,14 @@ def test_decompression_bombs_are_refused(monkeypatch):
         assert r.decode_preview(data) is None
     monkeypatch.setattr(Image, "MAX_IMAGE_PIXELS", 10 * 10)  # far over: an error
     assert r.decode_preview(data) is None
+
+
+def test_previews_over_the_pixel_cap_are_refused_without_warnings_filters(monkeypatch):
+    data = encoded(Image.new("RGB", (300, 300)), "PNG")
+    assert r.decode_preview(data) is not None
+    monkeypatch.setattr(pictures, "MAX_PIXELS", 100 * 100)
+    assert r.decode_preview(data) is None
+    assert "catch_warnings" not in Path(pictures.__file__).read_text(encoding="utf-8")  # not thread-safe
 
 
 def test_static_images_are_cached_by_modification_time(tmp_path):

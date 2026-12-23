@@ -18,7 +18,8 @@ The preview layer is composed at the real size; marks and text are drawn at 4x o
 down (premultiplied) for smooth edges. Text uses a Windows font with Japanese glyphs when one is installed (Yu
 Gothic, Meiryo, then Segoe UI), else Pillow's built-in font, which `use_builtin_font()` (tests, screenshots) and
 WALLPAPER_CONTROLS_FONT=builtin force. Previews are untrusted: decoded from their content (JPEG, PNG, GIF, WebP,
-BMP), first frame only, with Pillow's decompression-bomb limit kept and its warning treated as an error.
+BMP), first frame only, refused above MAX_PIXELS (checked on the header, before decoding; no process-wide warning
+filter, since previews decode on several threads) and with Pillow's own decompression-bomb error kept.
 
 The inputs are plain view models: images, strings, numbers and flags; no domain objects.
 """
@@ -30,7 +31,6 @@ import io
 import os
 import sys
 import threading
-import warnings
 from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
@@ -43,6 +43,7 @@ KNOB_SIZE = (176, 112)
 THEMES = ("mono", "gradient", "grey")
 DEFAULT_THEME = "mono"
 PREVIEW_MAX = 352  # decoded previews are kept at most this large (twice the knob's width)
+MAX_PIXELS = 16_000_000  # a preview larger than 4000 x 4000 is refused before it is decoded
 FORMATS = ("JPEG", "PNG", "GIF", "WEBP", "BMP")
 FONT_ENV = "WALLPAPER_CONTROLS_FONT"
 PLACEHOLDERS = ("none", "unknown", "hidden", "missing")
@@ -136,12 +137,12 @@ def decode_preview(data: bytes | None) -> Image.Image | None:
     if not data:
         return None
     try:
-        with warnings.catch_warnings():
-            warnings.simplefilter("error", Image.DecompressionBombWarning)
-            with Image.open(io.BytesIO(data), formats=FORMATS) as img:
-                img.seek(0)  # the first frame of an animated GIF or WebP
-                img.draft("RGB", (PREVIEW_MAX, PREVIEW_MAX))  # JPEG: decode at a smaller scale when possible
-                frame = img.convert("RGB")
+        with Image.open(io.BytesIO(data), formats=FORMATS) as img:
+            if img.width * img.height > MAX_PIXELS:  # checked on the header, before any pixel is decoded
+                return None
+            img.seek(0)  # the first frame of an animated GIF or WebP
+            img.draft("RGB", (PREVIEW_MAX, PREVIEW_MAX))  # JPEG: decode at a smaller scale when possible
+            frame = img.convert("RGB")
         frame.thumbnail((PREVIEW_MAX, PREVIEW_MAX), Image.Resampling.LANCZOS)
         return frame
     except (OSError, ValueError, SyntaxError, EOFError, Image.DecompressionBombError, Image.DecompressionBombWarning):
