@@ -89,5 +89,8 @@ def test_doctor(monkeypatch):
     monkeypatch.setattr(windows, "load_api", lambda: gate.wait(2))
     assert app.audio_binding("win32", timeout=0.05) == "timed out"
     gate.set()
-    real = app.open_services(False)
-    assert json.loads(cli("--json", "doctor", services=real)[1])["audio_binding"] == app.audio_binding()
+    from tests.application.fakes import FakeAudio, FakeFiles, FakeProcesses, FakeRunner
+    from wallpaper_controls.library import Services
+
+    fake = Services(FakeFiles(), FakeProcesses(), FakeRunner(), FakeAudio())  # never the real Wallpaper Engine
+    assert json.loads(cli("--json", "doctor", services=fake)[1])["audio_binding"] == app.audio_binding()

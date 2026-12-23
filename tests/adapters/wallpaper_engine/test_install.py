@@ -107,5 +107,50 @@ def test_the_folder_setting_wins_when_it_holds_the_executable(tmp_path):
     assert install.locate(str(tmp_path), steam_path=lambda: str(steam)).folder.startswith(str(library))
 
 
-def test_the_registry_reader_is_safe_everywhere():
-    assert install.read_steam_path() is None or isinstance(install.read_steam_path(), str)
+class FakeKey:
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        return False
+
+
+class FakeWinreg:
+    """The calls read_steam_path makes, without touching the real registry."""
+
+    HKEY_CURRENT_USER = "HKCU"
+
+    def __init__(self, value=None, error=None):
+        self.value, self.error, self.opened = value, error, []
+
+    def OpenKey(self, root, path):  # noqa: N802 (winreg's names)
+        self.opened.append((root, path))
+        if self.error:
+            raise self.error
+        return FakeKey()
+
+    def QueryValueEx(self, key, name):  # noqa: N802
+        assert name == "SteamPath"
+        return self.value, 1
+
+
+def test_the_registry_reader():
+    fake = FakeWinreg("c:/program files (x86)/steam")
+    assert install.read_steam_path(fake) == "c:/program files (x86)/steam"
+    assert fake.opened == [("HKCU", r"Software\Valve\Steam")]
+    assert install.read_steam_path(FakeWinreg(error=FileNotFoundError())) is None
+    assert install.read_steam_path(FakeWinreg("")) is None
+
+
+def test_without_winreg_there_is_no_steam_path(monkeypatch):
+    import builtins
+
+    real_import = builtins.__import__
+
+    def no_winreg(name, *args, **kwargs):
+        if name == "winreg":
+            raise ImportError("not Windows")
+        return real_import(name, *args, **kwargs)
+
+    monkeypatch.setattr(builtins, "__import__", no_winreg)
+    assert install.read_steam_path() is None

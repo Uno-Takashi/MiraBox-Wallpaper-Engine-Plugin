@@ -77,5 +77,7 @@ def test_same_user():
     assert not p.same_user("PC\\other", "someone") and not p.same_user(None, "someone") and not p.same_user("x", "")
 
 
-def test_the_real_psutil_runs_here_without_finding_wallpaper_engine():
-    assert p.PsutilProcesses().find_engine() is None  # CI and development machines do not run Wallpaper Engine
+def test_the_real_psutil_module_is_used_by_default():
+    import psutil
+
+    assert p.PsutilProcesses(user="x")._psutil is psutil  # the real process list is never read in tests

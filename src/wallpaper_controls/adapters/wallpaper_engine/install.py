@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from pathlib import Path
+from typing import Any
 
 from ...application.ports import Installation
 
@@ -19,12 +20,14 @@ EXECUTABLES = ("wallpaper64.exe", "wallpaper32.exe")
 MAX_VDF = 1 << 20
 
 
-def read_steam_path() -> str | None:
-    """Steam's folder from the current user's registry, or None (not Windows, or no Steam)."""
-    try:
-        import winreg
-    except ImportError:
-        return None
+def read_steam_path(winreg: Any = None) -> str | None:
+    """Steam's folder from the current user's registry, or None (not Windows, or no Steam). `winreg` can be given
+    (tests); by default the standard module, imported here so the module loads on any system."""
+    if winreg is None:
+        try:
+            import winreg
+        except ImportError:
+            return None
     try:
         with winreg.OpenKey(winreg.HKEY_CURRENT_USER, STEAM_KEY) as key:
             value, _ = winreg.QueryValueEx(key, "SteamPath")
