@@ -95,7 +95,8 @@ class ControlAction(Action):
         self.draw()
 
     def take_settings(self, payload: dict) -> None:
-        """keyUp and dial events carry the control's current settings."""
+        """keyUp events carry the key's current settings (dial events too, but they may lag behind a setSettings the
+        knob just sent, so the knobs do not take them)."""
         if isinstance(payload.get("settings"), dict):
             self.settings = payload["settings"]
 

@@ -326,7 +326,8 @@ Added in step 5 (2026-12-23), each as Decision / Rationale / Alternatives consid
 ### Pictures and fonts
 
 - **Decision**: Pillow, drawn at 4x and scaled down; previews decoded once per file and modification time
-  (first frame, `Image.MAX_IMAGE_PIXELS` kept, a `DecompressionBombWarning` treated as an error); text in a
+  (first frame, refused above 16 megapixels on the header before decoding, Pillow's decompression-bomb error kept;
+  no process-wide warnings filter, since previews decode on several threads); text in a
   Windows font with Japanese glyphs when one exists (Yu Gothic UI, Meiryo, Segoe UI), else Pillow's built-in
   font, which tests and screenshots always use.
 - **Rationale**: Workshop titles are often Japanese; reproducible images in CI.

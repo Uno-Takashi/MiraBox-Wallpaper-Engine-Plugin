@@ -1,7 +1,6 @@
 """The pictures: sizes, themes, states, and untrusted previews (first frame only, bombs and garbage refused)."""
 
 import io
-import warnings
 from pathlib import Path
 
 import pytest
@@ -118,14 +117,11 @@ def test_garbage_previews_are_refused(data):
     assert r.decode_preview(data) is None
 
 
-def test_decompression_bombs_are_refused(monkeypatch):
-    data = encoded(Image.new("RGB", (300, 300)), "PNG")
-    monkeypatch.setattr(Image, "MAX_IMAGE_PIXELS", 100 * 100)  # 90 000 pixels: over the limit, a warning
-    with warnings.catch_warnings():
-        warnings.simplefilter("error")
-        assert r.decode_preview(data) is None
-    monkeypatch.setattr(Image, "MAX_IMAGE_PIXELS", 10 * 10)  # far over: an error
-    assert r.decode_preview(data) is None
+def test_the_pixel_cap_is_below_pillows_own_limit(monkeypatch):
+    """The cap refuses a large preview before Pillow's bomb check can warn; far over Pillow's limit, its error."""
+    assert pictures.MAX_PIXELS <= Image.MAX_IMAGE_PIXELS
+    monkeypatch.setattr(Image, "MAX_IMAGE_PIXELS", 10 * 10)  # 90 000 pixels: more than twice over, Pillow raises
+    assert r.decode_preview(encoded(Image.new("RGB", (300, 300)), "PNG")) is None
 
 
 def test_previews_over_the_pixel_cap_are_refused_without_warnings_filters(monkeypatch):
