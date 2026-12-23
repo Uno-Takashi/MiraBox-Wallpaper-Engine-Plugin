@@ -1,0 +1,66 @@
+name: Build
+
+# Builds the release files on Windows (Wallpaper Engine and this plugin are Windows-only; PyInstaller does not
+# cross-compile), smoke-tests every binary, writes the full licence texts and packages:
+# - the MiraBox Stream Dock plugin zip, with WallpaperControls.exe
+# - the command line for Windows
+# Called by ci.yml (pushes to main, pull requests) and release.yml (tags).
+on:
+  workflow_call:
+    inputs:
+      tag:
+        description: A release tag such as v0.1.0; when given, the packages check it against the version.
+        type: string
+        default: ""
+
+permissions: {}
+
+jobs:
+  windows:
+    name: Build (windows-x86_64)
+    runs-on: windows-latest
+    permissions:
+      contents: read
+    env:
+      TAG_ARG: ${{ inputs.tag != '' && format('--check-tag {0}', inputs.tag) || '' }}
+      PLATFORM: windows-x86_64
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          enable-cache: true
+      - run: uv sync --frozen
+      - name: Tests on Windows
+        run: uv run pytest -q -p no:cacheprovider
+      - name: Build the plugin binary
+        run: uv run pyinstaller --noconfirm main.spec
+      - name: End-to-end test of the plugin binary (simulated Wallpaper Engine, then this runner read only)
+        run: uv run python scripts/exe_smoke.py
+      - name: Build the command line
+        run: uv run pyinstaller --noconfirm cli.spec
+      - name: Smoke test of the command line (simulated Wallpaper Engine, then this runner read only)
+        run: uv run python scripts/cli_smoke.py
+      - name: Full licence texts of everything the binaries bundle (fails if one has none)
+        run: uv run python scripts/licenses.py --platform "$PLATFORM" --build build/main --build build/cli --out "dist/THIRD_PARTY_LICENSES-$PLATFORM.txt"
+      - name: Package the command line
+        run: uv run python scripts/package.py cli --binary dist/wallpaper-controls.exe --platform "$PLATFORM" --licenses "dist/THIRD_PARTY_LICENSES-$PLATFORM.txt" $TAG_ARG
+      - name: Package the plugin
+        run: uv run python scripts/package.py plugin --win dist/WallpaperControls.exe --licenses "dist/THIRD_PARTY_LICENSES-$PLATFORM.txt" --require-all $TAG_ARG
+      - name: Checksums
+        working-directory: dist
+        run: |
+          sha256sum com.unotakashi.wallpaperengine.sdPlugin.zip wallpaper-controls-*.zip > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: release-files
+          path: |
+            dist/com.unotakashi.wallpaperengine.sdPlugin.zip
+            dist/wallpaper-controls-*.zip
+            dist/SHA256SUMS.txt
+          if-no-files-found: error

@@ -60,7 +60,10 @@ def favourite_picture(view: EngineView, config: ActionSettings, preview: Preview
     wallpaper = view.find(config.wallpaper)
     face = _face(view, wallpaper, bool(config.wallpaper), config, preview)
     current = (
-        wallpaper is not None and view.current is not None and view.current.shows(wallpaper.folder_id, config.monitor)
+        wallpaper is not None
+        and view.running is not False  # nothing is shown while Wallpaper Engine is not running
+        and view.current is not None
+        and view.current.shows(wallpaper.folder_id, config.monitor)
     )
     return WallpaperPicture(
         badge=monitors.badge(config.monitor), current=current, pending=pending, theme=config.theme, **face

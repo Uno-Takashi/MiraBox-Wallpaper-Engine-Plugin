@@ -6,10 +6,11 @@
     wallpaper-controls pause | play | mute | unmute
     wallpaper-controls open KEY [--monitor N]
     wallpaper-controls get-wallpaper [--monitor N]   ask Wallpaper Engine itself (read-only, but a -control call)
+    wallpaper-controls doctor              version, Wallpaper Engine found and running, the audio binding loads
 
-status, list and sound only read files, the process list and the audio sessions. The commands go through the same
-write gate and running check as the plugin: nothing is sent, and nothing is started, while Wallpaper Engine is not
-running. --simulator uses the simulated Wallpaper Engine; --json prints JSON; --folder sets Wallpaper Engine's
+status, list, sound and doctor only read files, the process list and the audio sessions. The commands go through
+the same write gate and running check as the plugin: nothing is sent, and nothing is started, while Wallpaper Engine
+is not running. --simulator uses the simulated Wallpaper Engine; --json prints JSON; --folder sets Wallpaper Engine's
 folder when Steam does not know it. Exit codes: 0 done, 1 refused or failed, 2 usage.
 """
 
@@ -18,9 +19,11 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import threading
 from collections.abc import Sequence
 from typing import TextIO
 
+from ..._version import VERSION
 from ...application.watcher import EngineView
 from ...domain import commands, monitors
 from ...domain.current import parse_config
@@ -50,7 +53,29 @@ def _parser() -> argparse.ArgumentParser:
     opener.add_argument("--monitor", type=int, default=None, help="0-based; all monitors when left out")
     getter = sub.add_parser("get-wallpaper", help="ask Wallpaper Engine what a monitor shows (a -control call)")
     getter.add_argument("--monitor", type=int, default=None)
+    sub.add_parser("doctor", help="version, Wallpaper Engine found and running, the audio binding (read-only)")
     return parser
+
+
+def audio_binding(platform: str = sys.platform, timeout: float = 10.0) -> str:
+    """Whether the Windows audio binding (comtypes) loads; it lists no session and changes nothing."""
+    if platform != "win32":
+        return "not on Windows"
+    box: list[str] = []
+
+    def load() -> None:
+        try:
+            from ..audio import windows
+
+            windows.load_api()
+            box.append("loaded")
+        except Exception as e:  # report it: this is a diagnostic
+            box.append(f"failed: {e}")
+
+    thread = threading.Thread(target=load, daemon=True)  # COM is initialised for this thread only
+    thread.start()
+    thread.join(timeout)
+    return box[0] if box else "timed out"
 
 
 def _view(services: Services, folder: str) -> EngineView:
@@ -119,6 +144,15 @@ def run(argv: Sequence[str] | None = None, out: TextIO | None = None, services: 
                 if not args.json:
                     for w in view.library:
                         print(f"{w.key}\t{w.kind}\t{w.title}", file=out)
+        elif args.command == "doctor":
+            view = _view(services, args.folder)
+            binding = "simulated" if services.simulation is not None else audio_binding()
+            result = {"version": VERSION, "platform": sys.platform, "installed": view.installed,
+                      "running": view.running, "folder": view.folder, "wallpapers": len(view.library),
+                      "audio_binding": binding}  # fmt: skip
+            if not args.json:
+                for key, value in result.items():
+                    print(f"{key}: {value}", file=out)
         elif args.command == "sound":
             view = _view(services, args.folder)
             volume = services.audio.read(view.folder) if view.running and view.folder else None

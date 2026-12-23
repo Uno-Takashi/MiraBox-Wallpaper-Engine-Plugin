@@ -65,3 +65,29 @@ def test_unknown_monitor_entries_print_unknown():
     services.simulation.current[0] = "C:\\Elsewhere\\notinstalled"
     text = cli("status", services=services)[1]
     assert "Monitor 1: not installed" in text
+
+
+def test_doctor(monkeypatch):
+    from wallpaper_controls.adapters.audio import windows
+    from wallpaper_controls.adapters.cli import app
+
+    code, text = cli("--simulator", "doctor")
+    assert code == 0 and "version: 0.1.0" in text and "audio_binding: simulated" in text
+    assert app.audio_binding("linux") == "not on Windows"
+    monkeypatch.setattr(windows, "load_api", lambda: None)
+    assert app.audio_binding("win32") == "loaded"
+
+    def broken():
+        raise ImportError("no comtypes")
+
+    monkeypatch.setattr(windows, "load_api", broken)
+    assert app.audio_binding("win32") == "failed: no comtypes"
+
+    import threading
+
+    gate = threading.Event()
+    monkeypatch.setattr(windows, "load_api", lambda: gate.wait(2))
+    assert app.audio_binding("win32", timeout=0.05) == "timed out"
+    gate.set()
+    real = app.open_services(False)
+    assert json.loads(cli("--json", "doctor", services=real)[1])["audio_binding"] == app.audio_binding()

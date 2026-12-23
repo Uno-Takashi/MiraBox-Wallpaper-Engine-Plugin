@@ -62,7 +62,7 @@ def test_favourite_states():
     assert presenter.favourite_picture(view(), config, (LOADING, None), False).caption == ""
     assert presenter.favourite_picture(view(), config, (NONE, None), False).caption == "NO PREVIEW"
     off = presenter.favourite_picture(view(running=False), config, ready, True)
-    assert off.dim and off.caption == "NOT RUNNING" and off.pending
+    assert off.dim and off.caption == "NOT RUNNING" and off.pending and not off.current
 
 
 def test_browser_states():
