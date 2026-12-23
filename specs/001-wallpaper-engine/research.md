@@ -259,4 +259,85 @@ To verify with the user present (after D5), in this order:
 
 ## Plan decisions
 
-Added by `speckit-plan` in step 5.
+Added in step 5 (2026-12-23), each as Decision / Rationale / Alternatives considered.
+
+### Names
+
+- **Decision**: plugin id `com.unotakashi.wallpaperengine`, executable `WallpaperControls.exe`, package
+  `wallpaper_controls`, command line `wallpaper-controls`, manifest name "Wallpaper Engine Controls".
+- **Rationale**: the sibling plugins' `com.unotakashi.` prefix; an executable name that cannot be mistaken for
+  Wallpaper Engine's own `wallpaper32.exe` / `wallpaper64.exe` in a process list.
+- **Alternatives considered**: `WallpaperEngine.exe` (confusable with Wallpaper Engine itself).
+
+### Finding Wallpaper Engine's process
+
+- **Decision**: psutil: a process named `wallpaper32.exe` or `wallpaper64.exe` whose user is the signed-in user
+  and whose executable path can be read; the command runs that executable.
+- **Rationale**: the same check before each command and in the watcher; psutil is the System Monitor plugin's
+  dependency already and testable with fake process objects.
+- **Alternatives considered**: `tasklist` output (a process start per check, localised text);
+  ctypes Toolhelp (more code for the same result).
+
+### Running commands
+
+- **Decision**: `subprocess.run([exe, "-control", ...], shell=False, creationflags=CREATE_NO_WINDOW,
+  capture_output=True, timeout=10)` on one worker thread; at most one command runs and one waits, a newer press
+  replacing the waiting one.
+- **Rationale**: constitution III (no shell, no window) and spec "presses never queue up".
+- **Alternatives considered**: a thread per press (commands could overtake each other).
+
+### Polling
+
+- **Decision**: one watcher, every 1.5 s while any control is visible: the process list and `config.json`'s
+  modification time (re-read when it changed, retried on a parse error); the library rescanned every 60 s.
+- **Rationale**: SC-002 (2 s) and SC-004 (5 s) without reading files every tick.
+- **Alternatives considered**: watching the folder for changes (more platform code); upstream
+  `ApplicationsToMonitor` (unverified; may come later).
+
+### Config parsing
+
+- **Decision**: `json.load` with an `object_pairs_hook` that drops every key named `browser`, so
+  `browser.pairingguid` never reaches a Python object the plugin keeps; the section is the first top-level
+  object with `general.wallpaperconfig.selectedwallpapers`.
+- **Rationale**: constitution II; research found `WsiAccount` before the account section.
+- **Alternatives considered**: a streaming parser (no standard one).
+
+### Per-app volume
+
+- **Decision**: comtypes with static interface definitions (`IAudioSessionManager2`, `IAudioSessionEnumerator`,
+  `IAudioSessionControl2`, `ISimpleAudioVolume`) on one COM worker thread, as the Corsair plugin does for the
+  endpoint volume; sessions matched by the process's executable inside Wallpaper Engine's folder.
+- **Rationale**: no generated type libraries in the frozen binary; tested with fake COM objects.
+- **Alternatives considered**: pycaw (another dependency for four interfaces).
+
+### Pictures and fonts
+
+- **Decision**: Pillow, drawn at 4x and scaled down; previews decoded once per file and modification time
+  (first frame, `Image.MAX_IMAGE_PIXELS` kept, a `DecompressionBombWarning` treated as an error); text in a
+  Windows font with Japanese glyphs when one exists (Yu Gothic UI, Meiryo, Segoe UI), else Pillow's built-in
+  font, which tests and screenshots always use.
+- **Rationale**: Workshop titles are often Japanese; reproducible images in CI.
+- **Alternatives considered**: the built-in font only (Japanese titles would show as boxes).
+
+### Icons
+
+- **Decision**: `scripts/export_icons.py` renders `design/final/*.svg` into the plugin folder with headless
+  Chrome (the System Monitor plugin's script), since the optional resvg renderer is not installed.
+- **Rationale**: same pictures as the sheets the user chose from.
+- **Alternatives considered**: installing `@resvg/resvg-js` (an outside install the user was not asked about).
+
+### Simulator and command line
+
+- **Decision**: a simulated Wallpaper Engine (`WALLPAPER_CONTROLS_SIMULATOR=1`, `--simulator`) for the smoke
+  tests and the command line; the command line's read-only commands (`status`, `list`, `sound`) prepare the live
+  session.
+- **Rationale**: the frozen binary can be tested in CI without Wallpaper Engine; the user's first checks are
+  read-only.
+- **Alternatives considered**: no command line (the live checks would need ad-hoc scripts).
+
+### Builds
+
+- **Decision**: CI builds the plugin and the command line on Windows only; the tests run on Linux (and on
+  Windows in the build job).
+- **Rationale**: Wallpaper Engine is Windows-only.
+- **Alternatives considered**: macOS and Linux builds (nothing to control there).
