@@ -31,6 +31,16 @@ def test_every_command_checks_first_and_nothing_starts_when_not_running():
     assert runner.calls == [] and processes.calls == 4
 
 
+def test_the_found_process_is_checked_again_right_before_spawning():
+    e, processes, runner = engine()
+    e.send(commands.pause())
+    assert processes.rechecks == 1
+    processes.exited_before_spawn = True  # it quit between finding it and starting the command
+    with pytest.raises(NotRunning):
+        e.send(commands.play())
+    assert len(runner.calls) == 1
+
+
 def test_the_gate_comes_before_anything_else():
     e, processes, runner = engine()
     with pytest.raises(UnsafeCommand):

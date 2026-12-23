@@ -9,9 +9,17 @@ class FakeError(Exception):
 
 
 class Proc:
-    def __init__(self, pid, name, username, exe, broken=False):
-        self.info = {"pid": pid, "name": name, "username": username, "exe": exe}
-        self.pid, self._exe, self.broken = pid, exe, broken
+    def __init__(self, pid, name, username, exe, broken=False, created=1000.0):
+        self.info = {"pid": pid, "name": name, "username": username, "exe": exe, "create_time": created}
+        self.pid, self._exe, self.broken, self.created, self.alive = pid, exe, broken, created, True
+
+    def create_time(self):
+        if self.broken:
+            raise FakeError("gone")
+        return self.created
+
+    def is_running(self):
+        return self.alive
 
     def exe(self):
         if self.broken:
@@ -26,7 +34,7 @@ class FakePsutil:
         self.procs = procs
 
     def process_iter(self, attrs):
-        assert attrs == ["pid", "name", "username", "exe"]
+        assert attrs == ["pid", "name", "username", "exe", "create_time"]
         return iter(self.procs)
 
     def Process(self, pid):  # noqa: N802 (psutil's name)
@@ -46,7 +54,7 @@ def test_wallpaper64_of_this_user_is_preferred():
         Proc(2, "wallpaper32.exe", "PC\\someone", "C:\\WE\\wallpaper32.exe"),
         Proc(3, "Wallpaper64.exe", "PC\\Someone", "C:\\WE\\wallpaper64.exe"),
     ).find_engine()
-    assert found == EngineProcess(3, "C:\\WE\\wallpaper64.exe")
+    assert found == EngineProcess(3, "C:\\WE\\wallpaper64.exe", 1000.0)
 
 
 def test_32_bit_is_used_alone():
@@ -64,6 +72,20 @@ def test_other_users_service_and_unreadable_processes_do_not_count():
         ).find_engine()
         is None
     )
+
+
+def test_still_running_means_the_same_process():
+    proc = Proc(3, "wallpaper64.exe", "someone", "C:\\WE\\wallpaper64.exe")
+    f = finder(proc)
+    found = f.find_engine()
+    assert f.still_running(found)
+    proc.created = 2000.0  # the pid was reused by another process
+    assert not f.still_running(found)
+    proc.created, proc.alive = 1000.0, False
+    assert not f.still_running(found)
+    proc.broken = True
+    assert not f.still_running(found)
+    assert not f.still_running(EngineProcess(99, "x", 1.0))  # no such process
 
 
 def test_executable_of_a_process():

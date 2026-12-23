@@ -1,9 +1,11 @@
 """Sending commands to Wallpaper Engine: the gate, the running check before every command, one command at a time.
 
 `Engine.send` builds the argument list (the domain's write gate refuses anything not on the allow-list), asks
-the process port for a running Wallpaper Engine of the signed-in user, and only then starts that executable with
-`-control ...`. When none runs, nothing is started: running the executable then could start Wallpaper Engine or
-a second instance of it (constitution I).
+the process port for a running Wallpaper Engine of the signed-in user, checks that very process again (same pid,
+same start time) right before spawning, and only then starts that executable with `-control ...`. When none runs,
+nothing is started: running the executable then could start Wallpaper Engine or a second instance of it
+(constitution I). The gap left between the last check and the process start is a few microseconds; see
+contracts/wallpaper-engine.md.
 
 `CommandQueue` runs commands one at a time on a background task; at most one waits, and a newer press replaces
 the waiting one (which is reported as Superseded), so presses never pile up.
@@ -35,7 +37,7 @@ class Engine:
     def send(self, command: Command) -> RunResult:
         arguments = command.arguments()  # the gate: raises UnsafeCommand before anything else happens
         process = self.processes.find_engine()
-        if process is None:
+        if process is None or not self.processes.still_running(process):
             raise NotRunning("Wallpaper Engine is not running: nothing was sent")
         result = self.runner.run([process.exe, *arguments], self.timeout)
         if result.code != 0:

@@ -18,7 +18,13 @@ verified. Every command in the code is listed here; add new ones in the same cha
 No network and no credentials. Commands start the executable of the running Wallpaper Engine process
 (`wallpaper32.exe` or `wallpaper64.exe`, owned by the signed-in user, found with psutil) with an argument list:
 `[<exe>, "-control", <command>, ...]`, `shell=False`, `CREATE_NO_WINDOW`, stdout captured, a 10 s timeout. When
-no such process runs, nothing is started.
+no such process runs, nothing is started. Right before spawning, the found process is checked again (still
+running, same pid and same start time, so a reused pid does not count).
+
+Remaining gap: between that last check and the start of the command line (microseconds), Wallpaper Engine could
+quit; `wallpaper64.exe -control ...` would then run without a Wallpaper Engine to talk to, and might start it or
+show its "second instance" dialog (unverified). It cannot be closed from outside Wallpaper Engine; the window is
+as short as the process start allows.
 
 ## Commands used (the allow-list in `src/wallpaper_controls/domain/commands.py`)
 

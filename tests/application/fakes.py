@@ -39,13 +39,18 @@ def config_for(selected: dict[int, Wallpaper | None]) -> dict:
 class FakeProcesses:
     def __init__(self, running: bool = True, exe: str = EXE):
         self.running, self.exe, self.calls, self.error = running, exe, 0, None
+        self.rechecks, self.exited_before_spawn = 0, False
         self.executables: dict[int, str] = {}
 
     def find_engine(self) -> EngineProcess | None:
         self.calls += 1
         if self.error:
             raise self.error
-        return EngineProcess(4242, self.exe) if self.running else None
+        return EngineProcess(4242, self.exe, 1000.0) if self.running else None
+
+    def still_running(self, process: EngineProcess) -> bool:
+        self.rechecks += 1
+        return self.running and not self.exited_before_spawn
 
     def executable(self, pid: int) -> str | None:
         return self.executables.get(pid)

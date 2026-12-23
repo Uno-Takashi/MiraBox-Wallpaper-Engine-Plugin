@@ -152,7 +152,10 @@ class SimulatedProcesses:
         self.sim = sim
 
     def find_engine(self) -> EngineProcess | None:
-        return EngineProcess(PID, EXE) if self.sim.running else None
+        return EngineProcess(PID, EXE, 1.0) if self.sim.running else None
+
+    def still_running(self, process: EngineProcess) -> bool:
+        return self.sim.running and process == EngineProcess(PID, EXE, 1.0)
 
     def executable(self, pid: int) -> str | None:
         return EXE if pid == PID and self.sim.running else None

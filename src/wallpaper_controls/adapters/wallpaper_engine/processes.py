@@ -29,12 +29,20 @@ class PsutilProcesses:
 
     def find_engine(self) -> EngineProcess | None:
         found: dict[str, EngineProcess] = {}
-        for process in self._psutil.process_iter(["pid", "name", "username", "exe"]):
+        for process in self._psutil.process_iter(["pid", "name", "username", "exe", "create_time"]):
             info = process.info
             name = (info.get("name") or "").lower()
             if name in NAMES and same_user(info.get("username"), self.user) and info.get("exe"):
-                found.setdefault(name, EngineProcess(int(info["pid"]), str(info["exe"])))
+                created = float(info.get("create_time") or 0.0)
+                found.setdefault(name, EngineProcess(int(info["pid"]), str(info["exe"]), created))
         return next((found[name] for name in NAMES if name in found), None)
+
+    def still_running(self, process: EngineProcess) -> bool:
+        try:
+            current = self._psutil.Process(process.pid)
+            return bool(current.is_running()) and current.create_time() == process.create_time
+        except self._psutil.Error:
+            return False
 
     def executable(self, pid: int) -> str | None:
         try:

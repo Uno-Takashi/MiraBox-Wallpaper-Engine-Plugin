@@ -14,6 +14,7 @@ from ..domain.wallpapers import Wallpaper
 class EngineProcess:
     pid: int
     exe: str  # the full path of the running wallpaper32.exe / wallpaper64.exe
+    create_time: float = 0.0  # tells the process apart from a later one that reuses its pid
 
 
 @dataclass(frozen=True)
@@ -32,6 +33,9 @@ class Installation:
 class Processes(Protocol):
     def find_engine(self) -> EngineProcess | None:
         """The running Wallpaper Engine of the signed-in user, or None."""
+
+    def still_running(self, process: EngineProcess) -> bool:
+        """Whether that very process (same pid and start time) is still running."""
 
     def executable(self, pid: int) -> str | None:
         """The executable path of a process, or None when it cannot be read."""
