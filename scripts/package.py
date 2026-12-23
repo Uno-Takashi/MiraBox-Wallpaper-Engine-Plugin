@@ -17,7 +17,7 @@ plugin -> com.unotakashi.wallpaperengine.sdPlugin.zip: the plugin folder (manife
 cli    -> wallpaper-controls-<version>-<platform>.zip (Windows; .tar.gz elsewhere, for tests): the command line with
           a README, LICENSE and the third-party notices and licences.
 
-The project version must agree in pyproject.toml, the manifest and src/system_monitor/_version.py.
+The project version must agree in pyproject.toml, the manifest and src/wallpaper_controls/_version.py.
 """
 
 from __future__ import annotations
