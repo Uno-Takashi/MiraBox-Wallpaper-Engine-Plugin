@@ -68,9 +68,7 @@ def check_doctor(simulated: bool) -> Callable[[object], None]:
         expect(isinstance(data, dict) and data.get("version") == version(), f"doctor: {data}")
         assert isinstance(data, dict)
         binding = data.get("audio_binding")
-        if simulated:
-            expect(binding == "simulated", f"doctor: binding {binding!r}")
-        elif sys.platform == "win32":
+        if sys.platform == "win32":
             expect(binding == "loaded", f"doctor: the Windows audio binding did not load: {binding!r}")
 
     return check

@@ -68,5 +68,5 @@ def test_the_cli_shape_checks():
     with pytest.raises(cli_smoke.ShapeError):
         cli_smoke.check_sound({"session": False})
     cli_smoke.check_sent({"sent": "pause"})
-    cli_smoke.check_doctor(True)({"version": cli_smoke.version(), "audio_binding": "simulated"})
+    cli_smoke.check_doctor(True)({"version": cli_smoke.version(), "audio_binding": "not on Windows"})
     assert exe_smoke.version() == cli_smoke.version() == "0.1.0"

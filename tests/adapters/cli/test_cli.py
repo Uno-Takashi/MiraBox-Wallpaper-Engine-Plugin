@@ -72,7 +72,7 @@ def test_doctor(monkeypatch):
     from wallpaper_controls.adapters.cli import app
 
     code, text = cli("--simulator", "doctor")
-    assert code == 0 and "version: 0.1.0" in text and "audio_binding: simulated" in text
+    assert code == 0 and "version: 0.1.0" in text and f"audio_binding: {app.audio_binding()}" in text
     assert app.audio_binding("linux") == "not on Windows"
     monkeypatch.setattr(windows, "load_api", lambda: None)
     assert app.audio_binding("win32") == "loaded"

@@ -146,7 +146,7 @@ def run(argv: Sequence[str] | None = None, out: TextIO | None = None, services: 
                         print(f"{w.key}\t{w.kind}\t{w.title}", file=out)
         elif args.command == "doctor":
             view = _view(services, args.folder)
-            binding = "simulated" if services.simulation is not None else audio_binding()
+            binding = audio_binding()  # the real binding even with --simulator: it lists no session
             result = {"version": VERSION, "platform": sys.platform, "installed": view.installed,
                       "running": view.running, "folder": view.folder, "wallpapers": len(view.library),
                       "audio_binding": binding}  # fmt: skip
