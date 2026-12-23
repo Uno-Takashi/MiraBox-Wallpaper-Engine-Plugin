@@ -4,6 +4,8 @@ The command line is started with that same executable, so a command never starts
 Processes of other users (the LocalSystem service, other sessions) and processes whose path cannot be read do not
 count. psutil keeps the Process objects of earlier process_iter calls and does not notice a reused pid, so the cache
 is cleared before each search: a restarted Wallpaper Engine that got the old pid is seen with its new start time.
+Every process is asked only for its name; the user, path and start time (slow on Windows for processes the user may
+not open: psutil then takes a full system snapshot) are asked of wallpaper32.exe / wallpaper64.exe only.
 """
 
 from __future__ import annotations
@@ -29,16 +31,24 @@ class PsutilProcesses:
         self.user = user if user is not None else getpass.getuser()
 
     def find_engine(self) -> EngineProcess | None:
-        clear = getattr(self._psutil.process_iter, "cache_clear", None)
-        if clear is not None:
-            clear()
+        # psutil keeps the Process objects of earlier calls and does not notice a reused pid: start afresh each time.
+        self._psutil.process_iter.cache_clear()
         found: dict[str, EngineProcess] = {}
-        for process in self._psutil.process_iter(["pid", "name", "username", "exe", "create_time"]):
-            info = process.info
-            name = (info.get("name") or "").lower()
-            if name in NAMES and same_user(info.get("username"), self.user) and info.get("exe"):
-                created = float(info.get("create_time") or 0.0)
-                found.setdefault(name, EngineProcess(int(info["pid"]), str(info["exe"]), created))
+        # Only the name for every process: on Windows the start time of an admin or SYSTEM process is denied and
+        # psutil falls back to a full system snapshot per process, so the slow questions go to the matches only.
+        for process in self._psutil.process_iter(["name"]):
+            name = (process.info.get("name") or "").lower()
+            if name not in NAMES or name in found:
+                continue
+            try:
+                if not same_user(process.username(), self.user):
+                    continue
+                exe = process.exe()
+                created = float(process.create_time() or 0.0)
+            except self._psutil.Error:
+                continue
+            if exe:
+                found[name] = EngineProcess(int(process.pid), str(exe), created)
         return next((found[name] for name in NAMES if name in found), None)
 
     def still_running(self, process: EngineProcess) -> bool:

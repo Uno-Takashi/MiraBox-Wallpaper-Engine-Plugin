@@ -73,7 +73,9 @@ apply here.
 2. Majors deserve care:
    - **Pillow**: drawing, the built-in font or decoding (GIF/WebP first frames, the decompression-bomb limit) may
      change. Run `scripts/screenshots.py`; if `docs/images` changes, look at the pictures and commit the new ones.
-   - **psutil**: `process_iter` attributes (`name`, `username`, `exe`) and `Process.exe()`.
+   - **psutil**: `process_iter(["name"])` and `process_iter.cache_clear()` (a reused pid; `tests/adapters/wallpaper_engine/test_processes.py`
+     checks it exists), `Process.username()`, `exe()`, `create_time()`, `is_running()`; the cost of `create_time` for
+     processes the user may not open on Windows (psutil issue #2366).
    - **comtypes**: `COMMETHOD`, `CoInitializeEx`, `CoCreateInstance`; the interfaces in `adapters/audio/windows_api.py`
      load in the frozen binary (`wallpaper-controls doctor` in `scripts/cli_smoke.py` on CI's Windows runner).
    - **PyInstaller** (and pyinstaller-hooks-contrib): hidden imports (`LAZY_MODULES` in both specs), the comtypes

@@ -9,11 +9,28 @@ class FakeError(Exception):
 
 
 class Proc:
+    """A process; `asked` records the slow per-process calls (username, exe, create_time) made on it."""
+
     def __init__(self, pid, name, username, exe, broken=False, created=1000.0):
-        self.info = {"pid": pid, "name": name, "username": username, "exe": exe, "create_time": created}
-        self.pid, self._exe, self.broken, self.created, self.alive = pid, exe, broken, created, True
+        self.info = {"name": name}  # what process_iter(["name"]) fills in
+        self.pid, self._user, self._exe, self.broken, self.created, self.alive = (
+            pid,
+            username,
+            exe,
+            broken,
+            created,
+            True,
+        )
+        self.asked: list[str] = []
+
+    def username(self):
+        self.asked.append("username")
+        if self.broken:
+            raise FakeError("access denied")
+        return self._user
 
     def create_time(self):
+        self.asked.append("create_time")
         if self.broken:
             raise FakeError("gone")
         return self.created
@@ -22,6 +39,7 @@ class Proc:
         return self.alive
 
     def exe(self):
+        self.asked.append("exe")
         if self.broken:
             raise FakeError("gone")
         return self._exe
@@ -37,7 +55,7 @@ class FakePsutil:
         self._cache: dict[int, Proc] = {}
 
         def process_iter(attrs):
-            assert attrs == ["pid", "name", "username", "exe", "create_time"]
+            assert attrs == ["name"]  # only the name for every process: the rest is slow on Windows
             for proc in self.procs:
                 yield self._cache.setdefault(proc.pid, proc)  # a reused pid keeps the stale object
 
@@ -62,6 +80,28 @@ def test_wallpaper64_of_this_user_is_preferred():
         Proc(3, "Wallpaper64.exe", "PC\\Someone", "C:\\WE\\wallpaper64.exe"),
     ).find_engine()
     assert found == EngineProcess(3, "C:\\WE\\wallpaper64.exe", 1000.0)
+
+
+def test_only_wallpaper_engine_processes_are_asked_the_slow_questions():
+    """On Windows psutil's start time of an admin or SYSTEM process falls back to a full system snapshot: only the
+    wallpaper32/64.exe matches are asked for their user, path and start time."""
+    others = [Proc(n, f"other{n}.exe", "NT AUTHORITY\\SYSTEM", "C:\\x.exe") for n in range(1, 50)]
+    engine = Proc(77, "wallpaper64.exe", "PC\\someone", "C:\\WE\\wallpaper64.exe")
+    assert finder(*others, engine).find_engine() == EngineProcess(77, "C:\\WE\\wallpaper64.exe", 1000.0)
+    assert all(proc.asked == [] for proc in others)
+
+
+def test_a_match_that_cannot_be_read_is_skipped():
+    denied = Proc(5, "wallpaper64.exe", "PC\\someone", "C:\\WE\\wallpaper64.exe", broken=True)
+    readable = Proc(6, "wallpaper32.exe", "PC\\someone", "C:\\WE\\wallpaper32.exe")
+    assert finder(denied, readable).find_engine().pid == 6
+
+
+def test_psutil_still_has_the_cache_clear_the_finder_relies_on():
+    """Without it a reused pid would show a stale start time again (reads no process list)."""
+    import psutil
+
+    assert callable(psutil.process_iter.cache_clear)
 
 
 def test_32_bit_is_used_alone():
