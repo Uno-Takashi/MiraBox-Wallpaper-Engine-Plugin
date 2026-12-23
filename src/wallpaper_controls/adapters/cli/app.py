@@ -12,6 +12,9 @@ status, list, sound and doctor only read files, the process list and the audio s
 the same write gate and running check as the plugin: nothing is sent, and nothing is started, while Wallpaper Engine
 is not running. --simulator uses the simulated Wallpaper Engine; --json prints JSON; --folder sets Wallpaper Engine's
 folder when Steam does not know it. Exit codes: 0 done, 1 refused or failed, 2 usage.
+
+Output is UTF-8 (undecodable characters replaced) whatever the stream's code page: on Windows a pipe or a file
+would otherwise use the ANSI code page, and a title such as "夜の街" would stop the command line.
 """
 
 from __future__ import annotations
@@ -124,8 +127,20 @@ def _print_status(status: dict, out: TextIO) -> None:
         print(f"{m['label']}: {what}", file=out)
 
 
+def utf8(stream: TextIO | None) -> None:
+    """Make a text stream write UTF-8, replacing what cannot be encoded (streams without reconfigure: left as is)."""
+    reconfigure = getattr(stream, "reconfigure", None)
+    if reconfigure is not None:
+        try:
+            reconfigure(encoding="utf-8", errors="replace")
+        except (ValueError, OSError):  # a stream that cannot change its encoding any more
+            pass
+
+
 def run(argv: Sequence[str] | None = None, out: TextIO | None = None, services: Services | None = None) -> int:
     out = out or sys.stdout
+    utf8(out)
+    utf8(sys.stderr)
     args = _parser().parse_args(argv)
     try:
         services = services or open_services(True if args.simulator else None)

@@ -62,6 +62,12 @@ def test_this_pc_is_read_only_when_asked():
     assert any(simulator == "0" for _, simulator, _, _ in cli_smoke.checks(this_pc=True))
 
 
+def test_the_cli_smoke_test_reads_utf8():
+    source = (ROOT / "scripts" / "cli_smoke.py").read_text(encoding="utf-8")
+    # the command line writes UTF-8 to pipes: decoding with the locale's code page would garble the titles
+    assert 'capture_output=True, encoding="utf-8"' in source
+
+
 def test_missing_binaries_exit_2(tmp_path, capsys):
     assert exe_smoke.main([str(tmp_path / "nope.exe")]) == 2
     assert cli_smoke.main([str(tmp_path / "nope.exe")]) == 2

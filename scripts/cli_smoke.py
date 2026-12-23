@@ -131,7 +131,7 @@ def main(argv: list[str] | None = None) -> int:
     def run(*arguments: str, simulator: str | None = None) -> subprocess.CompletedProcess:
         env = {**os.environ, "WALLPAPER_CONTROLS_SIMULATOR": simulator if simulator is not None else "1"}
         return subprocess.run(
-            [*start, *arguments], capture_output=True, text=True, errors="replace", timeout=180, env=env
+            [*start, *arguments], capture_output=True, encoding="utf-8", errors="replace", timeout=180, env=env
         )
 
     for arguments, simulator, code, check in checks(args.this_pc):

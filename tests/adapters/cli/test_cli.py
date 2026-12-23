@@ -94,3 +94,40 @@ def test_doctor(monkeypatch):
 
     fake = Services(FakeFiles(), FakeProcesses(), FakeRunner(), FakeAudio())  # never the real Wallpaper Engine
     assert json.loads(cli("--json", "doctor", services=fake)[1])["audio_binding"] == app.audio_binding()
+
+
+def test_output_is_utf8_whatever_the_streams_code_page():
+    """A pipe or a file on Windows uses the ANSI code page (cp1252 on CI's runner): titles like 夜の街 must not
+    stop the command line (they made `--json list` exit 1)."""
+
+    def through_cp1252(*argv: str) -> str:
+        raw = io.BytesIO()
+        out = io.TextIOWrapper(raw, encoding="cp1252", errors="strict")
+        assert run(list(argv), out=out) == 0, argv
+        out.flush()
+        return raw.getvalue().decode("utf-8")
+
+    listed = json.loads(through_cp1252("--simulator", "--json", "list"))
+    assert any(item["title"] == "夜の街 Night City" for item in listed)
+    assert "夜の街 Night City" in through_cp1252("--simulator", "list")
+    services = open_services(True)
+    services.simulation.current[0] = next(w.folder for w in services.simulation.wallpapers if w.title.startswith("夜"))
+    raw = io.BytesIO()
+    out = io.TextIOWrapper(raw, encoding="cp1252", errors="strict")
+    assert run(["status"], out=out, services=services) == 0
+    out.flush()
+    assert "Monitor 1: 夜の街 Night City" in raw.getvalue().decode("utf-8")
+
+
+def test_a_cp1252_pipe_in_a_real_process():
+    import os
+    import subprocess
+    import sys
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[3]
+    env = {**os.environ, "PYTHONIOENCODING": "cp1252", "WALLPAPER_CONTROLS_SIMULATOR": "1"}
+    result = subprocess.run([sys.executable, str(root / "cli.py"), "--json", "list"], capture_output=True, env=env,
+                            timeout=60)  # fmt: skip
+    assert result.returncode == 0, result.stderr.decode("utf-8", "replace")
+    assert any(item["title"] == "夜の街 Night City" for item in json.loads(result.stdout.decode("utf-8")))
