@@ -46,10 +46,10 @@ def test_the_controls_come_from_the_manifest():
 def test_the_log_tail_follows_a_rotation(tmp_path):
     log = tmp_path / "plugin.log"
     assert exe_smoke.log_tail(log, 0) == ""
-    log.write_text("old line\nnew line\n")
+    log.write_bytes(b"old line\nnew line\n")  # bytes: the offsets are byte offsets on every system
     assert exe_smoke.log_tail(log, 9) == "new line\n"
-    (tmp_path / "plugin.log.1").write_text("old line\nmore\n")
-    log.write_text("fresh\n")
+    (tmp_path / "plugin.log.1").write_bytes(b"old line\nmore\n")
+    log.write_bytes(b"fresh\n")
     assert exe_smoke.log_tail(log, 9) == "more\nfresh\n"
 
 
