@@ -28,14 +28,21 @@ class Proc:
 
 
 class FakePsutil:
+    """process_iter keeps the Process objects of earlier calls, as psutil 7 does, until cache_clear()."""
+
     Error = FakeError
 
     def __init__(self, procs):
         self.procs = procs
+        self._cache: dict[int, Proc] = {}
 
-    def process_iter(self, attrs):
-        assert attrs == ["pid", "name", "username", "exe", "create_time"]
-        return iter(self.procs)
+        def process_iter(attrs):
+            assert attrs == ["pid", "name", "username", "exe", "create_time"]
+            for proc in self.procs:
+                yield self._cache.setdefault(proc.pid, proc)  # a reused pid keeps the stale object
+
+        process_iter.cache_clear = self._cache.clear
+        self.process_iter = process_iter
 
     def Process(self, pid):  # noqa: N802 (psutil's name)
         for proc in self.procs:
@@ -86,6 +93,18 @@ def test_still_running_means_the_same_process():
     proc.broken = True
     assert not f.still_running(found)
     assert not f.still_running(EngineProcess(99, "x", 1.0))  # no such process
+
+
+def test_a_restarted_wallpaper_engine_that_reuses_the_pid_is_found():
+    """psutil 7 caches the Process objects of process_iter and never checks a reused pid: the cache is cleared."""
+    old = Proc(7, "wallpaper64.exe", "someone", "C:\\WE\\wallpaper64.exe", created=1000.0)
+    fake = FakePsutil([old])
+    f = p.PsutilProcesses(fake, user="someone")
+    assert f.find_engine().create_time == 1000.0
+    new = Proc(7, "wallpaper64.exe", "someone", "C:\\WE\\wallpaper64.exe", created=2000.0)
+    fake.procs = [new]  # Wallpaper Engine restarted with the same pid
+    found = f.find_engine()
+    assert found.create_time == 2000.0 and f.still_running(found)
 
 
 def test_executable_of_a_process():

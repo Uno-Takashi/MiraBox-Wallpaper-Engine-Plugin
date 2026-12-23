@@ -2,7 +2,8 @@
 
 The command line is started with that same executable, so a command never starts Wallpaper Engine (constitution I).
 Processes of other users (the LocalSystem service, other sessions) and processes whose path cannot be read do not
-count.
+count. psutil keeps the Process objects of earlier process_iter calls and does not notice a reused pid, so the cache
+is cleared before each search: a restarted Wallpaper Engine that got the old pid is seen with its new start time.
 """
 
 from __future__ import annotations
@@ -28,6 +29,9 @@ class PsutilProcesses:
         self.user = user if user is not None else getpass.getuser()
 
     def find_engine(self) -> EngineProcess | None:
+        clear = getattr(self._psutil.process_iter, "cache_clear", None)
+        if clear is not None:
+            clear()
         found: dict[str, EngineProcess] = {}
         for process in self._psutil.process_iter(["pid", "name", "username", "exe", "create_time"]):
             info = process.info
