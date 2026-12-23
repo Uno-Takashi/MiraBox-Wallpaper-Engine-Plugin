@@ -223,6 +223,13 @@ No `-control` command was sent, not even `getWallpaper`.
 
 - Verified on the real PC (read-only): install path, version, processes and elevation, `config.json` and
   `project.json` contents and formats, preview formats, displays, the MiraBox Stream Dock version.
+- Verified with fakes, fixtures and the simulator (2026-12-23, 455 tests, branch coverage 98.9 %): every control,
+  the write gate, the running check, the command queue, the watcher, the volume model, the Pillow pictures, the
+  Stream Dock runtime, the property inspector protocol, the plugin process against a fake Stream Dock
+  (`tests/e2e`, `scripts/exe_smoke.py --source`, the skill's `fake-streamdock.mjs`), `check-plugin.mjs`. A knob step
+  through 500 wallpapers takes about 12 ms on the development machine (SC-005).
+- Verified only in CI (after the first push): the Windows build, the frozen binaries' smoke tests, the comtypes
+  binding loading (`wallpaper-controls doctor`).
 - Verified only from documentation: every `-control` command and its parameters.
 - Not verified (needs the user present): delay per command; no console window flashing; capturing
   `getWallpaper` stdout from Python; how `-monitor` indexes map to the displays; whether `-location Monitor0` is
@@ -334,6 +341,27 @@ Added in step 5 (2026-12-23), each as Decision / Rationale / Alternatives consid
 - **Rationale**: the frozen binary can be tested in CI without Wallpaper Engine; the user's first checks are
   read-only.
 - **Alternatives considered**: no command line (the live checks would need ad-hoc scripts).
+
+### Dependency versions (checked 2026-12-23)
+
+- **Decision**: the latest release of everything, within the 1-day cooldown that stays in place:
+  - Python **3.12.16** (the newest 3.12 patch uv offers). Newer minors exist (3.13.18, 3.14.11, 3.15.3) but the
+    constitution's stack and the sibling plugins are on 3.12, and the licence listings of CI's interpreter
+    (`tests/data/python-files-*-3.12.16.txt`) are recorded for it; moving to a newer minor is a maintenance item once
+    Pillow, psutil, comtypes and PyInstaller are confirmed on it in CI.
+  - uv **0.14.0** (latest release); lower bounds raised to the resolved versions: Pillow 13.0.0, psutil 7.2.2,
+    comtypes 1.5.0, websocket-client 1.9.2; PyInstaller 6.22.3, pytest 9.2.0, pytest-cov 7.1.0, ruff 0.17.8,
+    websockets 17.4 (`uv.lock`).
+  - GitHub Actions pinned to the commit of their latest release (`gh api repos/<o>/<a>/releases/latest`, the tag
+    resolved to a commit): actions/checkout v7.0.1, astral-sh/setup-uv v10.4.2, actions/upload-artifact v7.0.2,
+    actions/download-artifact v8.0.2, actions/attest-build-provenance v4.2.2,
+    py-cov-action/python-coverage-comment-action v4.7.
+  - Dev Container: `mcr.microsoft.com/devcontainers/base:ubuntu26.04` (the newest Ubuntu tag) and the newest feature
+    versions on ghcr.io (common-utils 2.7.2, git 1.3.8, github-cli 1.1.3, node 2.1.2, claude-code 1.0.5, uv 1.1.4,
+    rtk 1.0.0).
+  - GitHub Spec Kit: specify-cli 1.5.1 (the version the building-streamdock-integrations skill is based on).
+- **Rationale**: the user asked for the latest dependencies; the cooldown guards against hijacked releases.
+- **Alternatives considered**: copying the sibling plugins' pins (older Python packages).
 
 ### Builds
 

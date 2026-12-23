@@ -61,6 +61,13 @@ def test_favourite_states():
     assert shown.preview is ready[1]
     assert presenter.favourite_picture(view(), config, (LOADING, None), False).caption == ""
     assert presenter.favourite_picture(view(), config, (NONE, None), False).caption == "NO PREVIEW"
+    gone = presenter.favourite_picture(view(), ActionSettings(wallpaper=A.key, monitor=3), ready, False)
+    assert gone.caption == "NO MONITOR" and gone.tone == "warn"
+    assert (
+        presenter.browser_picture(view(), ActionSettings(selected=A.key, monitor=3), ready, False).caption
+        == "NO MONITOR"
+    )
+    assert view(current=None).has_monitor(7) and view().has_monitor(None)
     off = presenter.favourite_picture(view(running=False), config, ready, True)
     assert off.dim and off.caption == "NOT RUNNING" and off.pending and not off.current
 

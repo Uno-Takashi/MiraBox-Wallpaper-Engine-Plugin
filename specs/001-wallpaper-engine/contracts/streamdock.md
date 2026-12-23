@@ -27,7 +27,7 @@ and what is upstream only, is in the building-streamdock-integrations skill's `r
 |---|---|---|
 | setImage | after any change of the picture, never twice the same | target 0, a PNG data URL of 144x144 (key) or 176x112 (knob) |
 | setTitle | on willAppear | `""` (the pictures carry all text) |
-| setSettings | the browse knob saves `selected`, the current knob saves `monitor` | the whole settings object |
+| setSettings | the browse knob saves `selected` (turns) and `monitor` (taps), the current knob saves `monitor` | the whole settings object |
 | showAlert | a command failed, Wallpaper Engine is not running at a release, or nothing can be done (not set up, missing) | none |
 | openUrl (upstream) | the current wallpaper is pressed and it is a Workshop item | `{"url": "https://steamcommunity.com/sharedfiles/filedetails/?id=<digits>"}` |
 | sendToPropertyInspector | answers | below |
@@ -37,6 +37,7 @@ and what is upstream only, is in the building-streamdock-integrations skill's `r
 | Direction | Message | Fields |
 |---|---|---|
 | inspector -> plugin | `{"request": "describe"}` (`sendToPlugin`) | |
+| inspector -> plugin | `{"request": "refresh"}` (`sendToPlugin`) | read Wallpaper Engine's files again; answered like describe, once now and once when the new view arrives |
 | plugin -> inspector | `{"describe": {"action", "installed", "running", "folder", "monitors": [0, 1], "wallpapers": [{"key", "title", "kind", "source"}]}}` (`sendToPropertyInspector`) | `pi.js` fills the wallpaper and monitor selects; titles are inserted as text, never as HTML |
 
 ## Manifest

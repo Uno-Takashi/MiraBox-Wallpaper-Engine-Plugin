@@ -254,7 +254,7 @@ Dock and check the requested volumes.
   "..." or shown as "Untitled"; drawn as plain text.
 - A wallpaper is not rated "Everyone": its preview is hidden behind a placeholder unless the user allows it.
 - Windows reports three displays and Wallpaper Engine lists two monitors: targets are Wallpaper Engine's
-  monitors plus "All"; a chosen monitor that disappears shows "monitor missing" and sends nothing.
+  monitors plus "All"; a chosen monitor that disappears shows "no monitor" and sends nothing.
 - Several controls show the same data: one reader serves them all.
 - Presses while a command runs: at most one command runs and at most one waits.
 - MiraBox Stream Dock restarts: every control keeps its settings and redraws.

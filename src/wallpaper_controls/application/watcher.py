@@ -42,6 +42,11 @@ class EngineView:
     def known(self, monitor: int) -> bool:
         return self.current is not None and self.current.folder(monitor) is not None
 
+    def has_monitor(self, monitor: int | None) -> bool:
+        """Whether a target still exists: all monitors always; a monitor number when config.json lists it (or when
+        the selection is unknown, so it cannot tell)."""
+        return monitor is None or self.current is None or monitor in self.current.folders
+
     def on_monitor(self, monitor: int) -> Wallpaper | None:
         return find_by_folder(self.library, self.current.folder(monitor)) if self.current is not None else None
 

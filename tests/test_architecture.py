@@ -139,3 +139,11 @@ def test_nothing_uses_a_shell():
 def test_the_checker_resolves_relative_imports():
     used = imports(PACKAGE / "application" / "engine.py")
     assert "wallpaper_controls.domain.commands" in used and "wallpaper_controls.application.ports" in used
+
+
+def test_wallpaper_engines_files_are_opened_read_only():
+    """FR-005: the adapters that touch Wallpaper Engine's and Steam's files never write, move or delete."""
+    for path in (PACKAGE / "adapters" / "wallpaper_engine").glob("*.py"):
+        text = path.read_text(encoding="utf-8")
+        for forbidden in ('"w"', "'w'", '"a"', "write_text", "write_bytes", "unlink", "rename", "rmtree", "remove("):
+            assert forbidden not in text, f"{path.name}: {forbidden}"

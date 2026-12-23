@@ -54,7 +54,7 @@ class WallpaperKey(OpensWallpapers):
         self.take_settings(payload)
         config, view = self.config, self.view
         wallpaper = view.find(config.wallpaper)
-        if wallpaper is None:
+        if wallpaper is None or not view.has_monitor(config.monitor):
             self.show_alert()
             self.draw()
             return

@@ -56,9 +56,18 @@ def _face(view: EngineView, wallpaper: Wallpaper | None, chosen: bool, config: A
     return face
 
 
+def _target(view: EngineView, config: ActionSettings, face: dict[str, Any]) -> dict[str, Any]:
+    """A chosen monitor that Wallpaper Engine no longer lists: "NO MONITOR" (and a release sends nothing)."""
+    if view.installed and not face.get("dim") and not view.has_monitor(config.monitor):
+        face.update(caption="NO MONITOR", tone="warn")
+    return face
+
+
 def favourite_picture(view: EngineView, config: ActionSettings, preview: Preview, pending: bool) -> WallpaperPicture:
     wallpaper = view.find(config.wallpaper)
     face = _face(view, wallpaper, bool(config.wallpaper), config, preview)
+    if wallpaper is not None:
+        _target(view, config, face)
     current = (
         wallpaper is not None
         and view.running is not False  # nothing is shown while Wallpaper Engine is not running
@@ -93,6 +102,7 @@ def browser_picture(view: EngineView, config: ActionSettings, preview: Preview, 
             face.update(caption="CURRENT", tone="current")
         elif not face["caption"]:
             face.update(caption=wallpaper.kind.upper(), tone="normal")
+        _target(view, config, face)
     title = wallpaper.title if wallpaper is not None else ("Not found" if not view.installed else "--")
     return WallpaperPicture(
         title=title,

@@ -45,7 +45,9 @@ a `project.json`, or that contains a control character or starts with `-`. Never
 | `<library>\steamapps\workshop\content\431960\<id>\project.json`, `<install>\projects\defaultprojects\<name>\project.json`, `<install>\projects\myprojects\<name>\project.json` | `title`, `type`, `preview`, `contentrating`, `file` | 1 MiB | fields seen on the user's PC (research) |
 | the preview named by `preview` | the image (JPEG, PNG, GIF, WebP; format from the content) | 20 MiB, the bare file name inside the item folder | formats seen on the user's PC |
 
-Never written: any of them. Never read: `browser.pairingguid`, `log.txt`, anything outside these paths.
+Never written: any of them. Never read: `browser.pairingguid`, `log.txt`, anything outside these paths. The command line's `status`, `list`, `sound`
+and `doctor` read the same files and the process list; `doctor` also loads the Windows audio binding without
+listing sessions.
 
 ## Errors and limits
 

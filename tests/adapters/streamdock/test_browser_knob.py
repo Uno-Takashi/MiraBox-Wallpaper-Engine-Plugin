@@ -73,6 +73,13 @@ def test_not_running_still_browses_but_a_press_sends_nothing():
     assert rig.runner.calls == [] and rig.socket.events("showAlert", k.context)
 
 
+def test_a_monitor_that_disappeared_sends_nothing():
+    rig = Rig(PAPERS, {0: PAPERS[0]})
+    k = knob(rig, {"monitor": "3"})
+    k.on_dial_up({})
+    assert rig.runner.calls == [] and rig.socket.events("showAlert", k.context)
+
+
 def test_a_tap_switches_the_target_through_all_and_each_monitor():
     rig = Rig(PAPERS, {0: PAPERS[0], 1: PAPERS[0]})
     k = knob(rig)
@@ -82,3 +89,16 @@ def test_a_tap_switches_the_target_through_all_and_each_monitor():
     assert k.settings["monitor"] == "1"
     k.on_touch_tap({})
     assert k.settings["monitor"] == ""
+
+
+def test_a_step_through_500_wallpapers_redraws_well_within_0_2_s():
+    """SC-005: measured about 12 ms per step on the development machine; the bound leaves room for slow runners."""
+    import time
+
+    library = [paper(n, f"Wallpaper {n:03d}") for n in range(500)]
+    rig = Rig(library, {0: library[0]})
+    k = knob(rig, {"theme": "gradient"})
+    start = time.perf_counter()
+    for _ in range(10):
+        k.on_dial_rotate({"ticks": 1})
+    assert (time.perf_counter() - start) / 10 < 0.2

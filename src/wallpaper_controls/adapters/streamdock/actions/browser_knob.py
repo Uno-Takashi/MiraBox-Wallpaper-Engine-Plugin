@@ -43,7 +43,7 @@ class BrowserKnob(OpensWallpapers):
     def on_dial_up(self, payload: dict) -> None:
         self.take_settings(payload)
         wallpaper, _ = self._selection()
-        if wallpaper is None:
+        if wallpaper is None or not self.view.has_monitor(self.config.monitor):
             self.show_alert()
             return
         self.open(wallpaper.project_file, wallpaper.folder_id, self.config.monitor)

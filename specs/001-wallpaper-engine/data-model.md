@@ -43,7 +43,7 @@ No credentials and no secrets exist.
 |---|---|---|---|
 | installed | `Installation` or None | `adapters/wallpaper_engine/install.py` (Steam registry key, `libraryfolders.vdf`, or the `folder` setting) | at start, when the `folder` setting changes, and when not found yet (every poll) |
 | running | bool | `adapters/wallpaper_engine/processes.py` (`wallpaper32.exe` / `wallpaper64.exe` of the signed-in user) | every 1.5 s while visible; again before every command |
-| current | `CurrentWallpapers` or None | `config.json` → `domain/current.py` (`parse_config`) | when `config.json`'s modification time changes (polled every 1.5 s) |
+| current | `CurrentWallpapers` or None | `config.json` → `domain/current.py` (`parse_config`) | when `config.json`'s modification time changes (polled every 1.5 s); a read that fails (Wallpaper Engine writing) keeps the last selection for two more polls, then None |
 | library | tuple of `Wallpaper` | Workshop, `projects/defaultprojects`, `projects/myprojects` → `domain/wallpapers.py` (`parse_project`) | at start, then every 60 s |
 | monitors | tuple of int | the monitor numbers in `current` | with `current` |
 
@@ -98,13 +98,14 @@ Favourite key and current wallpaper (US2, US4), the state names of `design/key-s
 | State | Entered when | Picture |
 |---|---|---|
 | normal | the wallpaper is known and has a preview | preview, badge |
-| current | (favourite, browse) the wallpaper is the current one on its target | check mark |
+| current | (favourite, browse) the wallpaper is the current one on its target, and Wallpaper Engine runs | check mark |
 | pending | released, until `config.json` shows it or 5 s pass | dashed ring |
 | not-running | Wallpaper Engine is not running | preview dimmed, "NOT RUNNING" |
 | no-preview | no readable preview | placeholder, "NO PREVIEW" |
 | hidden | not rated "Everyone" and `previews` is `everyone` | eye placeholder, "HIDDEN" |
 | missing | (favourite) the chosen wallpaper is not installed | cross placeholder, "MISSING" |
 | setup | no wallpaper chosen, or Wallpaper Engine's folder not found | placeholder, "SET UP" |
+| no-monitor | (favourite, browse) the chosen monitor is no longer in config.json; a release sends nothing | "NO MONITOR" |
 | unknown | (current) the files cannot tell | "?" placeholder, "UNKNOWN" |
 
 Browser knob (US3): `browse`, `browse-current`, `browse-pending`, `browse-long-title`, `browse-no-preview`,

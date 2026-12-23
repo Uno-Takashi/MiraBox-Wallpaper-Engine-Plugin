@@ -45,6 +45,15 @@ def test_not_set_up_missing_and_not_installed_send_nothing():
     assert rig.runner.calls == [] and rig.socket.events("showAlert", "gone")
 
 
+def test_a_monitor_that_disappeared_sends_nothing():
+    rig = Rig([A], {0: A, 1: A})
+    key = rig.place("favourite", {"wallpaper": A.key, "monitor": "1"})
+    rig.files.select({0: A})  # monitor 2 is gone
+    rig.poll()
+    key.on_key_up({})
+    assert rig.runner.calls == [] and rig.socket.events("showAlert", key.context)
+
+
 def test_not_running_dims_and_a_release_alerts():
     rig = Rig([A], {0: A}, running=False)
     key = rig.place("favourite", {"wallpaper": A.key})
