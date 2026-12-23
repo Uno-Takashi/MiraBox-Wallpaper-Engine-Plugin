@@ -88,8 +88,10 @@ class ControlAction(Action):
         """More to undo when the control leaves the screen (subclasses)."""
 
     def on_did_receive_settings(self, settings: dict) -> None:
+        before = self.config.folder
         super().on_did_receive_settings(settings)
-        self.services.watcher.set_folder(self.config.folder)
+        if self.config.folder != before:  # only this control's own change: another control's theme keeps the folder
+            self.services.watcher.set_folder(self.config.folder)
         self.draw()
 
     def take_settings(self, payload: dict) -> None:

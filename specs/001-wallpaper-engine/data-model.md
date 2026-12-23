@@ -32,7 +32,7 @@ One placed key or knob, identified by Stream Dock's `context`.
 | `wallpaper` | favourite | string: a wallpaper key `<source>/<folder name>` | "" (not set up) | select filled from the plugin's list | a key not in the library shows "missing" |
 | `monitor` | favourite, browse, current | "" (All) or "0" to "15" | favourite and browse: ""; current: "0" | select: All, Monitor 1, 2 ... (Wallpaper Engine's monitors) | not a number in range: the default; current has no All |
 | `previews` | favourite, browse, current | `everyone` / `all` | `everyone` | select | anything else is `everyone` |
-| `folder` | all | string: Wallpaper Engine's folder | "" (found automatically) | text field (advanced) | used only when it holds `wallpaper32.exe` or `wallpaper64.exe` |
+| `folder` | all | string: Wallpaper Engine's folder | "" (found automatically) | text field (advanced) | used only when it holds `wallpaper32.exe` or `wallpaper64.exe`; shared by every control: a non-empty value applies when the control appears, and a control changes it only when its own `folder` changes (another control's theme change keeps it) |
 | `selected` | browse | string: the selected wallpaper key | "" (the first) | none (the knob saves it) | a key not in the library: the first wallpaper |
 
 No credentials and no secrets exist.

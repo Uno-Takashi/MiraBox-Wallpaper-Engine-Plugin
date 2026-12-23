@@ -96,3 +96,15 @@ def test_a_folder_setting_reaches_the_watcher():
     rig = Rig()
     rig.place("pause", {"folder": r"D:\Games\wallpaper_engine"})
     assert rig.files.located[0] == r"D:\Games\wallpaper_engine"
+
+
+def test_another_controls_settings_do_not_reset_the_folder():
+    rig = Rig()
+    with_folder = rig.place("pause", {"folder": r"D:\Games\wallpaper_engine"})
+    other = rig.place("play", {}, context="other")
+    other.on_did_receive_settings({"theme": "gradient"})  # it never had a folder: the shared one stays
+    assert rig.watcher._folder == r"D:\Games\wallpaper_engine"
+    with_folder.on_did_receive_settings({"folder": r"D:\Games\wallpaper_engine", "theme": "grey"})  # unchanged
+    assert rig.watcher._folder == r"D:\Games\wallpaper_engine"
+    with_folder.on_did_receive_settings({})  # its folder was cleared: found through Steam again
+    assert rig.watcher._folder == ""

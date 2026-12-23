@@ -19,6 +19,17 @@ def test_turning_moves_and_saves_the_selection_without_sending():
     assert rig.socket.last_image(k.context).size == (176, 112)
 
 
+def test_stale_settings_in_turns_do_not_undo_the_selection():
+    rig = Rig(PAPERS, {0: PAPERS[0]})
+    k = knob(rig, {"selected": PAPERS[5].key})
+    stale = {"settings": {"selected": PAPERS[5].key}}  # Stream Dock may still send the settings of before
+    k.on_dial_rotate({**stale, "ticks": 1})
+    k.on_dial_rotate({**stale, "ticks": 1})
+    assert k.settings["selected"] == PAPERS[7].key
+    k.on_dial_up(stale)
+    assert rig.runner.calls[-1][0][4] == PAPERS[7].project_file
+
+
 def test_turns_stop_at_the_ends():
     rig = Rig(PAPERS, {0: PAPERS[0]})
     k = knob(rig, {"selected": PAPERS[-1].key})

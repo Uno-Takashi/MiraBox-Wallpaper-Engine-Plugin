@@ -52,6 +52,14 @@ def test_the_knob_switches_the_monitor_shown_and_presses_open_the_page():
     assert rig.socket.events("openUrl")[-1]["payload"]["url"].endswith("2000000002")
 
 
+def test_stale_settings_in_turns_do_not_undo_the_monitor():
+    rig = Rig([A, B, MINE], {0: A, 1: B, 2: MINE})
+    k = rig.place("current", {"monitor": "0"}, controller="Knob")
+    k.on_dial_rotate({"settings": {"monitor": "0"}, "ticks": 1})
+    k.on_dial_rotate({"settings": {"monitor": "0"}, "ticks": 1})
+    assert k.settings["monitor"] == "2"
+
+
 def test_not_running_and_not_installed_pictures():
     rig = Rig([A], {0: A}, running=False)
     k = rig.place("current", {}, controller="Knob")

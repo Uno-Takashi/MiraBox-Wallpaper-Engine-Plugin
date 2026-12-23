@@ -28,12 +28,11 @@ class CurrentWallpaper(ControlAction):
         self.take_settings(payload)
         self._open_page()
 
+    # Dial events carry Stream Dock's copy of the settings, which can lag behind the monitor saved a moment ago.
     def on_dial_up(self, payload: dict) -> None:
-        self.take_settings(payload)
         self._open_page()
 
     def on_dial_rotate(self, payload: dict) -> None:
-        self.take_settings(payload)
         ticks = int(payload.get("ticks") or 0)
         current = self.config.monitor if self.config.monitor is not None else 0
         new = monitors.step(current, self.view.monitors() or (0,), ticks) if ticks else current

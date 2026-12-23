@@ -26,8 +26,9 @@ class BrowserKnob(OpensWallpapers):
         index = presenter.browser_index(view, self.config)
         return view.library[index], index
 
+    # Dial events carry Stream Dock's copy of the settings, which can lag behind the selection saved a moment ago:
+    # the knob keeps its own (willAppear, didReceiveSettings and its setSettings).
     def on_dial_rotate(self, payload: dict) -> None:
-        self.take_settings(payload)
         ticks = int(payload.get("ticks") or 0)
         library = self.view.library
         if not ticks or not library:
@@ -41,7 +42,6 @@ class BrowserKnob(OpensWallpapers):
             self.draw()
 
     def on_dial_up(self, payload: dict) -> None:
-        self.take_settings(payload)
         wallpaper, _ = self._selection()
         if wallpaper is None or not self.view.has_monitor(self.config.monitor):
             self.show_alert()
