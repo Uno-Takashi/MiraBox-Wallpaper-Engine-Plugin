@@ -53,6 +53,15 @@ def test_the_log_tail_follows_a_rotation(tmp_path):
     assert exe_smoke.log_tail(log, 9) == "more\nfresh\n"
 
 
+def test_this_pc_is_read_only_when_asked():
+    """The default smoke runs touch only the simulator; --this-pc (CI's runner) adds the read-only runs here."""
+    assert [simulator for _, simulator, _ in exe_smoke.parts(this_pc=False)] == ["1"]
+    assert [simulator for _, simulator, _ in exe_smoke.parts(this_pc=True)] == ["1", "0"]
+    assert ("volume", "Knob") not in exe_smoke.this_pc_controls()  # the audio sessions stay unread
+    assert all(simulator != "0" for _, simulator, _, _ in cli_smoke.checks(this_pc=False))
+    assert any(simulator == "0" for _, simulator, _, _ in cli_smoke.checks(this_pc=True))
+
+
 def test_missing_binaries_exit_2(tmp_path, capsys):
     assert exe_smoke.main([str(tmp_path / "nope.exe")]) == 2
     assert cli_smoke.main([str(tmp_path / "nope.exe")]) == 2
@@ -68,5 +77,12 @@ def test_the_cli_shape_checks():
     with pytest.raises(cli_smoke.ShapeError):
         cli_smoke.check_sound({"session": False})
     cli_smoke.check_sent({"sent": "pause"})
-    cli_smoke.check_doctor(True)({"version": cli_smoke.version(), "audio_binding": "not on Windows"})
+    v = cli_smoke.version()
+    cli_smoke.check_doctor("win32")({"version": v, "audio_binding": "loaded"})
+    cli_smoke.check_doctor("linux")({"version": v, "audio_binding": "not on Windows"})
+    with pytest.raises(cli_smoke.ShapeError, match="did not load"):
+        cli_smoke.check_doctor("win32")({"version": v, "audio_binding": "failed: no comtypes"})
+    with pytest.raises(cli_smoke.ShapeError):
+        cli_smoke.check_doctor("linux")({"version": v, "audio_binding": "loaded"})
+    cli_smoke.check_doctor()({"version": v, "audio_binding": "loaded" if sys.platform == "win32" else "not on Windows"})
     assert exe_smoke.version() == cli_smoke.version() == "0.1.0"

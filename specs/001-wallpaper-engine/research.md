@@ -230,8 +230,8 @@ No `-control` command was sent, not even `getWallpaper`.
   through 500 wallpapers takes about 12 ms on the development machine (SC-005).
 - Verified in a local Windows build (2026-12-23, Windows clone, uv's CPython 3.12.16, PyInstaller 6.22.3), with the
   simulator only (no real Wallpaper Engine data read): the test suite passes on Windows (457 passed, 2 skipped:
-  the opt-in live audio test and a symbolic-link test); `WallpaperControls.exe` passes `scripts/exe_smoke.py
-  --simulator-only` and its log holds no user name; `wallpaper-controls.exe --simulator doctor / status / pause`
+  the opt-in live audio test and a symbolic-link test); `WallpaperControls.exe` passes `scripts/exe_smoke.py`
+  with the simulator only (then `--simulator-only`, now the default) and its log holds no user name; `wallpaper-controls.exe --simulator doctor / status / pause`
   work and the comtypes binding loads in the frozen binary; `scripts/licenses.py` lists 9 components;
   `scripts/package.py` builds both archives.
 - To be verified in CI after the first push: the same on a clean windows-latest runner, plus the read-only parts of

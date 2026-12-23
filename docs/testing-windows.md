@@ -44,8 +44,8 @@ uv sync --frozen
 
 ## Part 3: the plugin on the device
 
-10. Build: `uv run pyinstaller --noconfirm main.spec`, `uv run python scripts/exe_smoke.py` (the second part reads
-    this PC only), then `uv run pyinstaller --noconfirm cli.spec`, `scripts/licenses.py` and
+10. Build: `uv run pyinstaller --noconfirm main.spec`, `uv run python scripts/exe_smoke.py` (the simulator; add
+    `--this-pc` for the read-only run on this PC, with the owner's agreement), then `uv run pyinstaller --noconfirm cli.spec`, `scripts/licenses.py` and
     `scripts/package.py plugin --win dist/WallpaperControls.exe --licenses <file>`.
 11. Quit MiraBox Stream Dock completely, unzip the plugin into `%APPDATA%\HotSpot\StreamDock\plugins\`, start Stream
     Dock.

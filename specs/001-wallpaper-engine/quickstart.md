@@ -23,7 +23,9 @@ Expected: no errors.
     WALLPAPER_CONTROLS_SIMULATOR=1 node <skill folder>/scripts/fake-streamdock.mjs --plugin-dir com.unotakashi.wallpaperengine.sdPlugin -- uv run --frozen python main.py
 
 Expected: the plugin registers; every image is 144x144 (keys) or 176x112 (knobs). The repository's own smoke
-test does more (presses, turns, the not-running case): `uv run python scripts/exe_smoke.py --source`.
+test does more (presses, turns, the not-running case), with the simulator only:
+`uv run python scripts/exe_smoke.py --source` (never add `--this-pc` on a PC with Wallpaper Engine without the
+owner's agreement: it reads that PC's Wallpaper Engine files).
 
 ## 4. The command line on the simulator
 

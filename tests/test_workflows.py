@@ -68,6 +68,8 @@ def test_the_build_tests_every_binary_it_makes():
     at = [windows.index(step) for step in steps]
     assert at == sorted(at), "test, build, smoke test, licences, package, checksums: in this order"
     assert jobs("build.yml") == ["windows"]
+    assert "uv run python scripts/exe_smoke.py --this-pc" in windows  # the runner has no Wallpaper Engine
+    assert "uv run python scripts/cli_smoke.py --this-pc" in windows
 
 
 def test_the_build_writes_and_ships_the_full_licence_texts():

@@ -28,12 +28,14 @@ uv run pytest -q                 # tests with branch coverage (fails under 90 %)
 uv run ruff check . && uv run ruff format --check .
 uv run python cli.py --simulator status     # the command line on the simulated Wallpaper Engine
 uv run python scripts/screenshots.py        # after changing adapters/render or the presenter (CI checks docs/images)
-uv run python scripts/exe_smoke.py --source --simulator-only   # the plugin against a fake Stream Dock
+uv run python scripts/exe_smoke.py --source                    # the plugin against a fake Stream Dock (simulator)
 uv run python scripts/export_icons.py --chrome <chrome> --workdir <dir>   # after changing design/final/*.svg
 ```
 
 Building (Windows only): `uv run pyinstaller --noconfirm main.spec` then `scripts/exe_smoke.py`;
-`uv run pyinstaller --noconfirm cli.spec` then `scripts/cli_smoke.py`; then `scripts/licenses.py` and
+`uv run pyinstaller --noconfirm cli.spec` then `scripts/cli_smoke.py` (both use only the simulator by default;
+`--this-pc` adds read-only runs on this PC: CI's runner passes it; on a PC with Wallpaper Engine never pass it
+without the owner's agreement); then `scripts/licenses.py` and
 `scripts/package.py plugin|cli`. CI (`ci.yml`) runs the checks (`test.yml`, Linux) and the build (`build.yml`,
 windows-latest) on every push to `main` and every pull request; a `v*` tag runs both again and publishes a release
 (`release.yml`). Environment: `.devcontainer/` (the simulator). Maintenance: `.claude/skills/maintenance/SKILL.md`;

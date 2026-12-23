@@ -1,15 +1,18 @@
 """Smoke test of the built command line: the simulator, the JSON it prints, its exit codes, and a read-only run here.
 
-    uv run python scripts/cli_smoke.py [path/to/wallpaper-controls[.exe]]
-    uv run python scripts/cli_smoke.py --source           # `python cli.py` instead of a binary
+    uv run python scripts/cli_smoke.py [path/to/wallpaper-controls[.exe]] [--this-pc]
+    uv run python scripts/cli_smoke.py --source [--this-pc]   # `python cli.py` instead of a binary
 
 1. The simulated Wallpaper Engine (`--simulator`, and WALLPAPER_CONTROLS_SIMULATOR=1): `status --json`,
    `list --json`, `sound --json`, `doctor --json` and `pause --json` exit 0 and print the documented shape.
 2. Refusals: an unknown simulator value exits 2, an unknown command exits 2, a command on a wallpaper that is not
    installed exits 1.
-3. This PC, read only: `status --json` and `doctor --json` exit 0 (Wallpaper Engine is not installed on a CI
-   runner). `doctor` loads the Windows audio binding (comtypes) inside the frozen binary without listing any audio
-   session; a module PyInstaller left out shows up as an error naming it, and fails the test. No command is sent.
+3. Only with --this-pc (CI passes it: its runner has no Wallpaper Engine): `status --json` and `doctor --json` on
+   this PC, read only. On a PC with Wallpaper Engine that reads its config.json and every project.json: a probe
+   that needs the owner's agreement, which is why it is not the default. No command is sent.
+
+`doctor` also loads the Windows audio binding (comtypes) inside the frozen binary, without listing any audio
+session; a module PyInstaller left out shows up as an error naming it, and fails the test.
 
 Needs no Wallpaper Engine. Exit 0 when everything passed, 1 otherwise, 2 when the binary is missing.
 """
@@ -63,19 +66,45 @@ def check_sound(data: object) -> None:
     expect(isinstance(data, dict) and data.get("session") is True and data.get("level") == 40, f"sound: {data}")
 
 
-def check_doctor(simulated: bool) -> Callable[[object], None]:
+def check_doctor(platform: str = sys.platform) -> Callable[[object], None]:
+    """`doctor --json`: the version, and the audio binding loaded on Windows ("not on Windows" elsewhere)."""
+
     def check(data: object) -> None:
         expect(isinstance(data, dict) and data.get("version") == version(), f"doctor: {data}")
         assert isinstance(data, dict)
         binding = data.get("audio_binding")
-        if sys.platform == "win32":
+        if platform == "win32":
             expect(binding == "loaded", f"doctor: the Windows audio binding did not load: {binding!r}")
+        else:
+            expect(binding == "not on Windows", f"doctor: binding {binding!r} on {platform}")
 
     return check
 
 
 def check_sent(data: object) -> None:
     expect(isinstance(data, dict) and data.get("sent") == "pause", f"pause: {data}")
+
+
+Check = tuple[tuple[str, ...], str | None, int, Callable[[object], None] | None]
+
+
+def checks(this_pc: bool) -> list[Check]:
+    """(arguments, WALLPAPER_CONTROLS_SIMULATOR, exit code, check of the JSON printed). Only --this-pc adds runs with
+    the simulator off."""
+    planned: list[Check] = [
+        (("--simulator", "--json", "status"), None, 0, check_simulated_status),
+        (("--json", "status"), "1", 0, check_simulated_status),
+        (("--simulator", "--json", "list"), None, 0, check_list),
+        (("--simulator", "--json", "sound"), None, 0, check_sound),
+        (("--simulator", "--json", "doctor"), None, 0, check_doctor()),
+        (("--simulator", "--json", "pause"), None, 0, check_sent),
+        (("status",), "perhaps", 2, None),
+        (("--simulator", "stop"), None, 2, None),
+        (("--simulator", "open", "workshop/999"), None, 1, None),
+    ]
+    if this_pc:
+        planned += [(("--json", "status"), "0", 0, check_status), (("--json", "doctor"), "0", 0, check_doctor())]
+    return planned
 
 
 def version() -> str:
@@ -88,6 +117,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("binary", nargs="?", type=Path, default=ROOT / "dist" / NAME, help=f"default: dist/{NAME}")
     ap.add_argument("--source", action="store_true", help="run `python cli.py` instead of a binary")
+    ap.add_argument("--this-pc", action="store_true", help="also read this PC (CI's runner; else only with consent)")
     args = ap.parse_args(argv)
     if args.source:
         start = [sys.executable, str(ROOT / "cli.py")]
@@ -99,28 +129,12 @@ def main(argv: list[str] | None = None) -> int:
         start = [str(exe)]
 
     def run(*arguments: str, simulator: str | None = None) -> subprocess.CompletedProcess:
-        env = {**os.environ, "WALLPAPER_CONTROLS_SIMULATOR": simulator if simulator is not None else "0"}
+        env = {**os.environ, "WALLPAPER_CONTROLS_SIMULATOR": simulator if simulator is not None else "1"}
         return subprocess.run(
             [*start, *arguments], capture_output=True, text=True, errors="replace", timeout=180, env=env
         )
 
-    def output(check: Callable[[object], None]) -> Callable[[subprocess.CompletedProcess], None]:
-        return lambda result: check(json.loads(result.stdout))
-
-    checks: list[tuple[tuple[str, ...], str | None, int, Callable[[subprocess.CompletedProcess], None] | None]] = [
-        (("--simulator", "--json", "status"), None, 0, output(check_simulated_status)),
-        (("--json", "status"), "1", 0, output(check_simulated_status)),
-        (("--simulator", "--json", "list"), None, 0, output(check_list)),
-        (("--simulator", "--json", "sound"), None, 0, output(check_sound)),
-        (("--simulator", "--json", "doctor"), None, 0, output(check_doctor(True))),
-        (("--simulator", "--json", "pause"), None, 0, output(check_sent)),
-        (("status",), "perhaps", 2, None),
-        (("stop",), None, 2, None),
-        (("--simulator", "open", "workshop/999"), None, 1, None),
-        (("--json", "status"), "0", 0, output(check_status)),
-        (("--json", "doctor"), "0", 0, output(check_doctor(False))),
-    ]
-    for arguments, simulator, code, check in checks:
+    for arguments, simulator, code, check in checks(args.this_pc):
         title = " ".join(arguments) + (f" (WALLPAPER_CONTROLS_SIMULATOR={simulator})" if simulator else "")
         result = run(*arguments, simulator=simulator)
         problems = []
@@ -130,7 +144,7 @@ def main(argv: list[str] | None = None) -> int:
             problems.append("a module is missing from the binary")
         if not problems and check is not None:
             try:
-                check(result)
+                check(json.loads(result.stdout))
             except (ShapeError, json.JSONDecodeError) as e:
                 problems.append(str(e))
         if problems:

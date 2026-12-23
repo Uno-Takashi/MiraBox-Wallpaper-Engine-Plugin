@@ -93,7 +93,7 @@ apply here.
    uv run ruff check . && uv run ruff format --check .
    uv run pytest --cov
    uv run python scripts/screenshots.py && git status --short docs/images
-   uv run python scripts/exe_smoke.py --source --simulator-only
+   uv run python scripts/exe_smoke.py --source
    uv run python cli.py --simulator status
    ```
    The Windows build is checked by CI (`build.yml`); wait for it to be green.

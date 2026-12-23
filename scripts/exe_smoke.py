@@ -1,7 +1,7 @@
 """End-to-end smoke test of the packaged plugin binary against a fake MiraBox Stream Dock.
 
-    uv run python scripts/exe_smoke.py [path/to/WallpaperControls.exe] [--simulator-only]
-    uv run python scripts/exe_smoke.py --source [--simulator-only]     # `python main.py` instead of a binary
+    uv run python scripts/exe_smoke.py [path/to/WallpaperControls.exe] [--this-pc]
+    uv run python scripts/exe_smoke.py --source [--this-pc]     # `python main.py` instead of a binary
 
 The fake Stream Dock is a WebSocket server on 127.0.0.1. The plugin is started the way Stream Dock starts it
 (-port -pluginUUID -registerEvent -info), and must register, then:
@@ -11,9 +11,12 @@ The fake Stream Dock is a WebSocket server on 127.0.0.1. The plugin is started t
    and the favourite key are pressed, the browser, current and volume knobs turned and pressed, settings changed,
    and each gesture brings a new picture (the current key asks Stream Dock to open a URL); when the WebSocket
    closes, the plugin exits by itself with code 0.
-2. This PC, read only (WALLPAPER_CONTROLS_SIMULATOR=0): every action appears and gets a picture ("set up" on a CI
-   runner, which has no Wallpaper Engine). This loads the real adapters inside the frozen binary. Nothing is
-   pressed or turned, so nothing can be sent. --simulator-only skips this part.
+2. Only with --this-pc (CI passes it: its runner has no Wallpaper Engine): this PC, read only
+   (WALLPAPER_CONTROLS_SIMULATOR=0). Every action but the volume knob appears and gets a picture ("set up" on the
+   runner). This loads the real adapters inside the frozen binary. Nothing is pressed or turned, so nothing can be
+   sent; the volume knob stays out so no audio session is read. On a PC with Wallpaper Engine this reads its Steam
+   registry value, config.json, every project.json and preview: a probe that needs the owner's agreement, which is
+   why it is not the default.
 
 After each part, the new lines of the log (logs/plugin.log next to the binary; with --source, a temporary folder)
 must exist and must not show a module that PyInstaller left out. Needs no Wallpaper Engine and no Stream Dock.
@@ -187,9 +190,14 @@ async def simulated_steps(dock: FakeStreamDock) -> None:
         await dock.send("willDisappear", action, f"{action}-{controller.lower()}", {"settings": {}})
 
 
+def this_pc_controls() -> list[tuple[str, str]]:
+    """The controls of the read-only run on this PC: every one but the volume knob (it would read audio sessions)."""
+    return [(action, controller) for action, controller in controls() if action != "volume"]
+
+
 async def real_steps(dock: FakeStreamDock) -> None:
-    """Read only: every action appears; nothing is pressed or turned."""
-    for column, (action, controller) in enumerate(controls()):
+    """Read only: every action but the volume knob appears; nothing is pressed or turned."""
+    for column, (action, controller) in enumerate(this_pc_controls()):
         context = f"{action}-{controller.lower()}"
         await dock.send("willAppear", action, context, appear_payload(controller, column))
         await dock.picture(context, controller, "willAppear (this PC)")
@@ -277,12 +285,22 @@ def version() -> str:
     return match.group(1) if match else "0.0.0"
 
 
+def parts(this_pc: bool) -> list[tuple[str, str, Callable]]:
+    """(title, WALLPAPER_CONTROLS_SIMULATOR, steps) of each run; this PC only when asked."""
+    planned: list[tuple[str, str, Callable]] = [
+        ("simulated Wallpaper Engine: every action, presses, turns, settings, exit", "1", simulated_steps)
+    ]
+    if this_pc:
+        planned.append(("this PC, read only: every action but the volume knob appears and draws", "0", real_steps))
+    return planned
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     name = "WallpaperControls.exe" if sys.platform == "win32" else "WallpaperControls"
     ap.add_argument("binary", nargs="?", type=Path, default=ROOT / "dist" / name, help=f"default: dist/{name}")
     ap.add_argument("--source", action="store_true", help="run `python main.py` instead of a binary")
-    ap.add_argument("--simulator-only", action="store_true", help="skip the read-only run on this PC")
+    ap.add_argument("--this-pc", action="store_true", help="also read this PC (CI's runner; else only with consent)")
     args = ap.parse_args(argv)
     arguments = ["-pluginUUID", PLUGIN_UUID, "-registerEvent", REGISTER_EVENT, "-info", info(version())]
     extra_env: dict[str, str] = {}
@@ -302,12 +320,7 @@ def main(argv: list[str] | None = None) -> int:
     def command(port: int) -> list[str]:
         return [*start, "-port", str(port), *arguments]
 
-    parts: list[tuple[str, str, Callable]] = [
-        ("simulated Wallpaper Engine: every action, presses, turns, settings, exit", "1", simulated_steps)
-    ]
-    if not args.simulator_only:
-        parts.append(("this PC, read only: every action appears and draws", "0", real_steps))
-    for title, simulator, steps in parts:
+    for title, simulator, steps in parts(args.this_pc):
         try:
             asyncio.run(run_plugin(command, cwd, log, simulator, steps, None, extra_env))
         except SmokeFailure as e:

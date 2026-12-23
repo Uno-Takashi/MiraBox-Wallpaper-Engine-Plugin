@@ -40,11 +40,12 @@ jobs:
       - name: Build the plugin binary
         run: uv run pyinstaller --noconfirm main.spec
       - name: End-to-end test of the plugin binary (simulated Wallpaper Engine, then this runner read only)
-        run: uv run python scripts/exe_smoke.py
+        # --this-pc: the runner has no Wallpaper Engine, so the read-only run reads nothing of anybody's.
+        run: uv run python scripts/exe_smoke.py --this-pc
       - name: Build the command line
         run: uv run pyinstaller --noconfirm cli.spec
       - name: Smoke test of the command line (simulated Wallpaper Engine, then this runner read only)
-        run: uv run python scripts/cli_smoke.py
+        run: uv run python scripts/cli_smoke.py --this-pc
       - name: Full licence texts of everything the binaries bundle (fails if one has none)
         run: uv run python scripts/licenses.py --platform "$PLATFORM" --build build/main --build build/cli --out "dist/THIRD_PARTY_LICENSES-$PLATFORM.txt"
       - name: Package the command line

@@ -47,7 +47,7 @@ subprocess, winreg, comtypes).
 ```bash
 uv run python cli.py --simulator status
 WALLPAPER_CONTROLS_SIMULATOR=1 node <skill>/scripts/fake-streamdock.mjs --plugin-dir com.unotakashi.wallpaperengine.sdPlugin -- uv run --frozen python main.py
-uv run python scripts/exe_smoke.py --source --simulator-only
+uv run python scripts/exe_smoke.py --source
 ```
 
 The simulator has two monitors, seven wallpapers (one rated "Questionable", one without a preview, one with a
@@ -59,7 +59,7 @@ On Windows (PyInstaller does not cross-compile; from WSL use the Windows `uv.exe
 
 ```powershell
 uv run pyinstaller --noconfirm main.spec        # dist\WallpaperControls.exe
-uv run python scripts/exe_smoke.py              # simulator, then this PC read only
+uv run python scripts/exe_smoke.py              # the simulated Wallpaper Engine only
 uv run pyinstaller --noconfirm cli.spec         # dist\wallpaper-controls.exe
 uv run python scripts/cli_smoke.py
 uv run python scripts/licenses.py --platform windows-x86_64 --build build/main --build build/cli --out dist/THIRD_PARTY_LICENSES-windows-x86_64.txt
@@ -67,8 +67,10 @@ uv run python scripts/package.py plugin --win dist/WallpaperControls.exe --licen
 uv run python scripts/package.py cli --binary dist/wallpaper-controls.exe --platform windows-x86_64 --licenses dist/THIRD_PARTY_LICENSES-windows-x86_64.txt
 ```
 
-`exe_smoke.py`'s second part and `cli_smoke.py`'s last checks read this PC (Wallpaper Engine's files, the process
-list); on a PC with Wallpaper Engine that is a read-only probe: run it there only with the owner's agreement.
+Both smoke tests use only the simulated Wallpaper Engine by default. `--this-pc` adds read-only runs on this PC
+(the Steam registry value, Wallpaper Engine's files, the process list; never the audio sessions): CI passes it on its
+runner, which has no Wallpaper Engine. On a PC with Wallpaper Engine that is a read-only probe: pass it there only
+with the owner's agreement.
 
 ## Images
 
