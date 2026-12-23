@@ -112,6 +112,9 @@ wallpaper-controls get-wallpaper [--monitor N]   asks Wallpaper Engine itself (r
 ```
 
 `--json` prints JSON, `--simulator` uses a simulated Wallpaper Engine, `--folder` names Wallpaper Engine's folder.
+The command line always writes UTF-8 (also into pipes and files). In PowerShell, set
+`[Console]::OutputEncoding = [System.Text.Encoding]::UTF8` before piping its output (for example into
+`ConvertFrom-Json`, or with `>` in Windows PowerShell 5.1), or titles in other scripts come out garbled.
 
 ## Troubleshooting
 
