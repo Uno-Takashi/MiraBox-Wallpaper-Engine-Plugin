@@ -208,9 +208,9 @@ def test_the_command_line_spec(monkeypatch):
 @pytest.mark.parametrize("name", ["main.spec", "cli.spec"])
 def test_the_specs_leave_the_universal_c_runtime_out(monkeypatch, name):
     binaries = [("api-ms-win-core-file-l1-1-0.dll", "x", "BINARY"), ("ucrtbase.dll", "x", "BINARY"),
-                ("python312.dll", "x", "BINARY")]  # fmt: skip
+                ("python314.dll", "x", "BINARY")]  # fmt: skip
     seen = run_spec(name, "win32", monkeypatch, binaries=binaries)
-    assert [b[0] for b in seen["binaries"]] == ["python312.dll"]
+    assert [b[0] for b in seen["binaries"]] == ["python314.dll"]
     assert len(run_spec(name, "linux", monkeypatch, binaries=binaries)["binaries"]) == 3
 
 

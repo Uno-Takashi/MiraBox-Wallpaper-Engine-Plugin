@@ -82,8 +82,8 @@ apply here.
      hook, windowed builds.
    - **websocket-client**: the Stream Dock runtime and the end-to-end tests. **websockets** (dev only) is the fake
      Stream Dock there.
-3. **Python patch version**: `.python-version` pins the exact 3.12.x; move it to the newest 3.12.x uv offers
-   (`uv python list 3.12`) and refresh `tests/data/python-files-*.txt` from a CI build (the Windows list matters:
+3. **Python patch version**: `.python-version` pins the exact 3.14.x; move it to the newest 3.14.x uv offers
+   (`uv python list 3.14`) and refresh `tests/data/python-files-*.txt` from a CI build (the Windows list matters:
    only Windows is built). **Python itself**: a newer minor once Pillow, psutil, comtypes and PyInstaller support
    it, in one PR (`.python-version`, `requires-python`, ruff's `target-version`, `tests/test_versions.py`, the docs,
    the constitution's stack line through `speckit-constitution`).

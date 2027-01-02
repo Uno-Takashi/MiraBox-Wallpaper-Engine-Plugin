@@ -9,8 +9,8 @@ to where it came from:
 
 - the Python installation: Python's own LICENSE.txt (from the build interpreter), CPython's licences for the software
   it incorporates (packaging/licenses/cpython-incorporated.txt: OpenSSL, expat, libffi, zlib, libmpdec, ...), and the
-  libraries this Python build links in that CPython does not list (bzip2, XZ, SQLite, HACL*, libuuid, ncurses,
-  libedit; from packaging/licenses, versions from the interpreter where it reports them);
+  libraries this Python build links in that CPython does not list (bzip2, XZ, Zstandard, zlib-ng, SQLite, HACL*,
+  libuuid, ncurses, libedit; from packaging/licenses, versions from the interpreter where it reports them);
 - an installed distribution (psutil, comtypes, Pillow, websocket-client, PyInstaller's run-time modules): the
   licence files in its installed metadata (`License-File`, `*.dist-info/licenses`). Pillow's covers the libraries its
   wheels bundle. A wheel without a licence file whose module states its licence in a header comment can be listed in
@@ -244,7 +244,7 @@ def incorporated_versions() -> list[str]:
     ):
         try:
             found.append(f"{label}: {_attr(module, attr)()}")
-        except (ImportError, AttributeError):
+        except ImportError, AttributeError:
             continue
     return found
 
@@ -260,6 +260,7 @@ class Linked:
     source: str
     version: Callable[[], str] | None = None
     posix_only: bool = False  # on Windows the module uses a system library instead
+    windows_only: bool = False  # elsewhere the module links a library CPython lists
 
 
 LINKED = (
@@ -274,7 +275,28 @@ LINKED = (
         _attr("sqlite3", "sqlite_version"),
     ),
     Linked(
-        "HACL*", ("_md5", "_sha1", "_sha2", "_sha3"), "MIT", ("hacl.txt",), "https://github.com/hacl-star/hacl-star"
+        "Zstandard (libzstd)",
+        ("_zstd",),
+        "BSD-3-Clause",
+        ("zstd.txt",),
+        "https://github.com/facebook/zstd",
+        _attr("_zstd", "zstd_version"),
+    ),
+    Linked(
+        "zlib-ng",
+        ("zlib",),
+        "Zlib",
+        ("zlib-ng.txt",),
+        "https://github.com/zlib-ng/zlib-ng",
+        _attr("zlib", "ZLIBNG_VERSION"),
+        windows_only=True,
+    ),
+    Linked(
+        "HACL*",
+        ("_md5", "_sha1", "_sha2", "_sha3", "_blake2", "_hmac"),
+        "MIT",
+        ("hacl.txt",),
+        "https://github.com/hacl-star/hacl-star",
     ),
     Linked(
         "libuuid (util-linux)",
@@ -304,7 +326,7 @@ LINKED = (
 
 
 def linked_present(item: Linked, extensions: set[str], builtins: Iterable[str], windows: bool) -> bool:
-    if item.posix_only and windows:
+    if (item.posix_only and windows) or (item.windows_only and not windows):
         return False
     return any(m in builtins or m in extensions for m in item.modules)
 
@@ -324,7 +346,7 @@ def python_components(extensions: set[str], builtins: Iterable[str], windows: bo
         if linked_present(item, extensions, builtins, windows):
             try:
                 version = item.version() if item.version else ""
-            except (ImportError, AttributeError):
+            except ImportError, AttributeError:
                 version = ""
             built = f"as built into Python {platform.python_version()}"
             if version and not re.search(r"\d", version):  # "EditLine wrapper": a name, not a version
@@ -414,7 +436,7 @@ def readline_is_libedit() -> bool:
     """Whether this interpreter's readline module is built on libedit (BSD), not GNU readline (GPL)."""
     try:
         return "editline" in importlib.import_module("readline")._READLINE_LIBRARY_VERSION.lower()
-    except (ImportError, AttributeError):
+    except ImportError, AttributeError:
         return False
 
 

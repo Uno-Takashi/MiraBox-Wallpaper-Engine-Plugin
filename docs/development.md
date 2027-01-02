@@ -2,7 +2,7 @@
 
 ## Set-up
 
-- [uv](https://docs.astral.sh/uv/) (it installs the pinned Python, `.python-version`: 3.12.16, the newest 3.12).
+- [uv](https://docs.astral.sh/uv/) (it installs the pinned Python, `.python-version`: 3.14.11, the newest 3.14).
 - `uv sync` creates `.venv` from `uv.lock`. Dependencies are resolved at their latest releases at least a day old
   (`exclude-newer = "1 day"` in `pyproject.toml`).
 - Node.js 18+ only for the building-streamdock-integrations skill's checks (`check-plugin.mjs`,

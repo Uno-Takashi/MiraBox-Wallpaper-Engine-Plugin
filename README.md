@@ -5,7 +5,7 @@
 [![Release](https://img.shields.io/github/v/release/Uno-Takashi/MiraBox-Wallpaper-Engine-Plugin)](https://github.com/Uno-Takashi/MiraBox-Wallpaper-Engine-Plugin/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/Uno-Takashi/MiraBox-Wallpaper-Engine-Plugin/total)](https://github.com/Uno-Takashi/MiraBox-Wallpaper-Engine-Plugin/releases)
 ![Platform](https://img.shields.io/badge/platform-Windows-informational)
-![Python](https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white)
+![Python](https://img.shields.io/badge/python-3.14-3776AB?logo=python&logoColor=white)
 [![Spec Kit](https://img.shields.io/badge/docs-GitHub%20Spec%20Kit-6e40c9)](specs/001-wallpaper-engine/spec.md)
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
