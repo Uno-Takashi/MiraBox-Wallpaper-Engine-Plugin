@@ -1,11 +1,11 @@
 # The files of the Python installation in CI's Windows binaries built with uv's CPython 3.12.16 (the interpreter
-# .python-version should pin for every CI leg), relative to sys.base_prefix: kind <TAB> path. Recorded from the
-# plugin and command line archives of the sibling Corsair Headset plugin's CI run 50919168678, which bundle the
-# same Python, Pillow and websocket-client parts; replace with this project's own list after its first CI build
-# (the maintenance skill says how).
+# .python-version pins for the build), relative to sys.base_prefix: kind <TAB> path. Recorded from this project's CI
+# run 53218839336: the files of WallpaperControls.exe and wallpaper-controls.exe (PyInstaller's CArchiveReader) that
+# belong to Python. python3.dll comes with psutil, whose extension module uses the stable ABI.
 BINARY	DLLs/libcrypto-3-x64.dll
 BINARY	DLLs/libffi-8.dll
 BINARY	DLLs/libssl-3-x64.dll
+BINARY	python3.dll
 BINARY	python312.dll
 BINARY	vcruntime140.dll
 EXTENSION	DLLs/_bz2.pyd
