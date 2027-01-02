@@ -25,6 +25,9 @@ dev = [
 [tool.uv]
 # Do not resolve versions published less than a day ago (a delay against hijacked releases).
 exclude-newer = "1 day"
+# Build and test with uv's own Python, never one found on the machine (CI's Windows image has its own 3.14): the
+# binaries bundle it, and scripts/licenses.py and tests/data describe uv's build.
+python-preference = "only-managed"
 package = false
 
 [tool.pytest.ini_options]

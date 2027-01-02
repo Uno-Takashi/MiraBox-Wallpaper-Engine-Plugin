@@ -458,6 +458,7 @@ def test_the_real_linux_command_line_with_uvs_cpython_3_14_11(tmp_path):
     found = by_name(licenses.collect([build], windows=False, builtins=CPYTHON_3_14_11_BUILTINS))
     assert set(found) == PYTHON_PARTS | {"Zstandard (libzstd)"}
     assert "_md5" in next(iter(found["HACL*"].bundled)) and "SQLite" not in found
+    assert "Yuta Mori" in found["Zstandard (libzstd)"].texts[0][1]  # libdivsufsort-lite, compiled into Zstandard
 
 
 def test_the_real_windows_build_of_ci_with_uvs_cpython_3_14_11(tmp_path):

@@ -22,3 +22,9 @@ def test_versions_agree():
 def test_the_python_version_is_pinned_to_3_14():
     assert (ROOT / ".python-version").read_text().strip().startswith("3.14.")
     assert 'requires-python = ">=3.14,<3.15"' in (ROOT / "pyproject.toml").read_text(encoding="utf-8")
+
+
+def test_uv_uses_only_its_own_python():
+    """Otherwise a Python of CI's Windows image is bundled, which the licence texts and lists do not describe."""
+    settings = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["tool"]["uv"]
+    assert settings["python-preference"] == "only-managed"
