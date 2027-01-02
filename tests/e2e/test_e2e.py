@@ -103,10 +103,10 @@ class FakeStreamDock:
         assert await self.expect("setTitle", context) == {"title": "", "target": 0}
         await self.expect("setImage", context)
 
-    async def gesture(self, context: str, event: str, payload: dict) -> None:
+    async def gesture(self, context: str, event: str, payload: dict) -> str:
         before = self.last_image[context]
         await self.send(event, context, payload)
-        await self.new_picture(context, before)
+        return await self.new_picture(context, before)
 
 
 async def steps(dock: FakeStreamDock) -> None:
@@ -115,7 +115,9 @@ async def steps(dock: FakeStreamDock) -> None:
     await asyncio.sleep(0.5)  # the first poll and the previews
 
     for kind in ("pause", "play", "mute", "unmute"):
-        await dock.gesture(f"{kind}-keypad", "keyUp", {"settings": CONTROLS[f"{kind}-keypad"][1]})
+        pending = await dock.gesture(f"{kind}-keypad", "keyUp", {"settings": CONTROLS[f"{kind}-keypad"][1]})
+        # wait for the sent face too: the next press would replace a command that still waits in the queue
+        await dock.new_picture(f"{kind}-keypad", pending)
 
     # the favourite opens Tidal Glow on monitor 2; the current knob on monitor 2 shows it after the next poll
     before = dock.last_image["current-knob"]
