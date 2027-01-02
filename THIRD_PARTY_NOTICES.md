@@ -67,7 +67,7 @@ run-time, which ships with Windows 10 and later.
 
 | Software | Licence | In | Source |
 |---|---|---|---|
-| Python 3.12 (interpreter and standard library) | Python Software Foundation License 2.0 | both | <https://www.python.org/> |
+| Python 3.14 (interpreter and standard library) | Python Software Foundation License 2.0 | both | <https://www.python.org/> |
 | PyInstaller bootloader | GPL-2.0 with the bootloader exception (the built programs may use any licence) | both | <https://github.com/pyinstaller/pyinstaller> |
 | psutil | BSD-3-Clause | both | <https://github.com/giampaolo/psutil> |
 | comtypes | MIT | both | <https://github.com/enthought/comtypes> |
@@ -79,4 +79,4 @@ run-time, which ships with Windows 10 and later.
 | websocket-client | Apache-2.0 | the plugin | <https://github.com/websocket-client/websocket-client> |
 
 The command line bundles neither Pillow nor websocket-client. The libraries linked into Python (bzip2, XZ Utils,
-HACL\*) are listed with their texts in THIRD_PARTY_LICENSES.txt.
+Zstandard, zlib-ng, HACL\*) are listed with their texts in THIRD_PARTY_LICENSES.txt.

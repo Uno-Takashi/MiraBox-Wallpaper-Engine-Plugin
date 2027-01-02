@@ -133,7 +133,7 @@ def utf8(stream: TextIO | None) -> None:
     if reconfigure is not None:
         try:
             reconfigure(encoding="utf-8", errors="replace")
-        except (ValueError, OSError):  # a stream that cannot change its encoding any more
+        except ValueError, OSError:  # a stream that cannot change its encoding any more
             pass
 
 

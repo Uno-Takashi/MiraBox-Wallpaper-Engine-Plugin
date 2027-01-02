@@ -1,8 +1,7 @@
-# The files of the Python installation in CI's macOS binaries built with uv's CPython 3.12.16 (the interpreter
-# .python-version should pin for every CI leg), relative to sys.base_prefix: kind <TAB> path. Recorded from the
-# plugin and command line archives of the sibling Corsair Headset plugin's CI run 50919168678, which bundle the
-# same Python, Pillow and websocket-client parts; replace with this project's own list after its first CI build
-# (the maintenance skill says how).
+# The files of the Python installation in a macOS build with uv's CPython 3.12.16, relative to sys.base_prefix:
+# kind <TAB> path. Recorded from the plugin and command line archives of the sibling Corsair Headset plugin's CI run
+# 50919168678. This project builds nothing on macOS: the list only checks that scripts/licenses.py knows the macOS
+# file names, so it stays at the version it was recorded with.
 BINARY	lib/libpython3.12.dylib
 EXTENSION	lib/python3.12/lib-dynload/_bisect.cpython-312-darwin.so
 EXTENSION	lib/python3.12/lib-dynload/_blake2.cpython-312-darwin.so

@@ -84,7 +84,7 @@ code; unverified behaviour is written down as unverified.
   version module.
 - Supported: MiraBox Stream Dock 3.10.206 or later on Windows 11 with Wallpaper Engine 2.8 or later from
   Steam; the N4 Pro's keys (144x144) and knob segments (176x112).
-- Stack: Python 3.12, websocket-client, Pillow, PyInstaller on Windows, uv; plugin id prefix
+- Stack: Python 3.14, websocket-client, Pillow, PyInstaller on Windows, uv; plugin id prefix
   `com.unotakashi.`.
 
 ## Development Workflow
@@ -104,4 +104,4 @@ This constitution overrides other practices in this repository. Amendments go th
 `speckit-constitution` with a version bump (MAJOR for removing or redefining a principle, MINOR for a new
 one, PATCH for wording) and a note in the pull request; plans re-check the gates after each amendment.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-22 | **Last Amended**: 2026-12-22
+**Version**: 1.0.1 | **Ratified**: 2026-12-22 | **Last Amended**: 2027-01-02

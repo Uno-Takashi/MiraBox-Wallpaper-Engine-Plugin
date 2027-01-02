@@ -21,7 +21,7 @@ only after a check that Wallpaper Engine runs, and only from the allow-list. The
 
 ## Technical Context
 
-**Language/Version**: Python 3.12 (`.python-version` 3.12.16), uv with a lockfile and `exclude-newer = "1 day"`.
+**Language/Version**: Python 3.14 (`.python-version` 3.14.11), uv with a lockfile and `exclude-newer = "1 day"`.
 
 **Primary Dependencies**: websocket-client (Stream Dock), Pillow (pictures, preview decoding), psutil (finding
 Wallpaper Engine's process), comtypes on Windows (the per-app audio session); PyInstaller, pytest, pytest-cov,

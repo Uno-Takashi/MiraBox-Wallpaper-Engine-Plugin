@@ -145,7 +145,7 @@ def decode_preview(data: bytes | None) -> Image.Image | None:
             frame = img.convert("RGB")
         frame.thumbnail((PREVIEW_MAX, PREVIEW_MAX), Image.Resampling.LANCZOS)
         return frame
-    except (OSError, ValueError, SyntaxError, EOFError, Image.DecompressionBombError, Image.DecompressionBombWarning):
+    except OSError, ValueError, SyntaxError, EOFError, Image.DecompressionBombError, Image.DecompressionBombWarning:
         return None
 
 

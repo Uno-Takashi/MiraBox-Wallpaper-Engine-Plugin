@@ -38,7 +38,7 @@ def load_json(path: Path, limit: int) -> object | None:
         with path.open("rb") as file:  # read-only
             raw = file.read(limit + 1)
         return json.loads(raw.decode("utf-8-sig"), object_pairs_hook=_without_browser)
-    except (OSError, ValueError, RecursionError):  # RecursionError: deeply nested arrays or objects
+    except OSError, ValueError, RecursionError:  # RecursionError: deeply nested arrays or objects
         return None
 
 

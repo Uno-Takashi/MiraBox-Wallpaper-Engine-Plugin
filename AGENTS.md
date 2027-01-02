@@ -91,7 +91,7 @@ domain  <-  application  <-  adapters  <-  composition roots
   subprocess only in `runner.py`, winreg only in `install.py`, comtypes and ctypes only in `audio/windows_api.py`, PIL
   only in render and the streamdock layer. Native bindings load lazily so every module imports on Linux.
 - **Language.** English for code, comments, docs, commit messages and UI strings; "MiraBox Stream Dock" in prose.
-- **Style.** Python 3.12, ruff (line length 120), small typed modules, explicit registration (actions in
+- **Style.** Python 3.14, ruff (line length 120), small typed modules, explicit registration (actions in
   `adapters/streamdock/actions/__init__.py`; lazily imported modules in `LAZY_MODULES` of both specs).
 - **Tests.** By layer (`tests/domain`, `tests/application` with `fakes.py`, `tests/adapters/*`, `tests/e2e`, and the
   repository-wide tests). Every behaviour change comes with tests that run without Wallpaper Engine. Never replace

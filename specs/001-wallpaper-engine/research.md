@@ -369,6 +369,10 @@ Added in step 5 (2026-12-23), each as Decision / Rationale / Alternatives consid
   - GitHub Spec Kit: specify-cli 1.5.1 (the version the building-streamdock-integrations skill is based on).
 - **Rationale**: the user asked for the latest dependencies; the cooldown guards against hijacked releases.
 - **Alternatives considered**: copying the sibling plugins' pins (older Python packages).
+- **Update 2027-01-02 (maintenance)**: Python moved to **3.14.11**. Pillow 13.0.0, comtypes 1.5.1, PyInstaller 6.22.3
+  and psutil 7.2.2 (stable-ABI wheel) work on it in CI's Windows build. uv's Windows Python 3.14 links two more
+  libraries, zlib-ng (in place of zlib) and Zstandard; `scripts/licenses.py` lists both. 3.15 waits for a later
+  maintenance.
 
 ### Builds
 

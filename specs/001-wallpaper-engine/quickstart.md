@@ -2,7 +2,7 @@
 
 ## Prerequisites
 
-- uv and Python 3.12; Node.js 18+ for the building-streamdock-integrations skill's checks; set-up in
+- uv and Python 3.14; Node.js 18+ for the building-streamdock-integrations skill's checks; set-up in
   `docs/development.md`.
 - No Wallpaper Engine, network or device for scenarios 1 to 4.
 
