@@ -1,6 +1,6 @@
 # The files of the Python installation in CI's Windows binaries built with uv's CPython 3.14.11 (the interpreter
 # .python-version pins for the build), relative to sys.base_prefix: kind <TAB> path. Recorded from this project's CI
-# run TO-RECORD: the files of WallpaperControls.exe and wallpaper-controls.exe (PyInstaller's CArchiveReader) that
+# run 53272231419: the files of WallpaperControls.exe and wallpaper-controls.exe (PyInstaller's CArchiveReader) that
 # belong to Python. python3.dll comes with psutil, whose extension module uses the stable ABI.
 BINARY	DLLs/libcrypto-3-x64.dll
 BINARY	DLLs/libffi-8.dll
@@ -17,7 +17,6 @@ EXTENSION	DLLs/_lzma.pyd
 EXTENSION	DLLs/_queue.pyd
 EXTENSION	DLLs/_socket.pyd
 EXTENSION	DLLs/_ssl.pyd
-EXTENSION	DLLs/_wmi.pyd
 EXTENSION	DLLs/_zstd.pyd
 EXTENSION	DLLs/pyexpat.pyd
 EXTENSION	DLLs/select.pyd
